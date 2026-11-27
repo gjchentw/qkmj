@@ -1,0 +1,653 @@
+== 第 1 局 ==
+  [第 1 局] deal seat=None #1
+  saved play-101-deal-seat1.txt
+  saved play-101-deal-seat2.txt
+  saved play-101-deal-seat3.txt
+  saved play-101-deal-seat4.txt
+  [第 1 局] turn seat=1 #1
+  saved play-102-throw-default.txt
+  saved play-103-throw-moved.txt
+  1 號座位：打 四索
+  [第 1 局] discarded seat=1 #1
+  saved play-104-discard-seat1.txt
+  saved play-104-discard-seat2.txt
+  saved play-104-discard-seat3.txt
+  saved play-104-discard-seat4.txt
+  [第 1 局] check seat=2 #1
+  2 號座位：可選 ['吃']，選「吃」
+  [第 1 局] eat seat=2 #1
+  saved play-105-eat-choice.txt
+  [第 1 局] eat-moved seat=2 #1
+  saved play-106-eat-choice-moved.txt
+  2 號座位：吃法 ['234', '345', '456']，選第 3 種
+  [第 1 局] claimed seat=2 #1
+  saved play-107-chow-seat1.txt
+  saved play-107-chow-seat2.txt
+  saved play-107-chow-seat3.txt
+  saved play-107-chow-seat4.txt
+  [第 1 局] turn seat=2 #1
+  2 號座位：打 西風
+  [第 1 局] discarded seat=2 #1
+  saved play-108-discard-seat1.txt
+  saved play-108-discard-seat2.txt
+  saved play-108-discard-seat3.txt
+  saved play-108-discard-seat4.txt
+  [第 1 局] check seat=4 #1
+  4 號座位：可選 ['碰']，選「碰」
+  [第 1 局] claimed seat=4 #1
+  saved play-109-pong-seat1.txt
+  saved play-109-pong-seat2.txt
+  saved play-109-pong-seat3.txt
+  saved play-109-pong-seat4.txt
+  [第 1 局] turn seat=4 #1
+  4 號座位：打 九筒
+  [第 1 局] discarded seat=4 #1
+  [第 1 局] draw seat=1 #1
+  saved play-110-draw-prompt-seat1.txt
+  saved play-110-draw-prompt-seat2.txt
+  saved play-110-draw-prompt-seat3.txt
+  saved play-110-draw-prompt-seat4.txt
+  1 號座位：摸牌
+  [第 1 局] check seat=1 #1
+  saved play-111-check-concealed-kong.txt
+  [第 1 局] check-moved seat=1 #1
+  saved play-112-check-cursor-on-kong.txt
+  1 號座位：可選 ['杠']，移到「杠」後按 Enter
+  [第 1 局] claimed seat=1 #1
+  saved play-113-concealed-kong-seat1.txt
+  saved play-113-concealed-kong-seat2.txt
+  saved play-113-concealed-kong-seat3.txt
+  saved play-113-concealed-kong-seat4.txt
+  [第 1 局] draw seat=1 #2
+  1 號座位：摸牌
+  [第 1 局] turn seat=1 #2
+  1 號座位：打 紅中
+  [第 1 局] discarded seat=1 #2
+  saved play-114-discard-seat1.txt
+  saved play-114-discard-seat2.txt
+  saved play-114-discard-seat3.txt
+  saved play-114-discard-seat4.txt
+  [第 1 局] check seat=3 #1
+  3 號座位：可選 ['碰', '杠']，選「杠」
+  [第 1 局] claimed seat=3 #1
+  saved play-115-exposed-kong-seat1.txt
+  saved play-115-exposed-kong-seat2.txt
+  saved play-115-exposed-kong-seat3.txt
+  saved play-115-exposed-kong-seat4.txt
+  [第 1 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 1 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 1 局] discarded seat=3 #1
+  [第 1 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 1 局] check seat=4 #2
+  saved play-116-check-added-kong-seat1.txt
+  saved play-116-check-added-kong-seat2.txt
+  saved play-116-check-added-kong-seat3.txt
+  saved play-116-check-added-kong-seat4.txt
+  4 號座位：可選 ['杠']，選「杠」
+  [第 1 局] claimed seat=4 #2
+  saved play-117-added-kong-seat1.txt
+  saved play-117-added-kong-seat2.txt
+  saved play-117-added-kong-seat3.txt
+  saved play-117-added-kong-seat4.txt
+  [第 1 局] draw seat=4 #2
+  4 號座位：摸牌
+  [第 1 局] turn seat=4 #2
+  saved play-118-flower-after-kong-seat1.txt
+  saved play-118-flower-after-kong-seat2.txt
+  saved play-118-flower-after-kong-seat3.txt
+  saved play-118-flower-after-kong-seat4.txt
+  4 號座位：打 青發
+  [第 1 局] discarded seat=4 #2
+  [第 1 局] draw seat=1 #3
+  1 號座位：摸牌
+  [第 1 局] draw seat=1 #4
+  saved play-119-flower-drawn-seat1.txt
+  saved play-119-flower-drawn-seat2.txt
+  saved play-119-flower-drawn-seat3.txt
+  saved play-119-flower-drawn-seat4.txt
+  1 號座位：摸牌
+  [第 1 局] turn seat=1 #3
+  1 號座位：打 五筒
+  [第 1 局] discarded seat=1 #3
+  [第 1 局] check seat=4 #3
+  4 號座位：可選 ['碰']，選「碰」
+  [第 1 局] claimed seat=4 #3
+  saved play-120-second-pong-seat1.txt
+  saved play-120-second-pong-seat2.txt
+  saved play-120-second-pong-seat3.txt
+  saved play-120-second-pong-seat4.txt
+  [第 1 局] turn seat=4 #3
+  4 號座位：打 七筒
+  [第 1 局] discarded seat=4 #3
+  [第 1 局] draw seat=1 #5
+  1 號座位：摸牌
+  [第 1 局] turn seat=1 #4
+  1 號座位：打 九索
+  [第 1 局] discarded seat=1 #4
+  saved play-121-discard-seat1.txt
+  saved play-121-discard-seat2.txt
+  saved play-121-discard-seat3.txt
+  saved play-121-discard-seat4.txt
+  [第 1 局] check seat=3 #2
+  3 號座位：可選 ['胡']，選「胡」
+  [第 1 局] win seat=4 #1
+  saved play-122-win-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=1 #1
+  saved play-122-win-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=2 #1
+  saved play-122-win-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=3 #1
+  saved play-122-win-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 1 局] settle seat=4 #1
+  saved play-123-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=1 #1
+  saved play-123-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=2 #1
+  saved play-123-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=3 #1
+  saved play-123-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+== 第 2 局 ==
+  [第 2 局] deal seat=None #1
+  saved play-201-deal-seat1.txt
+  saved play-201-deal-seat2.txt
+  saved play-201-deal-seat3.txt
+  saved play-201-deal-seat4.txt
+  [第 2 局] turn seat=2 #1
+  2 號座位：打 北風
+  [第 2 局] discarded seat=2 #1
+  [第 2 局] draw seat=3 #1
+  saved play-202-draw-prompt-seat1.txt
+  saved play-202-draw-prompt-seat2.txt
+  saved play-202-draw-prompt-seat3.txt
+  saved play-202-draw-prompt-seat4.txt
+  3 號座位：摸牌
+  [第 2 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 2 局] discarded seat=3 #1
+  [第 2 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 2 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 2 局] discarded seat=4 #1
+  [第 2 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 2 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 2 局] discarded seat=1 #1
+  [第 2 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 2 局] check seat=2 #1
+  saved play-203-check-self-draw.txt
+  2 號座位：可選 ['胡']，選「胡」
+  [第 2 局] win seat=3 #1
+  saved play-204-win-self-draw-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=4 #1
+  saved play-204-win-self-draw-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=1 #1
+  saved play-204-win-self-draw-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=2 #1
+  saved play-204-win-self-draw-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 2 局] settle seat=3 #1
+  saved play-205-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=4 #1
+  saved play-205-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=1 #1
+  saved play-205-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=2 #1
+  saved play-205-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+== 第 3 局 ==
+  [第 3 局] deal seat=None #1
+  saved play-301-deal-seat1.txt
+  saved play-301-deal-seat2.txt
+  saved play-301-deal-seat3.txt
+  saved play-301-deal-seat4.txt
+  [第 3 局] turn seat=2 #1
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #1
+  [第 3 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #1
+  [第 3 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #1
+  [第 3 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #1
+  [第 3 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #2
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #2
+  [第 3 局] draw seat=3 #2
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #2
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #2
+  [第 3 局] draw seat=4 #2
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #2
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #2
+  [第 3 局] draw seat=1 #2
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #2
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #2
+  [第 3 局] draw seat=2 #2
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #3
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #3
+  [第 3 局] draw seat=3 #3
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #3
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #3
+  [第 3 局] draw seat=4 #3
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #3
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #3
+  [第 3 局] draw seat=1 #3
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #3
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #3
+  [第 3 局] draw seat=2 #3
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #4
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #4
+  [第 3 局] draw seat=3 #4
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #4
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #4
+  [第 3 局] draw seat=4 #4
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #4
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #4
+  [第 3 局] draw seat=1 #4
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #4
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #4
+  [第 3 局] draw seat=2 #4
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #5
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #5
+  saved play-302-river-seat1.txt
+  saved play-302-river-seat2.txt
+  saved play-302-river-seat3.txt
+  saved play-302-river-seat4.txt
+  [第 3 局] draw seat=3 #5
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #5
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #5
+  [第 3 局] draw seat=4 #5
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #5
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #5
+  [第 3 局] draw seat=1 #5
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #5
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #5
+  [第 3 局] draw seat=2 #5
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #6
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #6
+  [第 3 局] draw seat=3 #6
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #6
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #6
+  [第 3 局] draw seat=4 #6
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #6
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #6
+  [第 3 局] draw seat=1 #6
+  1 號座位：摸牌
+  [第 3 局] draw seat=1 #7
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #6
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #6
+  [第 3 局] draw seat=2 #6
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #7
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #7
+  [第 3 局] draw seat=3 #7
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #7
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #7
+  [第 3 局] draw seat=4 #7
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #7
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #7
+  [第 3 局] draw seat=1 #8
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #7
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #7
+  [第 3 局] draw seat=2 #7
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #8
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #8
+  [第 3 局] draw seat=3 #8
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #8
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #8
+  [第 3 局] draw seat=4 #8
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #8
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #8
+  [第 3 局] draw seat=1 #9
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #8
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #8
+  [第 3 局] draw seat=2 #8
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #9
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #9
+  [第 3 局] draw seat=3 #9
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #9
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #9
+  [第 3 局] draw seat=4 #9
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #9
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #9
+  [第 3 局] draw seat=1 #10
+  1 號座位：摸牌
+  [第 3 局] draw seat=1 #11
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #9
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #9
+  [第 3 局] draw seat=2 #9
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #10
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #10
+  [第 3 局] draw seat=3 #10
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #10
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #10
+  [第 3 局] draw seat=4 #10
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #10
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #10
+  [第 3 局] draw seat=1 #12
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #10
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #10
+  [第 3 局] draw seat=2 #10
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #11
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #11
+  [第 3 局] draw seat=3 #11
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #11
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #11
+  [第 3 局] draw seat=4 #11
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #11
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #11
+  [第 3 局] check seat=2 #1
+  2 號座位：可選 ['碰']，選「無」
+  [第 3 局] draw seat=1 #13
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #11
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #11
+  [第 3 局] draw seat=2 #11
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #12
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #12
+  saved play-303-river-seat1.txt
+  saved play-303-river-seat2.txt
+  saved play-303-river-seat3.txt
+  saved play-303-river-seat4.txt
+  [第 3 局] draw seat=3 #12
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #12
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #12
+  [第 3 局] draw seat=4 #12
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #12
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #12
+  [第 3 局] check seat=2 #2
+  2 號座位：可選 ['碰']，選「無」
+  [第 3 局] draw seat=1 #14
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #12
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #12
+  [第 3 局] draw seat=2 #12
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #13
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #13
+  [第 3 局] draw seat=3 #13
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #13
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #13
+  [第 3 局] draw seat=4 #13
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #13
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #13
+  [第 3 局] draw seat=1 #15
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #13
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #13
+  [第 3 局] draw seat=2 #13
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #14
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #14
+  [第 3 局] draw seat=3 #14
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #14
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #14
+  [第 3 局] draw seat=4 #14
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #14
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #14
+  [第 3 局] draw seat=1 #16
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #14
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #14
+  [第 3 局] draw seat=2 #14
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #15
+  2 號座位：打 新牌
+  [第 3 局] discarded seat=2 #15
+  [第 3 局] exhausted seat=1 #1
+  saved play-304-exhausted-seat1.txt
+  1 號座位：按 Enter 繼續（exhausted）
+  [第 3 局] exhausted seat=2 #1
+  saved play-304-exhausted-seat2.txt
+  2 號座位：按 Enter 繼續（exhausted）
+  [第 3 局] exhausted seat=3 #1
+  saved play-304-exhausted-seat3.txt
+  3 號座位：按 Enter 繼續（exhausted）
+  [第 3 局] exhausted seat=4 #1
+  saved play-304-exhausted-seat4.txt
+  4 號座位：按 Enter 繼續（exhausted）
+== 第 4 局 ==
+  [第 4 局] deal seat=None #1
+  saved play-401-deal-seat1.txt
+  saved play-401-deal-seat2.txt
+  saved play-401-deal-seat3.txt
+  saved play-401-deal-seat4.txt
+  [第 4 局] turn seat=2 #1
+  2 號座位：打 西風
+  [第 4 局] discarded seat=2 #1
+  [第 4 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 4 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 4 局] discarded seat=3 #1
+  [第 4 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 4 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 4 局] discarded seat=4 #1
+  [第 4 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 4 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 4 局] discarded seat=1 #1
+  [第 4 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 4 局] check seat=2 #1
+  2 號座位：可選 ['胡']，選「胡」
+  [第 4 局] win seat=1 #1
+  saved play-402-win-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=2 #1
+  saved play-402-win-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=3 #1
+  saved play-402-win-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=4 #1
+  saved play-402-win-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 4 局] settle seat=1 #1
+  saved play-403-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 4 局] settle seat=2 #1
+  saved play-403-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 4 局] settle seat=3 #1
+  saved play-403-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+  [第 4 局] settle seat=4 #1
+  saved play-403-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+== 第 5 局 ==
+  [第 5 局] deal seat=None #1
+  saved play-501-deal-seat1.txt
+  saved play-501-deal-seat2.txt
+  saved play-501-deal-seat3.txt
+  saved play-501-deal-seat4.txt
+  [第 5 局] turn seat=2 #1
+  2 號座位：打 西風
+  [第 5 局] discarded seat=2 #1
+  [第 5 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 5 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 5 局] discarded seat=3 #1
+  [第 5 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 5 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 5 局] discarded seat=4 #1
+  [第 5 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 5 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 5 局] discarded seat=1 #1
+  [第 5 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 5 局] turn seat=2 #2
+  2 號座位：打 新牌
+  [第 5 局] discarded seat=2 #2
+  [第 5 局] draw seat=3 #2
+  3 號座位：摸牌
+  [第 5 局] turn seat=3 #2
+  3 號座位：打 新牌
+  [第 5 局] discarded seat=3 #2
+  [第 5 局] draw seat=4 #2
+  4 號座位：摸牌
+  [第 5 局] check seat=4 #1
+  4 號座位：可選 ['胡']，選「胡」
+  [第 5 局] win seat=4 #1
+  saved play-502-win-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 5 局] win seat=1 #1
+  saved play-502-win-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 5 局] win seat=2 #1
+  saved play-502-win-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 5 局] win seat=3 #1
+  saved play-502-win-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 5 局] settle seat=4 #1
+  saved play-503-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 5 局] settle seat=1 #1
+  saved play-503-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 5 局] settle seat=2 #1
+  saved play-503-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 5 局] settle seat=3 #1
+  saved play-503-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+== 第 6 局 ==
+  [第 6 局] deal seat=None #1
+  saved play-601-deal-seat1.txt
+  saved play-601-deal-seat2.txt
+  saved play-601-deal-seat3.txt
+  saved play-601-deal-seat4.txt

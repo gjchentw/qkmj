@@ -1,0 +1,211 @@
+# 規格情境 ↔ 原版依據的對照表。欄位以 Tab 分隔：規格、requirement、情境、依據類別、快照（空白分隔）、說明。
+# 依據類別：快照＝有原版畫面；原始碼＝擷取不到，依原始碼行為；新要求＝重製版的新要求，原版沒有對應的行為。
+# map_scenarios.py 會檢查這張表與九份規格的情境一一對應，並產生 legacy-screens/scenario-map.md。
+terminal-environment	純文字終端即可完整遊玩	只用鍵盤完成一局	快照	account-09-registered play-123-settle-seat1	所有快照都只用按鍵產生，動作紀錄見 logs/play.log
+terminal-environment	純文字終端即可完整遊玩	遠端終端工作階段	新要求		原版讓玩家以 telnet 或瀏覽器連到伺服器上的用戶端；擷取環境本身就是 tmux 裡的終端工作階段
+terminal-environment	不得沿用 cp950 的位元組等於欄寬假設	以顯示寬度定位	快照	evidence-ambiguous-width evidence-byte-grid	原版的反例：以位元組數定位，同一段輸出轉成 UTF-8 後右側整個位移
+terminal-environment	不得沿用 cp950 的位元組等於欄寬假設	拆字做直式牌	快照	play-101-deal-seat1	原版以位元組把牌名切成上下兩半（qkmjclient/screen.c 的 show_card）；快照是切開後的結果
+terminal-environment	不得沿用 cp950 的位元組等於欄寬假設	與舊資料互通	新要求		原版的公告檔與名稱都是 Big5；capture.sh 以 iconv 產生公告檔
+terminal-environment	依 Unicode 字寬規則計算顯示寬度	框線在 UTF-8 終端對齊	快照	evidence-ambiguous-width	原版的反例：框線被算成 1 欄，右欄往左擠、框線斷開
+terminal-environment	依 Unicode 字寬規則計算顯示寬度	終端把 Ambiguous 字元顯示為 2 欄	快照	play-101-deal-seat1	所有快照都是「每個非 ASCII 字元 2 欄」的格點，相當於這種終端看到的畫面
+terminal-environment	依 Unicode 字寬規則計算顯示寬度	純 ASCII 後備	新要求		原版沒有這個模式
+terminal-environment	顏色能力分層且資訊不只靠顏色	無色模式	原始碼		原版在無色時把牌河的第 2、4 排改成粗體（qkmjclient/qkmj.c:296–303），但變數 color 固定為 1（qkmj.c:223），無色模式實際上不會啟用
+terminal-environment	顏色能力分層且資訊不只靠顏色	高色彩終端	新要求		原版只用 8 色，屬性見 attrs/play-101-deal-seat1.txt
+terminal-environment	80×24 基線尺寸與尺寸調整	剛好 80×24	快照	play-101-deal-seat1	擷取視窗就是 80×24，六個區域都在畫面內
+terminal-environment	80×24 基線尺寸與尺寸調整	終端太小	新要求		原版不處理終端尺寸
+terminal-environment	80×24 基線尺寸與尺寸調整	調整視窗大小	新要求		原版不處理終端尺寸改變
+terminal-environment	手動重繪完整還原畫面	被外部輸出打亂後重繪	快照	play-611-input-full play-613-back-to-play	原版的反例：按 Ctrl-L 之後文字還在，但顏色與粗體全部消失（attrs 從 50 段剩 2 段）
+terminal-environment	技術選型必須重新評估	新專案提出實作技術	新要求		給新專案的流程要求
+terminal-environment	技術選型必須重新評估	引用本規格要求特定技術	新要求		給新專案的流程要求
+tile-glyphs	每張牌以兩個全形字表示	數字牌	快照	play-101-deal-seat1 play-122-win-seat1	直式見自己的手牌，橫式見亮牌後左右兩側
+tile-glyphs	每張牌以兩個全形字表示	字牌	快照	play-304-exhausted-seat2	亮牌後右側是東風、南風、西風、北風、紅中、白板、青發
+tile-glyphs	每張牌以兩個全形字表示	全部牌種都可區分	快照	play-304-exhausted-seat1 play-304-exhausted-seat2 play-304-exhausted-seat3 play-304-exhausted-seat4	完整的牌名表見 qkmjclient/qkmj.c:40–46
+tile-glyphs	直式牌佔兩欄兩列	自己的手牌	快照	play-101-deal-seat1
+tile-glyphs	橫式牌佔四欄一列	下家攤牌	快照	play-122-win-seat1	亮牌後欄 52–55 每列一張橫式牌
+tile-glyphs	依花色上色	預設配色	快照	play-101-deal-seat1	屬性檔列出萬紅、索綠、筒青、風黃、三元洋紅、牌背綠
+tile-glyphs	無色彩時仍可辨識	單色終端	快照	play-613-back-to-play	Ctrl-L 之後顏色消失的畫面等於單色顯示，牌面與牌背仍可分辨
+tile-glyphs	牌背顯示未公開的牌	對家 16 張	快照	play-101-deal-seat1
+tile-glyphs	花牌以單字顯示	補出兩張花	快照	play-118-flower-after-kong-seat4	自己的花牌區是梅、蘭、竹
+tile-glyphs	手牌依固定順序排列	排序結果	快照	play-101-deal-seat1	萬、索、筒、風、三元
+table-screen	打牌畫面的六個區域	四人到齊	快照	play-101-deal-seat1
+table-screen	自己永遠在下方	自己坐南	快照	play-101-deal-seat2	羅盤：下南、右西、上北、左東
+table-screen	自己永遠在下方	自己坐北	快照	play-101-deal-seat4	羅盤：下北、右東、上南、左西
+table-screen	自己的手牌區與選牌代號	開局莊家 17 張	快照	play-101-deal-seat1
+table-screen	自己的手牌區與選牌代號	碰牌之後	快照	play-109-pong-seat4
+table-screen	其他三家的牌區	下家碰牌	快照	play-109-pong-seat3	大頭是阿土的下家
+table-screen	其他三家的牌區	對家暗槓	快照	play-113-concealed-kong-seat3	小明是阿土的對家
+table-screen	共用牌河	出牌加到牌河	快照	play-104-discard-seat1 play-303-river-seat1
+table-screen	共用牌河	被吃走的牌	快照	play-107-chow-seat2
+table-screen	各家花牌區	對家補花	快照	play-101-deal-seat1	對家的秋在 (3,32)
+table-screen	牌局資訊欄	有人摸牌	快照	play-110-draw-prompt-seat1 play-111-check-concealed-kong	摸牌前「剩５８張」，摸牌後「剩５７張」
+table-screen	牌局資訊欄	換莊	快照	play-123-settle-seat1 play-201-deal-seat1	「東風東局」變成「東風南局」
+table-screen	玩家名單與莊家標記	莊家標記	快照	play-201-deal-seat1
+table-screen	動作選擇列與最近出牌提示	對家出牌	快照	play-104-discard-seat3	「對家打（四索）」
+table-screen	方位羅盤與思考時間	輪替	快照	play-109-pong-seat1 play-110-draw-prompt-seat1	反白從上家 (21,64) 移到自己 (22,66)
+table-screen	方位羅盤與思考時間	思考時間	快照	play-104-discard-seat1	出牌前是「0:00」（play-102-throw-default），出牌後 (23,64) 的計時增加
+table-screen	訊息區與對話輸入列	打牌時收到對話	快照	play-604-talk-sent-seat3
+input-controls	單一焦點的輸入模式	打牌模式的游標	快照	play-102-throw-default play-103-throw-moved
+input-controls	單一焦點的輸入模式	動作選擇模式的游標	快照	play-111-check-concealed-kong play-112-check-cursor-on-kong
+input-controls	TAB 在對話與遊戲操作之間切換	選擇動作時先講話	快照	play-605-check-while-talking play-606-check-after-tab play-607-talk-again
+input-controls	打字時不搶焦點	打字中可以碰牌	快照	play-605-check-while-talking play-606-check-after-tab
+input-controls	摸牌鍵	按 Enter 摸牌	快照	play-110-draw-prompt-seat1 play-111-check-concealed-kong
+input-controls	左右選牌並循環	從最左邊往左	原始碼	play-103-throw-moved	快照只有往左三格；兩端循環見 qkmjclient/input.c:57–80
+input-controls	左右選牌並循環	不是自己出牌	原始碼		qkmjclient/input.c:59、71
+input-controls	出牌與代號快速出牌	代號出牌	快照	play-104-discard-seat1	擷取腳本按代號 F 的鍵打出四索，動作紀錄見 logs/play.log
+input-controls	出牌與代號快速出牌	大寫代號	新要求		原版只接受小寫（qkmjclient/input.c:37）
+input-controls	動作選擇按鍵	直接按數字	快照	play-108-discard-seat4 play-109-pong-seat4
+input-controls	動作選擇按鍵	不能執行的動作	原始碼		qkmjclient/input.c:263–264
+input-controls	吃法選擇按鍵	兩種吃法	快照	play-105-eat-choice play-106-eat-choice-moved play-107-chow-seat2	快照是三種吃法
+input-controls	吃法選擇按鍵	只有一種吃法	原始碼		qkmjclient/input.c:320–326
+input-controls	輸入列編輯	刪除中文字	快照	lobby-34-backspace-half-char	原版的反例：按一次 Backspace 只刪掉半個字
+input-controls	輸入列編輯	輸入中文	快照	play-603-talk-typed	擷取腳本直接送出 Big5 位元組；原版的玩家要先下 stty pass8
+input-controls	輸入歷史	叫出上一個指令	快照	lobby-35-history-up lobby-36-history-up-twice lobby-37-history-down
+input-controls	送出內容的解讀	送出指令	快照	lobby-19-input-typed lobby-03-help
+input-controls	問答輸入	輸入密碼	快照	account-06-password-masked
+input-controls	按 Enter 繼續	結算後繼續	快照	play-123-settle-seat1	只接受 Enter：qkmjclient/screen.c:114–127
+input-controls	全域按鍵	用指令離開	快照	lobby-01-quit lobby-39-exit	同桌的離開通知見 session-18-leave-during-play-host
+input-controls	方向鍵的替代按鍵	沒有方向鍵	快照	play-112-check-cursor-on-kong play-106-eat-choice-moved	擷取腳本用「.」移動游標
+input-controls	方向鍵的替代按鍵	CR LF	原始碼		qkmjclient/input.c:542–556
+hand-presentation	開局畫面	自己是莊家	快照	play-101-deal-seat1
+hand-presentation	開局畫面	自己不是莊家	快照	play-101-deal-seat2	莊家是上家，(17,2) 多一張牌背
+hand-presentation	開局自動補花	開局手上有花	快照	play-101-deal-seat4
+hand-presentation	回合指示	輪到對家	快照	play-202-draw-prompt-seat1
+hand-presentation	輪到自己摸牌的提示	無人吃碰後輪到自己	快照	play-110-draw-prompt-seat1
+hand-presentation	出牌的公開	自己出牌	快照	play-104-discard-seat1
+hand-presentation	摸到花牌自動補花	自己摸到花	快照	play-118-flower-after-kong-seat4	加入牌桌的玩家會自動補牌
+hand-presentation	摸到花牌自動補花	桌長摸到花	快照	play-119-flower-drawn-seat1	原版的反例：桌長補花後又出現一次「摸牌」提示
+hand-presentation	可執行動作的提示	對家打出可碰的牌	快照	play-108-discard-seat4
+hand-presentation	可執行動作的提示	自摸	快照	play-203-check-self-draw
+hand-presentation	可執行動作的提示	沒有任何動作	快照	play-104-discard-seat3
+hand-presentation	等所有人決定後才公布結果	碰與吃同時	原始碼		示範牌局沒有安排兩家同時宣告；qkmjclient/qkmj.c:840–868
+hand-presentation	吃碰槓的公開	別人吃牌	快照	play-107-chow-seat1
+hand-presentation	吃碰槓的公開	加槓	快照	play-117-added-kong-seat4
+hand-presentation	胡牌畫面	放槍胡	快照	play-122-win-seat1 play-122-win-seat2 play-122-win-seat3 play-122-win-seat4
+hand-presentation	胡牌畫面	自摸	快照	play-204-win-self-draw-seat1
+hand-presentation	金額統計	東家自摸	快照	play-205-settle-seat1	莊家（南家）自摸；原版的玩家名單要到下一局才更新（play-301-deal-seat1）
+hand-presentation	海底流局	摸到海底沒人胡	快照	play-304-exhausted-seat1	最後一張補了花，張數變成負數，顯示成「剩０  張」
+hand-presentation	局間節奏	有人還沒按	原始碼		qkmjclient/checkscr.c:323–327、qkmjclient/qkmj.c:844
+hand-presentation	提醒	提醒已關閉	快照	lobby-18-beep-note-admin-legacy	響鈴本身不在畫面上：qkmjclient/misc.c:31–41
+hand-presentation	提醒	終端無法發聲	新要求		原版只有響鈴
+preferences	啟動時載入偏好設定	沒有設定檔	快照	account-01-name-prompt
+preferences	啟動時載入偏好設定	設定中有未知項目	快照	account-20-rc-auto-login	設定檔有一列「color red」
+preferences	預設名稱與自動登入	已設定名稱與憑證	快照	account-20-rc-auto-login
+preferences	預設名稱與自動登入	只設定名稱	快照	account-19-rc-name-prefilled
+preferences	連線目標	啟動參數優先	原始碼		qkmjclient/qkmj.c:1017–1027；擷取時都以參數指定伺服器
+preferences	預設牌桌附註	開桌時自動帶附註	快照	account-21-rc-note
+preferences	提醒開關	查詢狀態	快照	lobby-18-beep-note-admin-legacy
+preferences	提醒開關	關閉提醒	快照	lobby-18-beep-note-admin-legacy
+preferences	牌面配色自訂	改筒子顏色	新要求		0.95 說明檔的功能，0.94 沒有
+preferences	顯示模式偏好	保存 ASCII 模式	新要求		原版沒有這個模式
+session	連線與登入的狀態機	新玩家第一次登入	快照	account-01-name-prompt account-04-new-user-confirm account-06-password-masked account-08-password-confirm account-09-registered
+session	登入完成前不處理指令	在名稱提示輸入指令	原始碼		qkmjclient/qkmj.c:746–759，回答直接當成名稱送出
+session	連線與啟動訊息	伺服器沒開	快照	account-22-server-down	結束前的最後畫面
+session	結束時的說明留在終端上	伺服器沒開	快照	account-22-server-down	原版的反例：說明只出現在結束前的畫面
+session	結束時的說明留在終端上	密碼連錯三次	快照	account-16-three-wrong-passwords	原版的反例：沒有任何說明
+session	名稱輸入	直接按 Enter	快照	account-02-name-empty
+session	名稱輸入	名稱含空白	快照	account-18-name-with-space	原版的反例：顯示「Invalid username!」後中斷
+session	既有帳號輸入密碼	打錯一次	快照	account-11-wrong-password
+session	既有帳號輸入密碼	連錯三次	快照	account-16-three-wrong-passwords
+session	新名稱當場註冊	註冊新帳號	快照	account-04-new-user-confirm account-09-registered
+session	新名稱當場註冊	不想用這個名稱	快照	account-05-rename-prompt
+session	新名稱當場註冊	名稱已被別人註冊	快照	account-10-password-prompt
+session	重複登入	踢掉舊連線	快照	account-12-duplicate-login account-13-duplicate-login-yes account-14-killed-by-duplicate
+session	伺服器拒絕進入	人數已滿	原始碼		上限是 200 人，qkmjserver/mjgps.c:826
+session	被伺服器中斷連線	被管理者踢下線	快照	account-14-killed-by-duplicate	同樣是被伺服器中斷，顯示「Closed by QKMJ Server.」；/kill 見 qkmjserver/mjgps.c
+session	修改密碼	修改成功	快照	lobby-20-passwd-old lobby-22-passwd-new lobby-24-passwd-changed
+session	玩家位置的狀態機	牌局中有人離開	快照	session-17-leave-during-play session-18-leave-during-play-host session-19-leave-during-play-member
+session	各位置可用的指令	成員想開桌	快照	session-02-serv-join-at-table	快照是桌長；成員走同一段程式（qkmjclient/command.c:255–258）
+session	牌桌的狀態機	打牌中桌長離開	快照	session-20-close-during-play-host session-21-close-during-play-member
+session	座位分配	中間有人離開後補位	原始碼		qkmjclient/socket.c:132–140
+session	牌桌人數只計入已入座的玩家	加入時連線失敗	新要求		原版在收到加入要求時就把人數加一（qkmjserver/mjgps.c:993–1044）
+session	大廳畫面	查詢結果	快照	lobby-05-player-lurker
+session	登入後的進場訊息	公告很長	原始碼		fork 版伺服器不會觸發分頁；qkmjclient/screen.c:757–783
+session	斜線指令的解析	大小寫	快照	lobby-04-unknown-talk-empty-table	輸入的是「/Free」與「/TABLE」
+session	斜線指令的解析	未知指令	快照	lobby-04-unknown-talk-empty-table
+session	查詢類指令	用別名查線上玩家	快照	lobby-05-player-lurker	第二組列表是 /list 的結果
+session	牌桌類指令	用簡寫開桌	原始碼		擷取時用的是 /serv；簡寫見 qkmjclient/command.c:248–249
+session	溝通與個人指令	用 /exit 離開	快照	lobby-39-exit
+session	/HELP 的內容	查看說明	快照	lobby-03-help
+session	管理者指令	一般玩家試用廣播	快照	lobby-18-beep-note-admin-legacy	/broadcast 與 /kill 都沒有任何回應
+session	不沿用的指令	輸入除錯指令	快照	lobby-18-beep-note-admin-legacy	原版的反應：/sit、/preserve1 有訊息，/login、/exec、/show 沒有反應
+session	線上玩家列表	三人在線	快照	lobby-05-player-lurker	快照是四人
+session	牌桌與空桌列表	有一桌已滿	快照	session-16-table-full
+session	閒置玩家列表	找人湊桌	快照	lobby-06-table-free-lurker
+session	尋找玩家	對方在牌桌內	快照	lobby-08-find
+session	玩家狀態	新手查自己	快照	lobby-07-stat
+session	牌桌成員查詢	查自己這桌	快照	lobby-10-who-own-table
+session	私訊	私訊不同桌的玩家	快照	lobby-11-msg-sender lobby-12-msg-receiver
+session	私訊	私訊同桌的玩家	快照	lobby-13-msg-same-table-sender lobby-14-msg-same-table-receiver
+session	邀請	邀請成功	快照	lobby-15-invite-sender lobby-16-invite-receiver
+session	邀請	不在牌桌時邀請	快照	lobby-16-invite-receiver lobby-17-invite-from-idle	原版的反例：對方收到一張不存在的牌桌的邀請
+session	開桌	開桌成功	快照	session-01-serv lobby-06-table-free-lurker
+session	開桌	金額不足	原始碼		qkmjserver/mjgps.c:1076–1090
+session	加入牌桌	加入成功	快照	session-04-join-member session-05-join-host
+session	無法加入時的說明	牌桌已滿	快照	session-16-table-full
+session	無法加入時的說明	桌長名稱打錯	快照	session-03-join-not-found
+session	湊滿四人自動開打	第四人加入	快照	play-101-deal-seat1 play-101-deal-seat2 play-101-deal-seat3 play-101-deal-seat4
+session	牌桌附註	桌長設定附註	快照	lobby-06-table-free-lurker
+session	牌桌附註	開桌前先設定附註	快照	lobby-06-table-free-lurker	小華先 /note 再 /serv
+session	同桌對話	打牌中聊天	快照	play-604-talk-sent-seat1 play-604-talk-sent-seat3
+session	同桌對話	在大廳說話	快照	lobby-04-unknown-talk-empty-table	原版的反例：只顯示在自己的畫面
+session	一般成員離開	牌局中有人離開	快照	session-17-leave-during-play session-18-leave-during-play-host session-19-leave-during-play-member
+session	離開牌桌後的大廳訊息	等桌時離開	快照	session-09-leave-member
+session	桌長離開即解散	桌長關桌	快照	session-12-close-host session-13-close-member session-14-table-after-close
+session	踢人	桌長踢人	快照	session-07-kick-host session-08-kicked	原版被踢的人沒有看到任何說明
+session	踢人	一般成員試圖踢人	快照	session-06-kick-by-member
+session	與牌桌失去連線	桌長斷線	原始碼		原版直接回到大廳，沒有說明：qkmjclient/qkmj.c:903–914
+client-shell	頂層狀態與畫面	開桌之後	快照	session-01-serv
+client-shell	登入問答	名稱超過長度	快照	account-17-name-max-length
+client-shell	大廳與等桌的輸入	大廳按 TAB	快照	lobby-38-tab-in-lobby
+client-shell	進入打牌畫面	開局時正在打字	新要求		原版每局開始都切到打牌模式：qkmjclient/qkmj.c:477
+client-shell	打牌畫面的輸入模式	對話中出現可碰的牌	快照	play-605-check-while-talking play-606-check-after-tab
+client-shell	摸打狀態	等待時按 Enter	原始碼		qkmjclient/input.c:104–217
+client-shell	各模式接受的按鍵	動作選擇時按不可用的數字	原始碼		qkmjclient/input.c:263–264
+client-shell	游標位置	選牌	快照	play-103-throw-moved	游標在 (15,38)，是從新牌位置往左第三張的欄
+client-shell	選牌的預設位置	摸牌後直接出牌	快照	play-102-throw-default	擷取腳本沒有指定時就按 Enter 打新牌，見 logs/play.log
+client-shell	結果畫面與按 Enter 繼續	胡牌後按兩次 Enter	快照	play-122-win-seat1 play-123-settle-seat1 play-201-deal-seat1
+client-shell	提示期間不得凍結	結算時有人說話	新要求		原版的提示是同步迴圈：qkmjclient/screen.c:114–127
+client-shell	回到大廳畫面	同桌有人離開	快照	session-18-leave-during-play-host session-19-leave-during-play-member
+client-shell	隨時可以離開與重繪	在問答時按 Ctrl-C	原始碼		qkmjclient/qkmj.c:1009
+screen-matrix	原版格線與 2 欄字元規則	寬度不明確的框線	快照	play-101-deal-seat1 evidence-ambiguous-width
+screen-matrix	原版格線與 2 欄字元規則	較大的終端	新要求		原版固定畫在左上角
+screen-matrix	使用的字元	對家的一張牌背	快照	play-101-deal-seat1
+screen-matrix	純 ASCII 模式的字元對照	ASCII 模式的牌桌框	新要求		原版沒有這個模式
+screen-matrix	大廳畫面框架	登入後的大廳	快照	account-09-registered
+screen-matrix	打牌畫面框架	四人到齊	快照	play-101-deal-seat1
+screen-matrix	訊息區的位置與捲動	切到打牌畫面後的第一則訊息	快照	play-101-deal-seat1
+screen-matrix	訊息區的位置與捲動	訊息區已滿	快照	play-609-who-in-table play-610-stat-in-play
+screen-matrix	訊息區的位置與捲動	超過寬度的訊息	快照	lobby-27-message-wrap
+screen-matrix	輸入欄與提示的位置	詢問名稱	快照	account-01-name-prompt
+screen-matrix	公告分頁視窗	公告有 30 列	原始碼		fork 版伺服器不會觸發分頁；qkmjclient/screen.c:757–783
+screen-matrix	資訊欄	連莊數為 0	快照	play-101-deal-seat1
+screen-matrix	資訊欄	剩 5 張	原始碼		快照中的張數都是兩位數；補零見 qkmjclient/screen.c:844–875
+screen-matrix	玩家名單	2 號座位做莊	快照	play-201-deal-seat1
+screen-matrix	動作選擇列	可以碰	快照	play-108-discard-seat4
+screen-matrix	最近出牌框	對家打出七索	快照	play-104-discard-seat3	快照是「對家打（四索）」
+screen-matrix	吃法選擇框	兩種吃法	快照	play-105-eat-choice	快照是三種吃法
+screen-matrix	牌面的直式與橫式	直式的一萬	快照	play-201-deal-seat1
+screen-matrix	牌桌框	開局	快照	play-101-deal-seat1
+screen-matrix	牌河	第 18 張出牌	快照	play-303-river-seat1
+screen-matrix	自己的手牌與選牌代號	16 張加新牌	快照	play-101-deal-seat1
+screen-matrix	自己的手牌與選牌代號	碰過一組之後	快照	play-608-pong-after-talk
+screen-matrix	自己的牌組	吃上家的一萬	快照	play-107-chow-seat2	快照是用五索、六索吃四索
+screen-matrix	對家的牌區	對家的第一組碰牌	快照	play-109-pong-seat2
+screen-matrix	下家的牌區	下家的第一組碰牌	快照	play-109-pong-seat3
+screen-matrix	上家的牌區	上家的第一組碰牌	快照	play-109-pong-seat1
+screen-matrix	其他玩家的新牌位置	亮出對家的暗槓	快照	play-122-win-seat3	原版的反例：翻開的是最左邊那張
+screen-matrix	其他玩家的新牌位置	下家摸牌	快照	play-101-deal-seat4 play-104-discard-seat4
+screen-matrix	花牌區	對家補出梅	快照	play-101-deal-seat2	大頭是小華的對家，梅在 (3,28)
+screen-matrix	方位羅盤	輪到對家	快照	play-202-draw-prompt-seat1
+screen-matrix	思考時間	自己的計時	快照	play-122-win-seat3
+screen-matrix	每局開始的重畫範圍	下一局開始	快照	play-201-deal-seat1
+screen-matrix	胡牌畫面	放槍	快照	play-122-win-seat1
+screen-matrix	胡牌畫面	七個台型	快照	play-204-win-self-draw-seat1
+screen-matrix	金額統計畫面	東家自摸，三家各付 1500	快照	play-123-settle-seat1 play-205-settle-seat1
+screen-matrix	海底流局畫面	流局	快照	play-304-exhausted-seat1
+screen-matrix	名單類回應的格式	線上玩家	快照	lobby-05-player-lurker
+screen-matrix	牌桌列表的格式	兩人的牌桌	快照	lobby-06-table-free-lurker
+screen-matrix	查詢結果的格式	查詢不在線上的人	快照	lobby-08-find
+screen-matrix	說明畫面的內容	說明的對齊	快照	lobby-03-help
+screen-matrix	啟動與登入後的訊息	登入成功	快照	account-09-registered
+client-shell	游標位置	問答時的游標	快照	account-03-name-typed	

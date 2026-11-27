@@ -1,0 +1,9 @@
+# 只把建置原版需要的目錄送進 build context
+*
+!qkmjclient
+!qkmjserver
+!docs/qkmj-ux/capture
+**/*.o
+qkmjclient/qkmj
+qkmjserver/mjgps
+qkmjserver/mjrec

@@ -1,0 +1,232 @@
+快照	游標(列,欄)	狀態
+account-01-name-prompt	23,27	問答：詢問名稱
+account-02-name-empty	23,27	問答：名稱空白後再問一次
+account-03-name-typed	23,31	問答：已輸入名稱
+account-04-new-user-confirm	23,56	問答：新名稱確認
+account-05-rename-prompt	23,31	問答：不使用此名稱
+account-06-password-masked	23,33	問答：密碼遮蔽
+account-07-password-mismatch	23,45	問答：兩次密碼不同
+account-08-password-confirm	23,35	問答：再輸入一次確認
+account-09-registered	23,11	大廳：註冊完成後的進場訊息
+account-10-password-prompt	23,27	問答：既有帳號詢問密碼
+account-11-wrong-password	23,41	問答：密碼錯誤
+account-12-duplicate-login	23,50	問答：重複登入
+account-13-duplicate-login-yes	23,11	大廳：回答 y 之後進入大廳
+account-14-killed-by-duplicate	23,11	結束前的最後畫面：舊連線被中斷
+account-15-duplicate-login-no	23,11	結束前的最後畫面：重複登入回答否
+account-16-three-wrong-passwords	23,11	結束前的最後畫面：連續三次密碼錯誤
+account-17-name-max-length	23,37	問答：名稱輸入 15 個字元
+account-18-name-with-space	6,24	結束前的最後畫面：名稱含空白
+account-19-rc-name-prefilled	23,31	問答：偏好設定只有名稱，名稱提示已先填好
+account-20-rc-auto-login	23,11	大廳：偏好設定有名稱與密碼，不詢問直接登入；不認得的設定被略過
+account-21-rc-note	23,11	大廳：別人看到偏好設定裡的附註
+account-22-server-down	2,22	結束前的最後畫面：連不上伺服器
+evidence-byte-grid	15,45	對照用：逐位元組格點擷取的正確畫面
+lobby-01-quit	23,16	結束前的最後畫面：/quit
+lobby-02-entered	23,11	大廳：登入後的進場訊息（第 5 位註冊者）
+lobby-03-help	23,11	大廳：/help
+lobby-04-unknown-talk-empty-table	23,11	大廳：未知指令、不在牌桌時的一般文字、沒有牌桌時的 /free 與 /table
+lobby-05-player-lurker	23,11	大廳：/player、/list、/lurker
+lobby-06-table-free-lurker	23,11	大廳：有一桌 2 人時的 /table、/free、/lurker
+lobby-07-stat	23,11	大廳：/stat、/stat 名稱、查無此人
+lobby-08-find	23,11	大廳：/find 的各種結果
+lobby-09-who	23,11	大廳：/who 桌長、/who 不是桌長的人、/who 不帶名稱
+lobby-10-who-own-table	23,11	等桌：桌長查自己這桌
+lobby-11-msg-sender	23,11	大廳：私訊的送出者
+lobby-12-msg-receiver	23,11	大廳：私訊的接收者
+lobby-13-msg-same-table-sender	23,11	等桌：對同桌的人私訊，以及同桌對話
+lobby-14-msg-same-table-receiver	23,11	等桌：同桌的人收到的內容
+lobby-15-invite-sender	23,11	等桌：/invite 的送出者
+lobby-16-invite-receiver	23,11	大廳：收到邀請；自己不在牌桌時送出 /invite
+lobby-17-invite-from-idle	23,11	大廳：收到不在牌桌的人送出的邀請
+lobby-18-beep-note-admin-legacy	23,11	大廳：/beep、/note、管理指令與不沿用的指令
+lobby-19-input-typed	23,18	大廳：輸入欄已輸入指令
+lobby-20-passwd-old	23,31	問答：/passwd 詢問原密碼
+lobby-21-passwd-wrong	23,29	按 Enter 繼續：原密碼錯誤
+lobby-22-passwd-new	23,33	問答：/passwd 詢問新密碼
+lobby-23-passwd-mismatch	23,33	按 Enter 繼續：兩次新密碼不同
+lobby-24-passwd-changed	23,22	按 Enter 繼續：密碼已更改
+lobby-25-input-full	23,73	大廳：輸入欄打到寬度上限
+lobby-26-input-cut-half-char	23,11	等桌：輸入欄上限是 63 個位元組，最後一個中文字被切成一半
+lobby-27-message-wrap	23,11	大廳：超過訊息區寬度的訊息換到下一列
+lobby-28-edit-left	23,14	對話模式：輸入 abcdef 後按三次左鍵
+lobby-29-edit-insert	23,15	對話模式：在游標處插入 X
+lobby-30-edit-home	23,11	對話模式：Ctrl-A 跳到開頭
+lobby-31-edit-delete	23,11	對話模式：Ctrl-D 刪除游標處的字
+lobby-32-edit-end-backspace	23,16	對話模式：Ctrl-E 跳到結尾後按 Backspace
+lobby-33-edit-clear	23,11	對話模式：Ctrl-U 清空
+lobby-34-backspace-half-char	23,16	對話模式：輸入「碰碰胡」後按一次 Backspace，只刪掉半個字
+lobby-35-history-up	23,18	對話模式：按上鍵叫出上一筆輸入
+lobby-36-history-up-twice	23,16	對話模式：再按 Ctrl-P 叫出更早的一筆
+lobby-37-history-down	23,18	對話模式：按下鍵回到較新的一筆
+lobby-38-tab-in-lobby	23,11	大廳：按 TAB 沒有作用
+lobby-39-exit	23,16	結束前的最後畫面：/exit
+play-101-deal-seat1	15,45	第 1 局發完牌、補完花（1 號座位）
+play-101-deal-seat2	15,45	第 1 局發完牌、補完花（2 號座位）
+play-101-deal-seat3	15,45	第 1 局發完牌、補完花（3 號座位）
+play-101-deal-seat4	15,45	第 1 局發完牌、補完花（4 號座位）
+play-102-throw-default	15,45	打牌模式：莊家第一手，選牌停在新牌位置
+play-103-throw-moved	15,38	打牌模式：按三次左鍵後的選牌位置
+play-104-discard-seat1	15,45	小明打出四索（1 號座位）；小華可以吃
+play-104-discard-seat2	13,60	小明打出四索（2 號座位）；小華可以吃
+play-104-discard-seat3	15,45	小明打出四索（3 號座位）；小華可以吃
+play-104-discard-seat4	15,45	小明打出四索（4 號座位）；小華可以吃
+play-105-eat-choice	16,61	吃法選擇：三種吃法，游標在第一種
+play-106-eat-choice-moved	16,69	吃法選擇：游標移到第三種
+play-107-chow-seat1	15,45	小華吃四索成立（1 號座位）
+play-107-chow-seat2	15,45	小華吃四索成立（2 號座位）
+play-107-chow-seat3	15,45	小華吃四索成立（3 號座位）
+play-107-chow-seat4	15,45	小華吃四索成立（4 號座位）
+play-108-discard-seat1	15,45	小華打出西風（1 號座位）；大頭可以碰
+play-108-discard-seat2	15,45	小華打出西風（2 號座位）；大頭可以碰
+play-108-discard-seat3	15,45	小華打出西風（3 號座位）；大頭可以碰
+play-108-discard-seat4	13,60	小華打出西風（4 號座位）；大頭可以碰
+play-109-pong-seat1	15,45	大頭碰西風成立（1 號座位）
+play-109-pong-seat2	15,45	大頭碰西風成立（2 號座位）
+play-109-pong-seat3	15,45	大頭碰西風成立（3 號座位）
+play-109-pong-seat4	15,45	大頭碰西風成立（4 號座位）
+play-110-draw-prompt-seat1	15,45	大頭打出九筒後輪到小明摸牌（1 號座位）
+play-110-draw-prompt-seat2	15,45	大頭打出九筒後輪到小明摸牌（2 號座位）
+play-110-draw-prompt-seat3	15,45	大頭打出九筒後輪到小明摸牌（3 號座位）
+play-110-draw-prompt-seat4	15,45	大頭打出九筒後輪到小明摸牌（4 號座位）
+play-111-check-concealed-kong	13,60	動作選擇：小明摸到第四張九萬，游標在「無」
+play-112-check-cursor-on-kong	13,69	動作選擇：游標移到「杠」
+play-113-concealed-kong-seat1	15,45	小明暗槓成立，出現摸牌提示（1 號座位）
+play-113-concealed-kong-seat2	15,45	小明暗槓成立，出現摸牌提示（2 號座位）
+play-113-concealed-kong-seat3	15,45	小明暗槓成立，出現摸牌提示（3 號座位）
+play-113-concealed-kong-seat4	15,45	小明暗槓成立，出現摸牌提示（4 號座位）
+play-114-discard-seat1	15,45	小明打出紅中（1 號座位）；阿土可以碰或槓
+play-114-discard-seat2	15,45	小明打出紅中（2 號座位）；阿土可以碰或槓
+play-114-discard-seat3	13,60	小明打出紅中（3 號座位）；阿土可以碰或槓
+play-114-discard-seat4	15,45	小明打出紅中（4 號座位）；阿土可以碰或槓
+play-115-exposed-kong-seat1	15,45	阿土明槓紅中成立（1 號座位）
+play-115-exposed-kong-seat2	15,45	阿土明槓紅中成立（2 號座位）
+play-115-exposed-kong-seat3	15,45	阿土明槓紅中成立（3 號座位）
+play-115-exposed-kong-seat4	15,45	阿土明槓紅中成立（4 號座位）
+play-116-check-added-kong-seat1	15,45	大頭摸到第四張西風，可以加槓（1 號座位）
+play-116-check-added-kong-seat2	15,45	大頭摸到第四張西風，可以加槓（2 號座位）
+play-116-check-added-kong-seat3	15,45	大頭摸到第四張西風，可以加槓（3 號座位）
+play-116-check-added-kong-seat4	13,60	大頭摸到第四張西風，可以加槓（4 號座位）
+play-117-added-kong-seat1	15,45	大頭加槓成立（1 號座位）
+play-117-added-kong-seat2	15,45	大頭加槓成立（2 號座位）
+play-117-added-kong-seat3	15,45	大頭加槓成立（3 號座位）
+play-117-added-kong-seat4	15,45	大頭加槓成立（4 號座位）
+play-118-flower-after-kong-seat1	15,45	大頭槓後補到蘭，再補一張（1 號座位）
+play-118-flower-after-kong-seat2	15,45	大頭槓後補到蘭，再補一張（2 號座位）
+play-118-flower-after-kong-seat3	15,45	大頭槓後補到蘭，再補一張（3 號座位）
+play-118-flower-after-kong-seat4	15,45	大頭槓後補到蘭，再補一張（4 號座位）
+play-119-flower-drawn-seat1	15,45	小明摸到冬，補花後再次出現摸牌提示（1 號座位）
+play-119-flower-drawn-seat2	15,45	小明摸到冬，補花後再次出現摸牌提示（2 號座位）
+play-119-flower-drawn-seat3	15,45	小明摸到冬，補花後再次出現摸牌提示（3 號座位）
+play-119-flower-drawn-seat4	15,45	小明摸到冬，補花後再次出現摸牌提示（4 號座位）
+play-120-second-pong-seat1	15,45	大頭碰五筒，成為他的第二組牌組（1 號座位）
+play-120-second-pong-seat2	15,45	大頭碰五筒，成為他的第二組牌組（2 號座位）
+play-120-second-pong-seat3	15,45	大頭碰五筒，成為他的第二組牌組（3 號座位）
+play-120-second-pong-seat4	15,45	大頭碰五筒，成為他的第二組牌組（4 號座位）
+play-121-discard-seat1	15,45	小明打出九索（1 號座位）；阿土可以胡
+play-121-discard-seat2	15,45	小明打出九索（2 號座位）；阿土可以胡
+play-121-discard-seat3	13,60	小明打出九索（3 號座位）；阿土可以胡
+play-121-discard-seat4	15,45	小明打出九索（4 號座位）；阿土可以胡
+play-122-win-seat1	23,34	胡牌畫面：阿土胡小明的九索（1 號座位）
+play-122-win-seat2	23,34	胡牌畫面：阿土胡小明的九索（2 號座位）
+play-122-win-seat3	23,34	胡牌畫面：阿土胡小明的九索（3 號座位）
+play-122-win-seat4	23,34	胡牌畫面：阿土胡小明的九索（4 號座位）
+play-123-settle-seat1	23,34	金額統計（1 號座位）
+play-123-settle-seat2	23,34	金額統計（2 號座位）
+play-123-settle-seat3	23,34	金額統計（3 號座位）
+play-123-settle-seat4	23,34	金額統計（4 號座位）
+play-201-deal-seat1	15,45	第 2 局發完牌（1 號座位）；莊家換成小華
+play-201-deal-seat2	15,45	第 2 局發完牌（2 號座位）；莊家換成小華
+play-201-deal-seat3	15,45	第 2 局發完牌（3 號座位）；莊家換成小華
+play-201-deal-seat4	15,45	第 2 局發完牌（4 號座位）；莊家換成小華
+play-202-draw-prompt-seat1	15,45	莊家出牌後輪到阿土摸牌（1 號座位）
+play-202-draw-prompt-seat2	15,45	莊家出牌後輪到阿土摸牌（2 號座位）
+play-202-draw-prompt-seat3	15,45	莊家出牌後輪到阿土摸牌（3 號座位）
+play-202-draw-prompt-seat4	15,45	莊家出牌後輪到阿土摸牌（4 號座位）
+play-203-check-self-draw	13,60	動作選擇：小華摸到四萬，可以胡
+play-204-win-self-draw-seat1	23,34	胡牌畫面：莊家小華自摸，台型 7 項（1 號座位）
+play-204-win-self-draw-seat2	23,34	胡牌畫面：莊家小華自摸，台型 7 項（2 號座位）
+play-204-win-self-draw-seat3	23,34	胡牌畫面：莊家小華自摸，台型 7 項（3 號座位）
+play-204-win-self-draw-seat4	23,34	胡牌畫面：莊家小華自摸，台型 7 項（4 號座位）
+play-205-settle-seat1	23,34	金額統計：莊家自摸（1 號座位）
+play-205-settle-seat2	23,34	金額統計：莊家自摸（2 號座位）
+play-205-settle-seat3	23,34	金額統計：莊家自摸（3 號座位）
+play-205-settle-seat4	23,34	金額統計：莊家自摸（4 號座位）
+play-301-deal-seat1	15,45	第 3 局發完牌（1 號座位）；小華連莊，連莊數 1
+play-301-deal-seat2	15,45	第 3 局發完牌（2 號座位）；小華連莊，連莊數 1
+play-301-deal-seat3	15,45	第 3 局發完牌（3 號座位）；小華連莊，連莊數 1
+play-301-deal-seat4	15,45	第 3 局發完牌（4 號座位）；小華連莊，連莊數 1
+play-302-river-seat1	15,45	牌河第一排排滿 17 張（1 號座位）
+play-302-river-seat2	15,45	牌河第一排排滿 17 張（2 號座位）
+play-302-river-seat3	15,45	牌河第一排排滿 17 張（3 號座位）
+play-302-river-seat4	15,45	牌河第一排排滿 17 張（4 號座位）
+play-303-river-seat1	15,45	牌河排到第三排（1 號座位）
+play-303-river-seat2	15,45	牌河排到第三排（2 號座位）
+play-303-river-seat3	15,45	牌河排到第三排（3 號座位）
+play-303-river-seat4	15,45	牌河排到第三排（4 號座位）
+play-304-exhausted-seat1	23,34	海底流局（1 號座位）
+play-304-exhausted-seat2	23,34	海底流局（2 號座位）
+play-304-exhausted-seat3	23,34	海底流局（3 號座位）
+play-304-exhausted-seat4	23,34	海底流局（4 號座位）
+play-401-deal-seat1	15,45	第 4 局發完牌（1 號座位）；流局後連莊數 2
+play-401-deal-seat2	15,45	第 4 局發完牌（2 號座位）；流局後連莊數 2
+play-401-deal-seat3	15,45	第 4 局發完牌（3 號座位）；流局後連莊數 2
+play-401-deal-seat4	15,45	第 4 局發完牌（4 號座位）；流局後連莊數 2
+play-402-win-seat1	23,34	胡牌畫面：連二的莊家小華自摸（1 號座位）
+play-402-win-seat2	23,34	胡牌畫面：連二的莊家小華自摸（2 號座位）
+play-402-win-seat3	23,34	胡牌畫面：連二的莊家小華自摸（3 號座位）
+play-402-win-seat4	23,34	胡牌畫面：連二的莊家小華自摸（4 號座位）
+play-403-settle-seat1	23,34	金額統計：連二的莊家自摸（1 號座位）
+play-403-settle-seat2	23,34	金額統計：連二的莊家自摸（2 號座位）
+play-403-settle-seat3	23,34	金額統計：連二的莊家自摸（3 號座位）
+play-403-settle-seat4	23,34	金額統計：連二的莊家自摸（4 號座位）
+play-501-deal-seat1	15,45	第 5 局發完牌（1 號座位）；連莊數 3
+play-501-deal-seat2	15,45	第 5 局發完牌（2 號座位）；連莊數 3
+play-501-deal-seat3	15,45	第 5 局發完牌（3 號座位）；連莊數 3
+play-501-deal-seat4	15,45	第 5 局發完牌（4 號座位）；連莊數 3
+play-502-win-seat1	23,34	胡牌畫面：大頭自摸，莊家連三（1 號座位）
+play-502-win-seat2	23,34	胡牌畫面：大頭自摸，莊家連三（2 號座位）
+play-502-win-seat3	23,34	胡牌畫面：大頭自摸，莊家連三（3 號座位）
+play-502-win-seat4	23,34	胡牌畫面：大頭自摸，莊家連三（4 號座位）
+play-503-settle-seat1	23,34	金額統計：閒家自摸、莊家連三（1 號座位）
+play-503-settle-seat2	23,34	金額統計：閒家自摸、莊家連三（2 號座位）
+play-503-settle-seat3	23,34	金額統計：閒家自摸、莊家連三（3 號座位）
+play-503-settle-seat4	23,34	金額統計：閒家自摸、莊家連三（4 號座位）
+play-601-deal-seat1	15,45	第 6 局發完牌（1 號座位）；莊家換成阿土
+play-601-deal-seat2	15,45	第 6 局發完牌（2 號座位）；莊家換成阿土
+play-601-deal-seat3	15,45	第 6 局發完牌（3 號座位）；莊家換成阿土
+play-601-deal-seat4	15,45	第 6 局發完牌（4 號座位）；莊家換成阿土
+play-602-talk-mode	23,11	對話模式：按 TAB 後游標在輸入欄開頭
+play-603-talk-typed	23,21	對話模式：已輸入 5 個中文字
+play-604-talk-sent-seat1	23,11	對話模式：送出後的訊息區（送出者）
+play-604-talk-sent-seat3	15,45	打牌模式：同桌的人看到對話
+play-605-check-while-talking	23,19	對話模式：打字時出現可宣告的選項，游標仍在輸入欄
+play-606-check-after-tab	13,60	動作選擇：按 TAB 後游標到動作列
+play-607-talk-again	23,19	對話模式：再按 TAB 回到輸入欄，游標在已輸入文字之後
+play-608-pong-after-talk	15,45	打牌模式：碰牌成立，輸入欄保留還沒送出的文字
+play-609-who-in-table	23,11	對話模式：在牌桌內輸入 /who
+play-610-stat-in-play	23,11	對話模式：打牌畫面的訊息區只有 4 列
+play-611-input-full	23,53	對話模式：輸入欄打到寬度上限
+play-612-long-talk-seat2	15,45	打牌模式：收到佔滿輸入欄寬度的對話
+play-613-back-to-play	15,45	打牌模式：按 Ctrl-L 重繪並按 TAB 回到打牌模式
+session-01-serv	23,11	等桌：開桌後的三行說明
+session-02-serv-join-at-table	23,11	等桌：已在牌桌時再開桌或加入
+session-03-join-not-found	23,11	大廳：查無此桌、/join 不帶名稱、閒置時 /leave 與 /kick
+session-04-join-member	23,11	等桌：加入者看到的訊息
+session-05-join-host	23,11	等桌：桌長看到有人加入
+session-06-kick-by-member	23,11	等桌：一般成員使用 /kick
+session-07-kick-host	23,11	等桌：桌長使用 /kick 的各種結果
+session-08-kicked	23,11	大廳：被踢的人
+session-09-leave-member	23,11	大廳：一般成員離開
+session-10-leave-seen-by-host	23,11	等桌：桌長看到成員離開
+session-11-leave-seen-by-member	23,11	等桌：其他成員看到有人離開
+session-12-close-host	23,11	大廳：桌長關桌
+session-13-close-member	23,11	大廳：桌長關桌時的成員
+session-14-table-after-close	23,11	大廳：關桌後的 /table
+session-15-three-seated	23,11	等桌：三人入座
+session-16-table-full	23,11	大廳：人數已滿，以及滿桌時的 /table、/free、/who、/lurker
+session-17-leave-during-play	23,11	大廳：打牌中自己離開
+session-18-leave-during-play-host	23,11	等桌：打牌中有成員離開，桌長回到大廳畫面
+session-19-leave-during-play-member	23,11	等桌：打牌中有成員離開，其他成員回到大廳畫面
+session-20-close-during-play-host	23,11	大廳：打牌中桌長關桌
+session-21-close-during-play-member	23,11	大廳：打牌中桌長關桌時的成員
