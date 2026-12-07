@@ -6,6 +6,7 @@
 - 內容取自 `add-qkmj-uiux-baseline-specs` 的 design.md 附錄 B 到 G（封存在 `openspec/changes/archive/2026-11-27-add-qkmj-uiux-baseline-specs/`），章節編號沿用原本的附錄字母。附錄 A（畫面座標）已經成為 `qkmj-ux/screen-matrix` 規格，不在這裡重複。
 - 每一節最後的「原版依據」列出對應的畫面快照或原始碼位置。快照的讀法見 [`legacy-screens/README.md`](legacy-screens/README.md)。
 - 文中提到「`add-qkmj-rules-baseline-specs` 的 design.md」的地方，指的是規則那一批規格的設計文件，位於 `openspec/changes/archive/2026-11-27-add-qkmj-rules-baseline-specs/`。
+- 文中提到「`add-qkmj-riichi-baseline-specs`」的地方，指的是聽牌宣告（立直與天聽）那一批規格，封存在 `openspec/changes/archive/2026-12-08-add-qkmj-riichi-baseline-specs/`。
 
 ## 附錄 B：原版牌面代碼與配色
 
@@ -33,6 +34,7 @@
 | 打牌 | Enter／Space | 摸牌，或打出選中的牌 |
 | 打牌 | a–q | 直接打出該代號的牌 |
 | 動作選擇 | 0–4 | 直接選無／吃／碰／杠／胡 |
+| 動作選擇、打牌（輪到自己出牌） | 5（0.95 才有） | 宣告聽牌，再按一次取消；規格見 `qkmj-ux/ready-declaration`「宣告聽牌的按鍵」 |
 | 動作選擇 | ← → 或 `,` `.`，再按 Enter／Space | 移動後確認 |
 | 吃法選擇 | 組合的第一個數字 | 直接選定 |
 | 任何遊戲模式 | TAB | 切換到對話；在對話中再按 TAB 切回 |
@@ -57,6 +59,7 @@
 - **6 台**：四暗刻、四杠子
 - **8 台**：大三元、小四喜、清一色、字一色、七搶一、五暗刻、清老頭
 - **16 台**：大四喜、八仙過海、天胡、地胡、人胡
+- **聽牌宣告（0.95 才有）**：立直 1 台、天聽 8 台（0.95p4 台型表第 53、54 項），條件見 `qkmj-rules/scoring`「聽牌宣告台型」
 
 原版的金額公式：每位付錢者付「底 + 台數 × 每台」；付錢者是莊家時，台數另加 1 + 連莊數 × 2。自摸由其他三家各付一份，放槍由放槍者獨付。預設底為 500、每台 200。
 
@@ -99,12 +102,13 @@
 
 ## 附錄 F：候選功能（不在本批規格內）
 
+**立直與天聽已經不是候選功能。** 原作者 0.95 版的聽牌宣告由 `add-qkmj-riichi-baseline-specs` 寫成規格：規則在 `qkmj-rules/ready-declaration` 與 `qkmj-rules/scoring`「聽牌宣告台型」，畫面與操作在 `qkmj-ux/ready-declaration`，動作選擇列也隨之改成 0.95 的六項排法（`qkmj-ux/screen-matrix`「動作選擇列」）。規格對 0.95p4 執行檔與 0.95p5 快照的追溯見 [`../qkmj-rules/riichi-trace.md`](../qkmj-rules/riichi-trace.md)。下面的清單是仍然沒有納入規格的項目。
+
 - 好友名單（伺服器支援，0.95 說明檔有 `friend` 設定，0.94 用戶端沒有指令）；0.95p3 版伺服器的列表標題為「-------------   目前在線上的牌友   ---------------」，格式與 /PLAYER 相同
 - 刪除自己的帳號、封鎖名單、管理者以密碼登入、人數已滿時列出其他伺服器（0.95p3 版或 fork 版伺服器的功能，規則面的說明見 `add-qkmj-rules-baseline-specs` 的 design.md 待決問題）
 - 牌局紀錄的查詢與重播畫面（fork 版伺服器會記錄每次胡牌的完整結果，但玩家看不到）
 - 依類別開關提醒（0.95 說明檔：吃碰槓胡／輪到自己／訊息／邀請／按鍵繼續）
 - 功能鍵巨集（0.95 說明檔：F1–F4 對應指令）
-- 立直（0.95 規則功能，屬規則範圍）
 - 原作者在 0.95 版加入的操作（出處 `legacy/QKMJ/CHANGES`，完整對照見 `add-qkmj-rules-baseline-specs` 的 design.md 附錄 D）：
   - 選擇吃法時可以按 Esc 反悔（0.95f）。
   - 按 Ctrl-C 離開時先詢問確認（0.95f）。
@@ -122,12 +126,34 @@
   - 新指令：`/AUTHOR`（查看作者資料）、`/FRIEND`、`/QUERY <名稱>`（「開啟和 <名稱> 之間的對話」「關閉和 <名稱> 之間的對話」「你現在並沒有和任何人對話」）、`/SUICIDE`（「你確定要刪除此帳號嗎?」「此帳號已刪除」）、`/MACRO <f1-f4> <訊息>`（「將功能鍵 <鍵> 設為 <訊息>」）、`/BEEP <種類> [ON|OFF]`（「設定第 N 種聲音為開啟」）。
   - 離開前確認：「你確定要離開嗎？」。
   - 內建的說明瀏覽器：主題有簡介、所有指令說明、功能鍵說明、麻將規則介紹、和局牌型、胡牌牌型、守則、新版取得方法、作者資料；底部提示「[功能鍵]  離開 ←,q │ 上頁 ↑,b │ 下頁 ↓,f,<Space>」。
-  - 按鍵：「'1' to '5'」選擇吃、碰、槓、胡或聽；選擇吃牌或槓牌後有一組以上的選擇時，按 q 反悔。
+  - 按鍵：「'1' to '5'」選擇吃、碰、槓、胡或聽；選擇吃牌或槓牌後有一組以上的選擇時，按 q 反悔。其中 5（聽）已經寫進規格（`qkmj-ux/input-controls`「動作選擇按鍵」、`qkmj-ux/ready-declaration`「宣告聽牌的按鍵」），選牌出牌時按 1 到 4 仍是候選（見下一組）。
   - 打完四圈的統計畫面：欄位為座位、使用者代號、輸贏金額、放槍、胡牌、自摸。
   - 畫面文字的變動：最近出牌框改用「家打〔　〕」；金額統計每列的格式改為原金額 8 欄、變動 6 欄、新金額 8 欄；每局開始顯示「開始新的牌局...」與「<圈風> 風 <局> 局」；九么九和的詢問「九么九和，你要和局嗎？」。
+- 分析聽牌宣告時順便看到、與聽牌無直接關係的 0.95 行為（整理自 `add-qkmj-riichi-baseline-specs` 的 design.md 附錄 H）。位址是 `legacy/QKMJ/qkmj95p4/qkmj95p4-freebsd` 的反組譯，可以用 `docs/qkmj-rules/tools/aout_dis.py` 重現；`riichi-` 開頭的是 0.95p5 的快照，對照表在 [`legacy-screens/README.md`](legacy-screens/README.md)「與 0.94 快照在聽牌以外的差異」。
+  - 規則：
+    - 下家不能槓上家打出的牌：出牌後替各家計算選項時，下家的槓被清掉（`user_throw_card` 0x3477–0x348E；CHANGES 0.95p「修正可以槓上一家牌的規定」）。
+    - 四暗刻是 5 台（台型表 `tai` 第 38 項）；0.94 的原始碼（`qkmjclient/qkmj.c:91`）與 0.95 的說明文件（`legacy-docs/readme.txt:440`、`legacy-docs/qkmj.faq.txt:416`）都是 6 台。
+    - 摸到花牌後，不分桌長或加入者都要再按一次摸牌鍵：補花後回到等待摸牌的狀態並畫出「摸牌」（`check_flower` 0xD3B3–0xD3ED）。0.94 只有桌長要再按；規格要求自動補牌（`qkmj-rules/turn-cycle`「摸到花牌時補花」）。
+    - 每一局的牌牆是把上一局的牌牆再洗一次，不是從排好的牌重新洗：`open_deal` 呼叫 `shuffle`（0x1BD3），排好整副牌的 `generate_card` 只在開桌指令裡呼叫（`command_parser` 0x9DD7）。
+    - 每個用戶端各自計算台數與金額，台型算得不一樣時，四家畫面上的金額從那一局起就不一致（`riichi-204-win-heaven-ready-seat1` 對照 `seat2`、`riichi-305-settle-seat1` 對照 `seat2`）。規格要求結果由系統判定一次（`qkmj-rules/ready-declaration`「天聽」）。
+    - 新帳號的金額是 20000（`riichi-101-deal-seat1` 的金額欄，由 0.95 版伺服器決定）；0.94 fork 是 40000。
+  - 操作：
+    - 選牌出牌時按 1 到 4 可以直接宣告吃、碰、槓、胡（CHANGES 0.95d「按數字鍵可隨時跳到選擇吃、碰、槓或胡牌的區域」）；輪到自己出牌時這樣按，槓的選項會包括手上任何四張相同的牌（`process_key` 0x3DD5–0x3E1C 呼叫 `check_kang` 與 `check_selfkang`）。
+    - 剛進入打牌畫面時停在對話模式，按 TAB 才進入打牌模式；之後每一局都留在打牌模式（擷取時由 `capture/capture.sh` 的 `seat_four` 先按一次 TAB；`legacy-screens/cursors.tsv` 中 `riichi-201-next-hand-seat1` 到 `seat4` 的游標已在 (15,45)，`legacy-screens/logs/riichi.log` 五局都沒有再按 TAB）。這是上面 0.95e 那一條的實際行為。
+    - 註冊或登入之後先顯示站方公告與「請按 <ENTER> 繼續.......」，按 Enter 才進入大廳（`capture/capture.sh` 的 `enter_lobby`）；開桌與加入的訊息是「*** 開桌: 底/台 500/200」「*** 小華 加入此桌」（`capture/capture.sh` 的 `seat_four`）。
+  - 畫面：
+    - 台型名稱的用字：「斷么九」「一盃口」「二盃口」「槓上開花」「海底撈月」「混全帶么」「純全帶么」（`tai` 第 3、4、28、5、6、25、35 項），「杠」都寫作「槓」；0.94 是「斷麼九」「一杯口」「二杯口」「杠上開花」「海底摸月」「混全帶麼」「純全帶麼」（`qkmjclient/qkmj.c:56`–`88`）。
+    - 牌碼 42、43 是青發、白板（`mj_item` 第 42、43 項），0.94 相反（`qkmjclient/qkmj.c:45`）；手牌排序時青發在白板前面。
+    - 橫式牌背是「▆▆」（`mj_item` 第 40 項；`riichi-101-deal-seat1`），fork 版是「▇▇」（`play-101-deal-seat1`）。
+    - 最近出牌框的括號是「〔〕」，牌河框線的四個角是「╭╮╰╯」（`riichi-105-declared-seat1`）；0.94 是「（）」與「□」。
+    - 「摸牌」提示是黑字白底（`legacy-screens/attrs/riichi-105-declared-seat3.txt` 第 16、17 列）；0.94 是反白。
+    - 動作選擇列代號 3 的項目寫作「槓」（`riichi-101-deal-seat1` 第 14 列）；規格沿用基線的「杠」。
+    - 胡牌畫面的台型列表每欄 5 項，第二欄與第一欄同一列起（`process_make` 0xE2E4–0xE2EE）；0.94 第一欄 6 項，第二欄從下一列起。
+    - 金額統計各列的欄寬不同：加減號在欄 27（`riichi-114-settle-seat1`），0.94 在欄 26（`play-123-settle-seat1`）。
+    - 加入牌桌的玩家名稱前沒有控制字元（`riichi-101-deal-seat2`）；0.94 fork 會顯示成「^B」等，規格已要求不得沿用。
 - 原版的除錯指令 /NUM、/NEW、/SHOW、/EXEC，以及作弊鍵：**不得沿用**
 
-**原版依據**：0.95 版的說明文件已轉成 UTF-8，放在 [`legacy-docs/readme.txt`](legacy-docs/readme.txt)、[`legacy-docs/qkmj.faq.txt`](legacy-docs/qkmj.faq.txt)、[`legacy-docs/qkmj.hlp.txt`](legacy-docs/qkmj.hlp.txt)；原作者的修改紀錄是 `legacy/QKMJ/CHANGES`；0.95p5 的文字取自執行檔 `legacy/qkmj95p5-linux`。0.94 對這些指令的實際反應見 [`lobby-18-beep-note-admin-legacy`](legacy-screens/lobby-18-beep-note-admin-legacy.txt)。
+**原版依據**：0.95 版的說明文件已轉成 UTF-8，放在 [`legacy-docs/readme.txt`](legacy-docs/readme.txt)、[`legacy-docs/qkmj.faq.txt`](legacy-docs/qkmj.faq.txt)、[`legacy-docs/qkmj.hlp.txt`](legacy-docs/qkmj.hlp.txt)；原作者的修改紀錄是 `legacy/QKMJ/CHANGES`；0.95p5 的文字取自執行檔 `legacy/qkmj95p5-linux`；0.95p4 的位址取自 `legacy/QKMJ/qkmj95p4/qkmj95p4-freebsd`，`riichi-` 開頭的快照是實際執行 0.95p5 擷取的（見 [`legacy-screens/README.md`](legacy-screens/README.md)「聽牌宣告的快照（0.95p5）」）。0.94 對這些指令的實際反應見 [`lobby-18-beep-note-admin-legacy`](legacy-screens/lobby-18-beep-note-admin-legacy.txt)。
 
 ## 附錄 G：原版的產品背景
 

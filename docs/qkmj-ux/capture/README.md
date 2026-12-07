@@ -2,6 +2,8 @@
 
 這個目錄的工具在 Docker 容器裡建置並執行原版 QKMJ（本 repo 的 0.94 fork），把它的畫面存成文字快照，放在 [`../legacy-screens/`](../legacy-screens/README.md)。快照是 `qkmj-ux/*` 規格的校對依據，新專案也可以拿來做畫面比對測試。
 
+聽牌宣告是 0.95 版才有的功能，另外有一個執行 0.95p5 執行檔的擷取環境，見「0.95p5 的擷取環境」一節。
+
 這裡的工具只用來擷取參考畫面，不是遊戲的執行環境，也不會改動 repo 裡的原始碼。
 
 ## 怎麼執行
@@ -72,19 +74,51 @@ docker run --rm -it qkmj-capture bash -c \
 
 示範牌局寫在 `play_plan.py`：每一局的牌牆、每個座位要打哪些牌、要做哪些宣告，以及在什麼時機存快照。`autoplay.py` 只看畫面來判斷每個用戶端的狀態，再用 `send-keys` 送出按鍵。
 
+## 0.95p5 的擷取環境
+
+repo 裡沒有 0.95 版用戶端的原始碼，只有執行檔。`Dockerfile.p5` 把 `legacy/qkmj95p5-linux`（Linux、i386）放進一個 32 位元的映像檔直接執行，用來擷取聽牌宣告的畫面（`riichi-` 開頭的快照）。在其他平台上，這個映像檔由 Docker 的模擬器執行。
+
+```bash
+docker build -f docs/qkmj-ux/capture/Dockerfile.p5 -t qkmj-capture-p5 .
+
+# 擷取聽牌宣告的快照（約 2 分鐘），結果寫進 docs/qkmj-ux/legacy-screens/
+docker run --rm -v "$PWD/docs/qkmj-ux/legacy-screens:/out" qkmj-capture-p5
+```
+
+擷取的方法與 0.94 相同（tmux、`bytegrid.py`、固定牌牆、`autoplay.py`），`capture.sh` 與 `autoplay.py` 依映像檔設定的環境變數改用 0.95p5 的用戶端、伺服器與畫面配置。示範牌局寫在 `riichi_plan.py`。
+
+讓 0.95p5 跑起來做的調整都只作用在映像檔裡的副本：
+
+| 調整 | 不調整會怎樣 |
+|---|---|
+| 把執行檔 ELF 標頭第 7 到 15 個位元組清成 0 | 這幾個填充位元組裡有「FreeBSD」字樣，現在的核心因此不載入這個檔案 |
+| 用戶端的環境變數設 `TERMINFO=/lib/terminfo`、`TERM=screen` | 執行檔內含舊版的 curses，找不到自己編譯時的 terminfo 目錄。`TERM` 用 `xterm` 時，它讀到的每個控制字串都少掉開頭兩個位元組，畫面全亂；用 `tmux-256color` 則直接結束（Error opening terminal） |
+| 伺服器改用 `legacy/QKMJ/gb/mjgps.c` 建置 | repo 的 `qkmjserver/` 是 0.94 的協定：0.95p5 可以註冊、登入，但開桌與加入的訊息格式不同（加入者收到的位址少一個字元），進不了牌桌 |
+| `gb2big5.py` 把伺服器原始碼從簡體字轉成 Big5 | 這份原始碼是給簡體中文使用者的版本，送給用戶端的大廳訊息是 GB 編碼，0.95p5 以 Big5 顯示會變成亂碼。只轉換字元，程式不變 |
+| 伺服器的 `struct fd_set` 改成 `fd_set` | 現在的 glibc 裡 `fd_set` 是 typedef，編譯會失敗 |
+| 伺服器的 `sys_errlist[errno]` 換成 `strerror(errno)`、`char saltc[2]` 改成 `char saltc[3]={0,0,0}` | 與 0.94 伺服器相同的兩個問題，見上一節 |
+| 伺服器的 `nfds=fd_limit.rlim_cur` 改成 `nfds=FD_SETSIZE` | 原版把「可開啟檔案數的上限」當成 `select()` 的第一個參數。容器裡這個上限遠大於 `fd_set` 的大小，第一個連線進來伺服器就當掉 |
+
+固定牌牆也要跟著調整：0.95 版洗牌的方法與 0.94 相同，同樣只透過 `drand48()`，但被洗的不是每局重新排好的一副牌，而是上一局洗完的牌牆（開桌時才排好一次）。`fixedwall.c` 加上 `-DQKMJ_095` 編譯時會記住上一局排出來的牌牆，第 2 局起才排得出指定的順序。另外 0.95 的白板與青發牌碼對調（42 是青發、43 是白板），`autoplay.py` 產生牌牆檔時會依版本換算。
+
+0.95p5 與 0.94 的畫面差異列在 [`../legacy-screens/README.md`](../legacy-screens/README.md) 的「聽牌宣告的快照（0.95p5）」。
+
 ## 檔案
 
 | 檔案 | 用途 |
 |---|---|
 | `Dockerfile`、`Dockerfile.dockerignore` | 擷取用的映像檔：原版用戶端與伺服器、tmux、luit、python3 |
+| `Dockerfile.p5`、`Dockerfile.p5.dockerignore` | 0.95p5 的擷取用映像檔（i386）：0.95p5 的執行檔、0.95 版伺服器、tmux、python3 |
+| `gb2big5.py` | 把 0.95 版伺服器的原始碼從簡體字轉成 Big5 |
 | `capture.sh` | 進入點。每個情境是一個函式，裡面是一連串的按鍵與存檔 |
 | `bytegrid.py` | 把原版的輸出逐位元組對應成寬度 1 的字元 |
 | `grid.py` | 把擷取結果轉成文字與屬性清單、把文字轉成可以送出的按鍵、重播輸出紀錄 |
 | `autoplay.py` | 自動出牌引擎：`simple` 是任務指定的簡單規則，`plan` 依計畫檔打牌 |
 | `play_plan.py` | 示範牌局的計畫（六局） |
+| `riichi_plan.py` | 聽牌宣告的示範牌局（五局，0.95p5） |
 | `fixedwall.c` | 固定牌牆用的函式庫 |
 | `scenario_map.tsv`、`map_scenarios.py` | 規格情境與原版依據的對照表，以及檢查與輸出的腳本 |
-| `check_screens.py` | 用快照核對 `screen-matrix` 的座標與 `client-shell` 的游標位置 |
+| `check_screens.py` | 用快照核對 `screen-matrix` 的座標、`client-shell` 的游標位置與 `ready-declaration`（聽牌宣告）的畫面 |
 
 ## 限制
 

@@ -9,6 +9,9 @@
 
 引擎只看畫面：用 capture-pane 取得每個視窗的文字、屬性與游標位置，判斷用戶端在
 哪個狀態，再用 send-keys 送出按鍵。狀態的判斷方式見 classify()。
+
+環境變數 QKMJ_VARIANT=095 時操作的是 0.95p5 的用戶端（動作列六項、可以宣告聽牌），
+計畫檔的寫法見 riichi_plan.py。
 """
 import importlib.util
 import os
@@ -24,7 +27,20 @@ import grid  # noqa: E402
 TMUX = ['tmux', '-L', 'qkcap']
 SESSION = 'qk'
 SEATS = (1, 2, 3, 4)
-ACTIONS = ['無', '吃', '碰', '杠', '胡']
+
+# 用戶端的版本：094 是本 repo 的 fork，095 是 0.95p5（Dockerfile.p5 會設定這個環境變數）。
+# 兩者在引擎用得到的地方有三個差別：動作列的項數與欄位、「槓」的用字、白板與青發的牌碼。
+VARIANT = os.environ.get('QKMJ_VARIANT', '094')
+if VARIANT == '095':
+    ACTIONS = ['無', '吃', '碰', '槓', '胡', '聽']
+    ACTION_COL = 59            # 第 i 項在欄 59+3i
+    DRAGONS = ['紅中', '青發', '白板']
+else:
+    ACTIONS = ['無', '吃', '碰', '杠', '胡']
+    ACTION_COL = 60            # 第 i 項在欄 60+3i
+    DRAGONS = ['紅中', '白板', '青發']
+LISTEN = 5                     # 動作列第 6 項「聽」（只有 0.95 有）
+BAR = '▂'                      # 自己宣告聽牌後，第 15 列的選牌代號換成這個字元
 
 # 牌名 → 原版的牌碼
 CODES = {}
@@ -34,7 +50,7 @@ for _i, _n in enumerate('一二三四五六七八九', 1):
     CODES[_n + '筒'] = 20 + _i
 for _i, _n in enumerate(['東風', '南風', '西風', '北風'], 31):
     CODES[_n] = _i
-for _i, _n in enumerate(['紅中', '白板', '青發'], 41):
+for _i, _n in enumerate(DRAGONS, 41):
     CODES[_n] = _i
 for _i, _n in enumerate('春夏秋冬梅蘭菊竹', 51):
     CODES[_n] = _i
@@ -90,7 +106,15 @@ class Screen:
 
     def available_actions(self):
         """動作列中反白的項目（1–4）。"""
-        return [i for i in range(1, 5) if self.reverse(14, 60 + 3 * i)]
+        return [i for i in range(1, 5) if self.reverse(14, ACTION_COL + 3 * i)]
+
+    def listen_marked(self):
+        """動作列的「聽」是否反白（宣告待確認，或宣告已經成立）。"""
+        return VARIANT == '095' and self.reverse(14, ACTION_COL + 3 * LISTEN)
+
+    def declared(self):
+        """自己的宣告是否已經成立：第 15 列的選牌代號被立直棒取代。"""
+        return any(self.text(15, col, 2) == BAR for col in range(12, 44, 2))
 
     def hand(self):
         """[(代號, 牌名)]，最後一個是新牌位置（如果有牌）。"""
@@ -109,7 +133,7 @@ class Screen:
 
     def meld_frames(self):
         """自己牌組的框線（第 15 列的「┌」「─」「┐」與「杠」），宣告成立時會改變。"""
-        return ''.join(ch for _, _, ch in grid.decode_cells(self.cells[15][:48]) if ch in '┌─┐杠')
+        return ''.join(ch for _, _, ch in grid.decode_cells(self.cells[15][:48]) if ch in '┌─┐杠槓')
 
 
 def classify(scr):
@@ -190,6 +214,8 @@ def build_wall(hand):
             raise SystemExit('%s 用了 %d 張，超過 %d 張' % (name, used, total))
         rest += [code] * (total - used)
     random.Random(hand.get('seed', 0)).shuffle(rest)
+    if hand.get('flowers_last'):
+        rest = [c for c in rest if c < 50] + [c for c in rest if c > 50]
     wall = codes + rest
     assert len(wall) == 144
     return wall
@@ -219,7 +245,9 @@ class Engine:
         self.acted = {s: None for s in SEATS}      # 上一次送出按鍵時的畫面與時間
         self.expect = {s: None for s in SEATS}     # 送出按鍵後等著發生的事件
         self.claim = {s: None for s in SEATS}      # 宣告當下的牌組框線與時間
+        self.talk_since = {s: None for s in SEATS} # 從什麼時候起看到游標停在輸入欄
         self.counts = {}
+        self.halt = False                          # 計畫的 stop_on 事件已經發生
         self.last_progress = time.time()
 
     # ---- 計畫的查詢 ----
@@ -249,6 +277,9 @@ class Engine:
                 for view in views:
                     snap(view, entry['name'].format(seat=view),
                          entry.get('note', '').format(seat=view))
+        stop = self.plan().get('stop_on')
+        if stop and stop[0] == event and stop[1] in (None, seat) and (stop[2] if len(stop) > 2 else 1) == nth:
+            self.halt = True
 
     # ---- 決定動作 ----
 
@@ -260,7 +291,9 @@ class Engine:
         if queue:
             item = queue[0] if isinstance(queue[0], dict) else {'do': queue[0]}
             index = ACTIONS.index(item['do'])
-            if index in available:
+            # 「無」與「聽」不會反白：寫在計畫裡表示「出現 when 指定的選項時，故意選這一項」
+            need = ACTIONS.index(item['when']) if 'when' in item else index
+            if need in available:
                 queue.pop(0)
                 return index, item
         return 0, {}
@@ -270,18 +303,54 @@ class Engine:
         計畫裡沒有指定時打新牌（Enter）。"""
         queue = self.plan().get('discards', {}).get(seat, [])
         if not self.simple and queue:
-            want = queue[0]
+            want = queue[0]['tile'] if isinstance(queue[0], dict) else queue[0]
             for label, name in scr.hand():
                 if name == want:
                     return label.lower(), want, queue
             raise SystemExit('第 %d 號座位手上沒有 %s：\n%s' % (seat, want, scr.dump()))
         return 'Enter', '新牌', None
 
+    # ---- 聽牌宣告（0.95） ----
+
+    def leave_talk(self, seat, state):
+        """0.95 剛進入打牌畫面時停在對話模式（capture.sh 的 seat_four 會先按 TAB），之後每一局
+        都留在打牌模式；這裡只是保險。游標在輸入欄停了一陣子就按 TAB 切回打牌模式；
+        只看一次不算，因為畫面重畫到一半時游標也可能暫時在那裡。回傳是否還在對話模式。"""
+        if state != 'talk' or VARIANT != '095':
+            self.talk_since[seat] = None
+            return False
+        now = time.time()
+        if self.talk_since[seat] is None:
+            self.talk_since[seat] = now
+        elif now - self.talk_since[seat] > 0.6:
+            log('  %d 號座位：按 TAB 回到打牌模式' % seat)
+            send(seat, 'Tab')
+            self.talk_since[seat] = None
+            self.last_progress = now
+            time.sleep(0.3)
+        return True
+
+    def press_listen(self, seat, marked):
+        """按 5，等動作列的「聽」變成反白（marked 為真）或恢復正常。"""
+        send(seat, '5')
+        deadline = time.time() + 3
+        while time.time() < deadline:
+            if Screen(seat).listen_marked() == marked:
+                time.sleep(0.2)
+                return
+            time.sleep(0.05)
+        raise SystemExit('第 %d 號座位按 5 之後「聽」沒有%s：\n%s'
+                         % (seat, '反白' if marked else '恢復正常', Screen(seat).dump()))
+
     # ---- 每個座位的一步 ----
 
     def step(self, seat):
         scr = Screen(seat)
         state = classify(scr)
+        if self.leave_talk(seat, state):
+            return state
+        if VARIANT == '095' and state in ('draw', 'throw', 'wait') and scr.declared():
+            return state                      # 已宣告聽牌：摸牌與出牌都由用戶端自己處理
         acted = self.acted[seat]
         if acted and acted[0] == scr.signature and time.time() - acted[1] < 1.5:
             return state                      # 剛送出的按鍵還沒有反應
@@ -316,7 +385,20 @@ class Engine:
         elif state == 'throw':
             self.emit('turn', seat)
             key, what, queue = self.choose_discard(seat, scr)
-            self.act(seat, scr, key, '打 ' + what)
+            item = queue[0] if queue and isinstance(queue[0], dict) else {}
+            listen = item.get('listen')
+            if listen == 'demo':              # 示範：按 5、再按 5 取消，最後按 5 宣告
+                self.press_listen(seat, True)
+                self.emit('listen-pending', seat)
+                self.press_listen(seat, False)
+                self.emit('listen-cancelled', seat)
+                self.press_listen(seat, True)
+            elif listen is True:
+                self.press_listen(seat, True)
+                self.emit('listen-pending', seat)
+            elif listen == 'keep' and not scr.listen_marked():
+                raise SystemExit('第 %d 號座位的「聽」應該已經反白：\n%s' % (seat, scr.dump()))
+            self.act(seat, scr, key, '打 ' + what + ('並宣告聽牌' if listen else ''))
             # 出牌只改自己的畫面，不必等別人，所以在這裡等它完成再往下走；
             # 這樣存快照時其他座位還沒有對這張牌做任何反應。
             deadline = time.time() + 3
@@ -329,6 +411,10 @@ class Engine:
                     queue.pop(0)
                 self.acted[seat] = None
                 self.prev[seat] = None
+                if listen:
+                    time.sleep(0.5)           # 宣告成立與否在出牌之後才決定
+                    after = Screen(seat)
+                    self.emit('listened' if after.declared() else 'listen-failed', seat)
                 self.emit('discarded', seat)
         elif state == 'check':
             if not scr.available_actions():
@@ -350,6 +436,14 @@ class Engine:
                 self.eat_choice = item.get('eat', 0)
             elif choice == 4:
                 self.expect[seat] = 'won'
+            elif item:                        # 計畫指定的「無」或「聽」
+                deadline = time.time() + 3
+                while time.time() < deadline and classify(Screen(seat)) == 'check':
+                    time.sleep(0.05)
+                time.sleep(0.3)
+                self.acted[seat] = None
+                self.prev[seat] = None
+                self.emit('listen-pending' if choice == LISTEN else 'passed', seat)
         elif state == 'eat':
             self.emit('eat', seat)
             options = scr.eat_options()
@@ -388,6 +482,11 @@ class Engine:
         while time.time() < deadline:
             screens = {s: Screen(s) for s in SEATS}
             states = {s: classify(screens[s]) for s in SEATS}
+            for s in SEATS:
+                self.leave_talk(s, states[s])
+            if 'talk' in states.values():
+                time.sleep(0.1)
+                continue
             busy = [s for s in SEATS if states[s] in ('win', 'settle', 'exhausted')]
             ready = [s for s in SEATS if states[s] in ('draw', 'throw', 'check')]
             clean = all('金 額 統 計' not in screens[s].result_area()
@@ -412,15 +511,17 @@ class Engine:
             self.emit('deal', None)
             if self.plan().get('stop'):
                 return
-            while len(self.confirmed) < 4 and len(self.stopped) < 4:
+            while len(self.confirmed) < 4 and len(self.stopped) < 4 and not self.halt:
                 for seat in SEATS:
-                    if seat not in self.confirmed and seat not in self.stopped:
+                    if seat not in self.confirmed and seat not in self.stopped and not self.halt:
                         self.step(seat)
                 if time.time() - self.last_progress > 30:
                     for seat in SEATS:
                         log('---- %d 號座位 ----\n%s' % (seat, Screen(seat).dump()))
                     raise SystemExit('30 秒沒有進展')
                 time.sleep(0.03)
+            if self.halt:
+                return
             self.hand_no += 1
         if self.stopped:
             kinds = sorted({classify(Screen(s)) for s in SEATS})

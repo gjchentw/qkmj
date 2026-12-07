@@ -2,13 +2,15 @@
 
 這份表由 docs/qkmj-ux/capture/map_scenarios.py 依 scenario_map.tsv 產生，請不要直接修改。快照的讀法見 README.md。
 
-九份規格共 208 個情境：170 個有原版快照，21 個依原始碼，17 個是原版沒有對應的新要求。
+共 293 個情境（`qkmj-ux` 十份規格 238 個，`qkmj-rules` 與聽牌宣告有關的 55 個）：223 個有原版快照，44 個依原始碼或反組譯，26 個是原版沒有對應的新要求。依命名空間分開算（快照、原始碼、新要求）：`qkmj-ux` 196、24、18；`qkmj-rules` 27、20、8。
 
-- **快照**：有原版畫面可以對照。說明欄若寫「原版的反例」，表示快照呈現的是規格要求不得沿用的原版行為。
-- **原始碼**：擷取不到這個情境，依原始碼行為撰寫，說明欄附上原始碼位置。
-- **新要求**：重製版的新要求，原版沒有對應的行為。
+- **快照**：有原版畫面可以對照。`riichi-` 開頭的快照來自 0.95p5，其餘來自 0.94。說明欄若寫「原版的反例」，表示快照呈現的是規格要求不得沿用的原版行為。
+- **原始碼**：擷取不到這個情境，依原始碼（0.94）或 0.95 版執行檔的反組譯撰寫，說明欄附上位置。反組譯的位址都指 0.95p4，細節見 docs/qkmj-rules/riichi-trace.md。
+- **新要求**：重製版的新要求，原版沒有對應的行為，或規格刻意不沿用原版的做法。
 
-## terminal-environment
+`qkmj-rules` 只列出聽牌宣告（`ready-declaration`）以及因為它而修改或新增的 requirement；規則規格其餘情境的依據見 docs/qkmj-rules/legacy-trace.md。
+
+## qkmj-ux/terminal-environment
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -29,7 +31,7 @@
 | 技術選型必須重新評估 | 新專案提出實作技術 | 新要求 | 給新專案的流程要求 |
 | 技術選型必須重新評估 | 引用本規格要求特定技術 | 新要求 | 給新專案的流程要求 |
 
-## tile-glyphs
+## qkmj-ux/tile-glyphs
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -44,7 +46,7 @@
 | 花牌以單字顯示 | 補出兩張花 | 快照 | `play-118-flower-after-kong-seat4`；自己的花牌區是梅、蘭、竹 |
 | 手牌依固定順序排列 | 排序結果 | 快照 | `play-101-deal-seat1`；萬、索、筒、風、三元 |
 
-## table-screen
+## qkmj-ux/table-screen
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -62,16 +64,17 @@
 | 牌局資訊欄 | 換莊 | 快照 | `play-123-settle-seat1`、`play-201-deal-seat1`；「東風東局」變成「東風南局」 |
 | 玩家名單與莊家標記 | 莊家標記 | 快照 | `play-201-deal-seat1` |
 | 動作選擇列與最近出牌提示 | 對家出牌 | 快照 | `play-104-discard-seat3`；「對家打（四索）」 |
+| 動作選擇列與最近出牌提示 | 六個動作 | 快照 | `riichi-101-deal-seat1` |
 | 方位羅盤與思考時間 | 輪替 | 快照 | `play-109-pong-seat1`、`play-110-draw-prompt-seat1`；反白從上家 (21,64) 移到自己 (22,66) |
 | 方位羅盤與思考時間 | 思考時間 | 快照 | `play-104-discard-seat1`；出牌前是「0:00」（play-102-throw-default），出牌後 (23,64) 的計時增加 |
 | 訊息區與對話輸入列 | 打牌時收到對話 | 快照 | `play-604-talk-sent-seat3` |
 
-## input-controls
+## qkmj-ux/input-controls
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
 | 單一焦點的輸入模式 | 打牌模式的游標 | 快照 | `play-102-throw-default`、`play-103-throw-moved` |
-| 單一焦點的輸入模式 | 動作選擇模式的游標 | 快照 | `play-111-check-concealed-kong`、`play-112-check-cursor-on-kong` |
+| 單一焦點的輸入模式 | 動作選擇模式的游標 | 快照 | `riichi-111-check-win`、`riichi-112-check-cursor-on-win`、`play-111-check-concealed-kong`、`play-112-check-cursor-on-kong`；0.95p5：游標從「無」(13,59) 移到「胡」(13,71)；0.94 的兩張是五項的排法 |
 | TAB 在對話與遊戲操作之間切換 | 選擇動作時先講話 | 快照 | `play-605-check-while-talking`、`play-606-check-after-tab`、`play-607-talk-again` |
 | 打字時不搶焦點 | 打字中可以碰牌 | 快照 | `play-605-check-while-talking`、`play-606-check-after-tab` |
 | 摸牌鍵 | 按 Enter 摸牌 | 快照 | `play-110-draw-prompt-seat1`、`play-111-check-concealed-kong` |
@@ -81,6 +84,7 @@
 | 出牌與代號快速出牌 | 大寫代號 | 新要求 | 原版只接受小寫（qkmjclient/input.c:37） |
 | 動作選擇按鍵 | 直接按數字 | 快照 | `play-108-discard-seat4`、`play-109-pong-seat4` |
 | 動作選擇按鍵 | 不能執行的動作 | 原始碼 | qkmjclient/input.c:263–264 |
+| 動作選擇按鍵 | 別人出牌的提示中按 5 | 原始碼 | 反組譯 0.95p4 process_key 0x415E–0x416B：選到「聽」時要求還沒宣告而且輪到自己出牌，否則忽略 |
 | 吃法選擇按鍵 | 兩種吃法 | 快照 | `play-105-eat-choice`、`play-106-eat-choice-moved`、`play-107-chow-seat2`；快照是三種吃法 |
 | 吃法選擇按鍵 | 只有一種吃法 | 原始碼 | qkmjclient/input.c:320–326 |
 | 輸入列編輯 | 刪除中文字 | 快照 | `lobby-34-backspace-half-char`；原版的反例：按一次 Backspace 只刪掉半個字 |
@@ -93,7 +97,7 @@
 | 方向鍵的替代按鍵 | 沒有方向鍵 | 快照 | `play-112-check-cursor-on-kong`、`play-106-eat-choice-moved`；擷取腳本用「.」移動游標 |
 | 方向鍵的替代按鍵 | CR LF | 原始碼 | qkmjclient/input.c:542–556 |
 
-## hand-presentation
+## qkmj-ux/hand-presentation
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -119,7 +123,7 @@
 | 提醒 | 提醒已關閉 | 快照 | `lobby-18-beep-note-admin-legacy`；響鈴本身不在畫面上：qkmjclient/misc.c:31–41 |
 | 提醒 | 終端無法發聲 | 新要求 | 原版只有響鈴 |
 
-## preferences
+## qkmj-ux/preferences
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -134,7 +138,7 @@
 | 牌面配色自訂 | 改筒子顏色 | 新要求 | 0.95 說明檔的功能，0.94 沒有 |
 | 顯示模式偏好 | 保存 ASCII 模式 | 新要求 | 原版沒有這個模式 |
 
-## session
+## qkmj-ux/session
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -196,7 +200,7 @@
 | 踢人 | 一般成員試圖踢人 | 快照 | `session-06-kick-by-member` |
 | 與牌桌失去連線 | 桌長斷線 | 原始碼 | 原版直接回到大廳，沒有說明：qkmjclient/qkmj.c:903–914 |
 
-## client-shell
+## qkmj-ux/client-shell
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -207,15 +211,17 @@
 | 打牌畫面的輸入模式 | 對話中出現可碰的牌 | 快照 | `play-605-check-while-talking`、`play-606-check-after-tab` |
 | 摸打狀態 | 等待時按 Enter | 原始碼 | qkmjclient/input.c:104–217 |
 | 各模式接受的按鍵 | 動作選擇時按不可用的數字 | 原始碼 | qkmjclient/input.c:263–264 |
+| 各模式接受的按鍵 | 選牌出牌時按 5 | 快照 | `riichi-102-listen-pending`；「聽」反白，游標仍在 (15,45)，選牌代號不變 |
 | 游標位置 | 選牌 | 快照 | `play-103-throw-moved`；游標在 (15,38)，是從新牌位置往左第三張的欄 |
 | 游標位置 | 問答時的游標 | 快照 | `account-03-name-typed` |
+| 游標位置 | 動作選擇時移到「胡」 | 快照 | `riichi-112-check-cursor-on-win`；按四次「.」，游標在 (13,71) |
 | 選牌的預設位置 | 摸牌後直接出牌 | 快照 | `play-102-throw-default`；擷取腳本沒有指定時就按 Enter 打新牌，見 logs/play.log |
 | 結果畫面與按 Enter 繼續 | 胡牌後按兩次 Enter | 快照 | `play-122-win-seat1`、`play-123-settle-seat1`、`play-201-deal-seat1` |
 | 提示期間不得凍結 | 結算時有人說話 | 新要求 | 原版的提示是同步迴圈：qkmjclient/screen.c:114–127 |
 | 回到大廳畫面 | 同桌有人離開 | 快照 | `session-18-leave-during-play-host`、`session-19-leave-during-play-member` |
 | 隨時可以離開與重繪 | 在問答時按 Ctrl-C | 原始碼 | qkmjclient/qkmj.c:1009 |
 
-## screen-matrix
+## qkmj-ux/screen-matrix
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
@@ -233,7 +239,8 @@
 | 資訊欄 | 連莊數為 0 | 快照 | `play-101-deal-seat1` |
 | 資訊欄 | 剩 5 張 | 原始碼 | 快照中的張數都是兩位數；補零見 qkmjclient/screen.c:844–875 |
 | 玩家名單 | 2 號座位做莊 | 快照 | `play-201-deal-seat1` |
-| 動作選擇列 | 可以碰 | 快照 | `play-108-discard-seat4` |
+| 動作選擇列 | 可以碰 | 快照 | `riichi-401-check-pong`、`play-108-discard-seat4`；0.95p5 的快照是六項的排法：「無」(14,59)、「碰」(14,65) 反白。0.94 的快照是五項的排法（欄 60、66），與規格差 1 欄 |
+| 動作選擇列 | 六個項目的位置 | 快照 | `riichi-101-deal-seat1`；代號 3 的項目在 0.95p5 的畫面上是「槓」，規格沿用基線的「杠」 |
 | 最近出牌框 | 對家打出七索 | 快照 | `play-104-discard-seat3`；快照是「對家打（四索）」 |
 | 吃法選擇框 | 兩種吃法 | 快照 | `play-105-eat-choice`；快照是三種吃法 |
 | 牌面的直式與橫式 | 直式的一萬 | 快照 | `play-201-deal-seat1` |
@@ -260,3 +267,113 @@
 | 查詢結果的格式 | 查詢不在線上的人 | 快照 | `lobby-08-find` |
 | 說明畫面的內容 | 說明的對齊 | 快照 | `lobby-03-help` |
 | 啟動與登入後的訊息 | 登入成功 | 快照 | `account-09-registered` |
+
+## qkmj-ux/ready-declaration
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 宣告聽牌的按鍵 | 按 5 再出牌 | 快照 | `riichi-102-listen-pending`、`riichi-105-declared-seat2`；第 1 局小華按 5 再打出西風，宣告成立 |
+| 宣告聽牌的按鍵 | 按兩次 5 | 快照 | `riichi-103-listen-cancelled`；快照是按第二次之後「聽」恢復正常。出牌不附帶宣告依反組譯：process_key 0x418F 把待確認清為 0，出牌後只在待確認為 1 時才判定聽牌（0x3F9A） |
+| 宣告聽牌的按鍵 | 還沒輪到自己 | 原始碼 | 反組譯 0.95p4 process_key 0x3D4C、0x416B：不是輪到自己出牌時忽略 |
+| 宣告聽牌的按鍵 | 詢問自摸時按 5 | 快照 | `riichi-505-self-draw-prompt`、`riichi-506-listen-at-self-draw`、`riichi-507-listen-after-pass-invalid`；按 5 之後提示消失、「聽」反白；接著打出四索，剩下的牌聽牌，宣告仍然沒有成立 |
+| 「聽」的顯示狀態 | 待確認 | 快照 | `riichi-102-listen-pending` |
+| 「聽」的顯示狀態 | 宣告成立後出現胡的提示 | 快照 | `riichi-501-check-win`、`riichi-502-passed` |
+| 宣告無效的提示 | 打錯牌 | 快照 | `riichi-104-listen-invalid-seat2`、`riichi-104-listen-invalid-seat3`；牌照常打出、「聽」恢復正常、別人的畫面沒有變化，這些與原版相同。訊息區的說明是新要求：原版沒有任何文字（原版的反例） |
+| 立直棒 | 對家宣告 | 快照 | `riichi-105-declared-seat4` |
+| 立直棒 | 下家碰過一組後宣告 | 快照 | `riichi-402-declared-after-pong-seat2` |
+| 立直棒 | 上家宣告 | 快照 | `riichi-105-declared-seat3` |
+| 自己宣告後的手牌區 | 16 張時宣告 | 快照 | `riichi-105-declared-seat2` |
+| 自己宣告後的手牌區 | 宣告後按代號 | 原始碼 | 反組譯 0.95p4：已宣告之後程式不再停在選牌出牌等按鍵，數字鍵在 process_key 0x3D6A 被擋掉 |
+| 宣告者畫面上其他三家的牌 | 宣告成立的時候 | 快照 | `riichi-105-declared-seat2` |
+| 宣告者畫面上其他三家的牌 | 別家摸牌 | 快照 | `riichi-106-next-player-draw`、`riichi-107-opposite-player-draw`、`riichi-108-previous-player-draw`；快照中下家摸到的是西風，在 (0,52)；對家的在 (0,11)，上家的在 (17,2) |
+| 宣告者畫面上其他三家的牌 | 別家的暗槓 | 快照 | `riichi-303-concealed-kong-after-declare-seat2`、`riichi-302-declared-sees-concealed-kong`；宣告之後下家新做的暗槓、宣告之前對家已有的暗槓，中間那張都是牌面 |
+| 宣告者畫面上其他三家的牌 | 沒有宣告的玩家 | 快照 | `riichi-105-declared-seat3`、`riichi-105-declared-seat4`、`riichi-105-declared-seat1` |
+| 自動摸打的呈現 | 輪到已宣告的自己 | 快照 | `riichi-110-auto-discard-seat2`；0.95p5 最近出牌框的括號是「〔〕」，規格沿用基線的「（）」 |
+| 自動摸打的呈現 | 替自己摸到花牌 | 快照 | `riichi-109-auto-flower-seat2`；摸到冬，補進來的白板直接打出 |
+| 已宣告者可以胡時的提示 | 別人打出聽的牌 | 快照 | `riichi-111-check-win`、`riichi-113-win-seat2`；快照中是下家打出九索 |
+| 已宣告者可以胡時的提示 | 選無 | 快照 | `riichi-502-passed`、`riichi-503-no-prompt-after-pass`、`riichi-504-no-self-draw-after-pass-seat4`；之後不再出現提示與原版相同。訊息區的說明是新要求：原版沒有任何文字（原版的反例） |
+| 胡牌畫面上的立直與天聽 | 門清立直 | 快照 | `riichi-113-win-seat2` |
+| 胡牌畫面上的立直與天聽 | 連莊的莊家立直 | 快照 | `riichi-304-win-dealer-streak-seat2` |
+| 胡牌畫面上的立直與天聽 | 天聽在四家的畫面上相同 | 快照 | `riichi-204-win-heaven-ready-seat2`、`riichi-204-win-heaven-ready-seat1`；胡牌者自己的畫面（seat2）是規格要求的台型。其他三家的畫面是原版的反例：列成「立直 1 台」，共 5 台 |
+| 純 ASCII 與無色彩模式的立直棒 | ASCII 模式下對家宣告 | 新要求 | 原版沒有純 ASCII 模式 |
+| 每局開始清除聽牌的標示 | 下一局 | 快照 | `riichi-201-next-hand-seat2` |
+
+## qkmj-rules/ready-declaration
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 聽牌的判定 | 聽兩面 | 快照 | `riichi-105-declared-seat2`、`riichi-111-check-win`；示範牌局的小華暗手 16 張，聽六索與九索，宣告成立後可以胡九索。判定方式依反組譯：check_listen（0xD440）對 34 種牌呼叫 check_make |
+| 聽牌的判定 | 要的牌已經出完 | 原始碼 | 反組譯 0.95p4 check_listen（0xD440）：只看牌型，不看那種牌還剩幾張 |
+| 聽牌的判定 | 還差兩張 | 快照 | `riichi-104-listen-invalid-seat2`；按 5 後打出紅中，剩下的牌沒有聽牌，宣告沒有成立 |
+| 宣告聽牌的時機 | 摸牌後宣告 | 快照 | `riichi-102-listen-pending`、`riichi-105-declared-seat2` |
+| 宣告聽牌的時機 | 碰牌之後宣告 | 快照 | `riichi-402-declared-after-pong-seat3`、`riichi-403-win-open-hand-seat3`；阿土碰紅中之後宣告成立；胡牌時台型只有紅中 |
+| 宣告聽牌的時機 | 已經宣告成立 | 原始碼 | 反組譯 0.95p4 process_key 0x3D6A、0x415E：已宣告時忽略 |
+| 宣告的檢查 | 宣告成立 | 快照 | `riichi-105-declared-seat2`、`riichi-105-declared-seat3`；四家的畫面都出現立直棒，接著輪到下家摸牌。原版由宣告者自己的程式判定，規格由系統判定 |
+| 宣告的檢查 | 打錯牌 | 快照 | `riichi-104-listen-invalid-seat2`、`riichi-104-listen-invalid-seat3`；私下告知是新要求：原版沒有任何文字（原版的反例） |
+| 宣告的檢查 | 過水中宣告 | 快照 | `riichi-505-self-draw-prompt`、`riichi-506-listen-at-self-draw`、`riichi-507-listen-after-pass-invalid`；小明在自摸的提示按 5（視同選無），再打出四索；剩下的牌聽牌，宣告仍然沒有成立。私下告知是新要求 |
+| 已宣告聽牌的限制 | 別人打出可以碰的牌 | 原始碼 | 反組譯 0.95p4 check_card 0xD0F1：已宣告者略過吃、碰、槓，只判定胡。示範牌局裡已宣告者沒有遇到可以碰的牌 |
+| 已宣告聽牌的限制 | 摸到第四張 | 原始碼 | 反組譯 0.95p4 check_newcard 0xD56D、send_one_card 0x1007D：已宣告者摸牌後不判定槓 |
+| 系統代為摸打 | 摸到沒用的牌 | 快照 | `riichi-110-auto-discard-seat2`、`riichi-110-auto-discard-seat3` |
+| 系統代為摸打 | 摸到花牌 | 快照 | `riichi-109-auto-flower-seat2` |
+| 系統代為摸打 | 摸到能胡的牌 | 快照 | `riichi-203-check-self-draw` |
+| 放棄胡牌成為相公 | 放過別人打出的牌 | 快照 | `riichi-501-check-win`、`riichi-502-passed`、`riichi-503-no-prompt-after-pass`；私下的告知是新要求：原版沒有任何文字（原版的反例） |
+| 放棄胡牌成為相公 | 放棄自摸 | 原始碼 | 反組譯 0.95p4 process_key 0x48BB：已宣告者在自摸的提示選「無」之後，程式直接替他出牌。示範牌局放棄的是別人打出的牌 |
+| 放棄胡牌成為相公 | 相公之後摸到聽的牌 | 快照 | `riichi-504-no-self-draw-after-pass-seat4` |
+| 宣告者可以看到其他三家的牌 | 宣告成立之後 | 快照 | `riichi-105-declared-seat2`、`riichi-106-next-player-draw`、`riichi-302-declared-sees-concealed-kong` |
+| 宣告者可以看到其他三家的牌 | 宣告無效 | 快照 | `riichi-104-listen-invalid-seat2`；畫面上其他三家仍是牌背。原版平常就把每一家的牌送到每個人的程式，只是不畫；規格要求宣告無效時不能送 |
+| 宣告者可以看到其他三家的牌 | 兩家都宣告 | 原始碼 | 反組譯 0.95p4 process_listen 0x3650–0x36C7：每位宣告者自己的程式各自打開顯示。示範牌局沒有兩家同時宣告 |
+| 天聽 | 莊家第一手就宣告 | 快照 | `riichi-202-declared-first-discard-seat2`、`riichi-204-win-heaven-ready-seat2` |
+| 天聽 | 閒家第一次出牌宣告 | 原始碼 | 反組譯 0.95p4 process_listen 0x3632：宣告成立時宣告者的第一輪旗標仍為 1 就記為天聽 |
+| 天聽 | 有人碰過牌 | 新要求 | 原版只看宣告者自己有沒有出過牌、吃碰槓過（generate_epk 0xEBE6 只清除吃碰槓者自己的旗標）；規格與天胡、地胡、人胡用同一個第一輪 |
+| 天聽 | 四家得到相同的結果 | 新要求 | `riichi-204-win-heaven-ready-seat1`、`riichi-205-settle-seat1`、`riichi-205-settle-seat2`；原版的反例：胡牌者的畫面計天聽 8 台（共 12 台、每家付 2900），其他三家的畫面計立直 1 台（共 5 台、每家付 1500） |
+| 聽牌宣告的公開與私有資訊 | 其他玩家得知宣告 | 快照 | `riichi-105-declared-seat4` |
+| 聽牌宣告的公開與私有資訊 | 相公不公開 | 快照 | `riichi-504-no-self-draw-after-pass-seat1`；別人的畫面只看得到立直棒與出牌 |
+| 每局重置與四家宣告 | 下一局 | 快照 | `riichi-201-next-hand-seat2`、`riichi-201-next-hand-seat3` |
+| 每局重置與四家宣告 | 四家都宣告 | 原始碼 | 反組譯 0.95p4：和局名稱表還留著「四 立 直」，但沒有任何程式碼用到；每位已宣告者各自由程式代為摸打（next_player 0x16D3） |
+
+## qkmj-rules/game-model（只列與聽牌宣告有關的 requirement）
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 玩家動作 | 沒輪到時出牌 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
+| 玩家動作 | 送出不在選項中的宣告 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
+| 玩家動作 | 出牌時宣告聽牌 | 快照 | `riichi-102-listen-pending`、`riichi-105-declared-seat2`；原版的出牌訊息本身不帶宣告，成立之後另外通知（process_key 0x3F74–0x3FB2）；規格把宣告寫成出牌動作的一部分 |
+| 私有資訊 | 別人的宣告選項 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
+| 私有資訊 | 一局結束時亮牌 | 快照 | `play-122-win-seat1`；基線既有的情境，這次沒有修改 |
+| 私有資訊 | 宣告聽牌的玩家 | 快照 | `riichi-105-declared-seat2`、`riichi-105-declared-seat3`；宣告者的畫面出現其他三家的牌面，其他人的畫面仍是牌背 |
+| 隱藏資訊不得外洩 | 開桌者也在牌局中 | 新要求 | 基線既有的情境：原版開桌者的程式握有整副牌牆，規格不沿用（legacy-trace.md 第 2 節） |
+| 隱藏資訊不得外洩 | 暗槓的牌面 | 新要求 | 基線既有的情境：原版把暗槓的牌面送給其他人的程式，規格不沿用（legacy-trace.md 第 2 節） |
+| 隱藏資訊不得外洩 | 宣告聽牌之前 | 新要求 | `riichi-104-listen-invalid-seat2`；畫面上的結果與原版相同（仍是牌背）。但 0.95 版平常就把每一家摸到的牌廣播給所有人的程式（send_one_card 0x1010C、user_get_card 0x324B），規格不沿用 |
+| 隱藏資訊不得外洩 | 宣告聽牌之後的牌牆 | 新要求 | 原版開桌者的程式握有牌牆；規格要求宣告者只多看到其他三家的暗手、暗槓與摸進的牌 |
+
+## qkmj-rules/turn-cycle（只列與聽牌宣告有關的 requirement）
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 計算自身選項 | 早就有四張相同的牌 | 新要求 | 基線既有的情境：原版只檢查剛摸到的那張牌能不能槓，規格修正（legacy-trace.md 第 2 節） |
+| 計算自身選項 | 之前保留的牌可以加槓 | 新要求 | 基線既有的情境：同上 |
+| 計算自身選項 | 牌牆已沒有可摸的牌 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
+| 計算自身選項 | 已宣告聽牌的玩家摸到第四張 | 原始碼 | 反組譯 0.95p4 check_newcard 0xD56D、send_one_card 0x1007D：已宣告者摸牌後不判定槓 |
+
+## qkmj-rules/claim-arbitration（只列與聽牌宣告有關的 requirement）
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 出牌後的選項 | 字牌不能吃 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
+| 出牌後的選項 | 對家打出的牌不能吃 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
+| 出牌後的選項 | 已宣告聽牌的玩家 | 原始碼 | 反組譯 0.95p4 check_card 0xD0F1：已宣告者略過吃、碰、槓，只判定胡 |
+| 過水 | 放過之後別人又打出同一張 | 原始碼 | 反組譯 0.95p4：write_check 0xD68F–0xD6A6 設定過水旗標，check_make 0x1078A 在過水中直接回傳不能胡 |
+| 過水 | 摸牌後解除 | 原始碼 | 反組譯 0.95p4 check_newcard 0xD640、send_one_card 0x10101：摸到的牌沒有帶來選項時清除過水旗標 |
+| 過水 | 過水中摸到能胡的牌 | 原始碼 | 反組譯 0.95p4：過水中 check_make 回傳不能胡，所以不提供自摸，走的是「沒有選項」那一條，過水在這次摸牌解除（verify_riichi.py 模擬）。基線原本依 CHANGES 的文字寫成過水持續，這次依執行檔修正 |
+| 過水 | 過水中摸到花牌 | 原始碼 | 反組譯 0.95p4 check_newcard 0xD50C–0xD516：摸到花牌時先補花就返回，不會走到清除過水旗標的地方 |
+| 過水 | 放棄自摸 | 快照 | `riichi-505-self-draw-prompt`、`riichi-506-listen-at-self-draw`、`riichi-507-listen-after-pass-invalid`；小明放棄自摸（按 5 視同選無）之後打出的牌附帶宣告，剩下的牌聽牌而宣告沒有成立，可見他處於過水。解除的時機依反組譯（同「摸牌後解除」） |
+| 過水 | 已宣告聽牌的玩家過水 | 快照 | `riichi-502-passed`、`riichi-503-no-prompt-after-pass`、`riichi-504-no-self-draw-after-pass-seat4`；大頭放棄之後，別人再打出、程式替他摸到九索都沒有提示 |
+
+## qkmj-rules/scoring（只列與聽牌宣告有關的 requirement）
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 聽牌宣告台型 | 門清立直 | 快照 | `riichi-113-win-seat2`、`riichi-114-settle-seat2`；門清 1 台、立直 1 台，共 2 台；放槍的阿土付 900 |
+| 聽牌宣告台型 | 立直後自摸 | 快照 | `riichi-204-win-heaven-ready-seat1`；這張快照列出莊家、門清自摸、立直，可以看到門清自摸時也計立直；但它其實是原版把天聽誤算成立直的畫面。計台條件依反組譯 check_tai53（0x133E4） |
+| 聽牌宣告台型 | 碰過牌之後宣告 | 快照 | `riichi-403-win-open-hand-seat3`；台型只有紅中 1 台 |
+| 聽牌宣告台型 | 天聽 | 快照 | `riichi-204-win-heaven-ready-seat2`；示範是自摸：莊家、門清自摸、天聽 8 台，沒有立直 |

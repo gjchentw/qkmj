@@ -1,0 +1,65 @@
+# 0.95p5 用戶端的畫面擷取環境（i386），用來擷取聽牌宣告的畫面。
+# repo 沒有 0.95 版用戶端的原始碼，只有 Linux 的執行檔 legacy/qkmj95p5-linux，
+# 所以這個映像檔是 32 位元的，在別的平台上由 Docker 的模擬器執行。
+# 只用來擷取參考畫面；repo 內的檔案不會被改動，下面的調整都只作用在映像檔裡的副本。
+#
+# 在 repo 根目錄執行：
+#   docker build -f docs/qkmj-ux/capture/Dockerfile.p5 -t qkmj-capture-p5 .
+FROM --platform=linux/386 debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gcc libc6-dev libcrypt-dev ncurses-base \
+        tmux python3 procps \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY legacy/qkmj95p5-linux /opt/qkmj95/qkmj95p5-linux
+COPY legacy/QKMJ/gb/mjgps.c /opt/qkmj95/gb/mjgps.c
+COPY docs/qkmj-ux/capture /capture
+
+# 用戶端調整：這個執行檔 ELF 標頭的第 7 到 15 個位元組（填充區）不是 0，裡面有「FreeBSD」字樣，
+# 現在的核心因此不載入它。在副本裡把這 9 個位元組清成 0，其餘內容不動。
+RUN python3 -c "import sys; \
+d = bytearray(open('/opt/qkmj95/qkmj95p5-linux', 'rb').read()); \
+assert d[:4] == b'\x7fELF', '不是 ELF 執行檔'; \
+d[7:16] = bytes(9); \
+open('/opt/qkmj95/qkmj', 'wb').write(d)" \
+    && chmod 755 /opt/qkmj95/qkmj
+
+# 伺服器：repo 的 qkmjserver/ 是 0.94 的協定，0.95p5 可以登入，但開桌與加入的訊息格式不同
+# （加入者收到的位址少一個字元），進不了牌桌。0.95 版伺服器的原始碼 repo 裡只有
+# legacy/QKMJ/gb/mjgps.c 這一份簡體字的版本，所以先用 gb2big5.py 把訊息轉成 Big5 再建置。
+# 建置調整（只動副本）：
+#   1. struct fd_set 改成 fd_set：現在的 glibc 裡 fd_set 是 typedef，不是結構的名稱
+#   2. sys_errlist[errno] 改成 strerror(errno)，並拿掉 sys_errlist 的宣告：glibc 2.32 起沒有 sys_errlist
+#   3. genpasswd 的 char saltc[2] 改成 char saltc[3]={0,0,0}：鹽值沒有結尾字元，新版 libxcrypt 會拒絕
+#   4. nfds=fd_limit.rlim_cur 改成 nfds=FD_SETSIZE：原版把「可開啟檔案數的上限」當成 select() 的
+#      第一個參數，容器裡這個上限遠大於 fd_set 的大小，第一個連線進來伺服器就當掉
+RUN cd /opt/qkmj95 \
+    && python3 /capture/gb2big5.py gb/mjgps.c mjgps.c \
+    && LC_ALL=C sed -i \
+        -e 's/struct fd_set/fd_set/g' \
+        -e '/^extern char \*sys_errlist\[\];/d' \
+        -e 's/sys_errlist\[errno\]/strerror(errno)/g' \
+        -e 's/char saltc\[2\] ;/char saltc[3]={0,0,0};/' \
+        -e 's/nfds=fd_limit\.rlim_cur;/nfds=FD_SETSIZE;/' \
+        mjgps.c \
+    && ! grep -a -q -E 'struct fd_set|sys_errlist|saltc\[2\]|nfds=fd_limit' mjgps.c \
+    && gcc -O2 -w -fcommon -fsigned-char -o mjgps mjgps.c -lcrypt
+
+# 固定牌牆用的 LD_PRELOAD 函式庫。0.95 版每一局是把上一局的牌牆再洗一次，所以加上 -DQKMJ_095（見 fixedwall.c）
+RUN gcc -shared -fPIC -O2 -DQKMJ_095 -o /opt/qkmj95/fixedwall.so /capture/fixedwall.c -ldl \
+    && mkdir -p /var/qkrecord /out
+
+# capture.sh 與 autoplay.py 依這些環境變數改用 0.95p5 的用戶端、伺服器與畫面配置。
+# 用戶端內含舊版的 curses：TERMINFO 要指到系統的 terminfo 目錄；TERM 要用 screen
+# （它讀現在的 xterm 定義時每個控制字串都會少掉開頭兩個位元組，畫面全亂；tmux-256color 則讀不進來）。
+# 0.95 版的伺服器把紀錄檔寫在工作目錄，所以讓它在 /var/qkrecord 裡執行。
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+    QKMJ=/opt/qkmj95/qkmj \
+    MJGPS=/opt/qkmj95/mjgps \
+    MJGPS_CWD=/var/qkrecord \
+    FIXEDWALL=/opt/qkmj95/fixedwall.so \
+    CLIENT_ENV="TERMINFO=/lib/terminfo TERM=screen" \
+    QKMJ_VARIANT=095
+WORKDIR /opt/qkmj95
+CMD ["/capture/capture.sh", "riichi"]

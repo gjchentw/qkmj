@@ -1,0 +1,5 @@
+# 只把 0.95p5 擷取環境需要的檔案送進 build context
+*
+!legacy/qkmj95p5-linux
+!legacy/QKMJ/gb/mjgps.c
+!docs/qkmj-ux/capture

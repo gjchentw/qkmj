@@ -7,6 +7,7 @@
 #   capture.sh session    牌桌的開設與進出
 #   capture.sh play       打牌畫面（固定牌牆的示範牌局），最後產生字寬錯位的對照
 #   capture.sh auto [N]   四家依簡單規則自動打 N 局（預設 1 局）；牌是隨機的，結果每次不同
+#   capture.sh riichi     聽牌宣告的畫面（0.95p5，要在 qkmj-capture-p5 容器內執行，見 Dockerfile.p5）
 #
 # 每個用戶端跑在一個 80×24 的 tmux 視窗裡，按鍵用 send-keys 送出，畫面用
 # capture-pane -p 取回。用戶端的輸出先經過 bytegrid.py，讓 tmux 的格點等於原版的
@@ -26,7 +27,11 @@ PORT=${PORT:-7001}
 QKMJ=${QKMJ:-/opt/qkmj/qkmjclient/qkmj}
 MJGPS=${MJGPS:-/opt/qkmj/qkmjserver/mjgps}
 FIXEDWALL=${FIXEDWALL:-/opt/qkmj/fixedwall.so}
+# 每個用戶端都要帶的環境變數。0.95p5 的執行檔內含舊版 curses，要指定 TERMINFO 與 TERM（見 Dockerfile.p5）
+CLIENT_ENV=${CLIENT_ENV:-}
 RECORD=/var/qkrecord
+# 伺服器的工作目錄。fork 版把紀錄檔固定寫在 $RECORD；0.95 版寫在工作目錄，所以讓它在 $RECORD 裡執行
+MJGPS_CWD=${MJGPS_CWD:-$(dirname "$MJGPS")}
 S=qk
 PASS=mj1234
 
@@ -45,7 +50,7 @@ start_server() {
   mkdir -p "$RECORD" "$WORK" "$OUT/attrs" "$OUT/logs"
   printf '%s\n' '這是站方公告的第一列' '這是站方公告的第二列' \
     | iconv -f UTF-8 -t CP950 > "$RECORD/news.txt"
-  (cd "$(dirname "$MJGPS")" && exec "$MJGPS" "$PORT") > "$WORK/mjgps.log" 2>&1 &
+  (cd "$MJGPS_CWD" && exec "$MJGPS" "$PORT") > "$WORK/mjgps.log" 2>&1 &
   sleep 1
   pgrep -x mjgps > /dev/null || die "mjgps 沒有啟動，見 $WORK/mjgps.log"
   tm kill-server 2>/dev/null
@@ -84,7 +89,7 @@ client() {
   mkdir -p "$WORK/home$n"
   tm kill-window -t "$S:$n" 2>/dev/null
   tm new-window -d -t "$S:$n" -n "c$n" \
-    "env HOME=$WORK/home$n $* python3 $HERE/bytegrid.py --log $WORK/raw$n.log -- $QKMJ 127.0.0.1 $PORT"
+    "env HOME=$WORK/home$n $CLIENT_ENV $* python3 $HERE/bytegrid.py --log $WORK/raw$n.log -- $QKMJ 127.0.0.1 $PORT"
 }
 
 # rc N 行...：在啟動視窗 N 的用戶端之前，寫好它的偏好設定檔（原版為 ~/.qkmjrc）
@@ -176,6 +181,15 @@ lastframe() {
 
 # ---------- 登入 ----------
 
+# enter_lobby N：等進場訊息出現。0.95 版會先停在站方公告（「請按 <ENTER> 繼續」），要多按一次 Enter
+enter_lobby() {
+  wait_for "$1" '請打 /HELP 查看簡單指令說明|請按 <ENTER> 繼續'
+  if screen "$1" | grep -q '請按 <ENTER> 繼續'; then
+    key "$1" Enter
+    wait_for "$1" '請打 /HELP 查看簡單指令說明'
+  fi
+}
+
 # register N 名稱：以新名稱註冊並進入大廳
 register() {
   local n=$1 name=$2
@@ -187,7 +201,7 @@ register() {
   line "$n" "$PASS"
   wait_for "$n" '請再輸入一次確認：'
   line "$n" "$PASS"
-  wait_for "$n" '請打 /HELP 查看簡單指令說明'
+  enter_lobby "$n"
 }
 
 # login N 名稱：以已註冊的名稱登入
@@ -646,17 +660,26 @@ scenario_session() {
 
 # ---------- 情境：自動出牌 ----------
 
-# seat_four：小明開桌，其他三人依序加入，等四個畫面都切到打牌畫面
+# seat_four：小明開桌，其他三人依序加入，等四個畫面都切到打牌畫面。
+# 0.94 的訊息是「您已建立新桌」「您已加入此桌」，0.95 是「開桌: 底/台」「<名稱> 加入此桌」。
+# 0.95 進入打牌畫面時還留在對話模式（游標在輸入欄），這裡替每個座位按 TAB 切到打牌模式。
 seat_four() {
   local n
-  cmd 1 '/serv' '您已建立新桌'
-  cmd 2 "/join $P1" '您已加入此桌'
-  cmd 3 "/join $P1" '您已加入此桌'
+  cmd 1 '/serv' '您已建立新桌|開桌: 底/台'
+  cmd 2 "/join $P1" '加入此桌'
+  cmd 3 "/join $P1" '加入此桌'
   line 4 "/join $P1"
   for n in 1 2 3 4; do
     wait_for "$n" '東家：'
   done
   sleep 1
+  for n in 1 2 3 4; do
+    settle "$n"
+    if [ "$(cursor "$n" | cut -d, -f1)" = 23 ]; then
+      key "$n" Tab
+      settle "$n"
+    fi
+  done
 }
 
 # 四家依簡單規則自動打 N 局，停在最後一局的結果畫面
@@ -759,6 +782,24 @@ scenario_play() {
   stop_all
 }
 
+# ---------- 情境：聽牌宣告（0.95p5） ----------
+
+# 依 riichi_plan.py 的固定牌牆打五局，在計畫指定的時機存快照。
+# 聽牌宣告是 0.95 才有的功能，這個情境用的是 0.95p5 的執行檔與 0.95 版的伺服器，
+# 路徑與畫面配置由 Dockerfile.p5 設定的環境變數決定。
+scenario_riichi() {
+  [ "${QKMJ_VARIANT:-}" = 095 ] || die 'riichi 情境要在 qkmj-capture-p5 容器內執行（見 Dockerfile.p5）'
+  begin riichi
+  python3 "$HERE/autoplay.py" wall "$HERE/riichi_plan.py" > "$WORK/wall.txt" || die '牌牆計畫有誤'
+  HOST_ENV="LD_PRELOAD=$FIXEDWALL QKMJ_WALL=$WORK/wall.txt"
+  four_players
+  HOST_ENV=''
+  seat_four
+  python3 "$HERE/autoplay.py" plan "$HERE/riichi_plan.py" > "$OUT/logs/riichi.log" 2>&1
+  [ "$?" = 0 ] || die "示範牌局中斷，見 $OUT/logs/riichi.log"
+  stop_all
+}
+
 # ---------- 進入點 ----------
 
 main() {
@@ -776,6 +817,7 @@ main() {
     session) scenario_session ;;
     auto) scenario_auto "$@" ;;
     play) scenario_play ;;
+    riichi) scenario_riichi ;;
     *) die "不認得的情境：$what" ;;
   esac
 }

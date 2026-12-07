@@ -209,6 +209,90 @@ play-610-stat-in-play	23,11	對話模式：打牌畫面的訊息區只有 4 列
 play-611-input-full	23,53	對話模式：輸入欄打到寬度上限
 play-612-long-talk-seat2	15,45	打牌模式：收到佔滿輸入欄寬度的對話
 play-613-back-to-play	15,45	打牌模式：按 Ctrl-L 重繪並按 TAB 回到打牌模式
+riichi-101-deal-seat1	15,45	0.95p5 第 1 局發完牌（1 號座位）；動作列有六項
+riichi-101-deal-seat2	15,45	0.95p5 第 1 局發完牌（2 號座位）；動作列有六項
+riichi-101-deal-seat3	15,45	0.95p5 第 1 局發完牌（3 號座位）；動作列有六項
+riichi-101-deal-seat4	15,45	0.95p5 第 1 局發完牌（4 號座位）；動作列有六項
+riichi-102-listen-pending	15,45	打牌模式：小華選牌出牌時按 5，「聽」反白（宣告待確認）
+riichi-103-listen-cancelled	15,45	打牌模式：再按一次 5，「聽」恢復正常
+riichi-104-listen-invalid-seat2	15,45	小華按 5 後打出紅中，剩下的牌沒有聽牌：宣告無效，「聽」恢復正常，沒有任何訊息（2 號座位）
+riichi-104-listen-invalid-seat3	15,45	小華按 5 後打出紅中，剩下的牌沒有聽牌：宣告無效，「聽」恢復正常，沒有任何訊息（3 號座位）
+riichi-105-declared-seat1	15,45	小華按 5 後打出西風，宣告成立：立直棒；小華的畫面上其他三家的牌改畫牌面（1 號座位）
+riichi-105-declared-seat2	15,45	小華按 5 後打出西風，宣告成立：立直棒；小華的畫面上其他三家的牌改畫牌面（2 號座位）
+riichi-105-declared-seat3	15,45	小華按 5 後打出西風，宣告成立：立直棒；小華的畫面上其他三家的牌改畫牌面（3 號座位）
+riichi-105-declared-seat4	15,45	小華按 5 後打出西風，宣告成立：立直棒；小華的畫面上其他三家的牌改畫牌面（4 號座位）
+riichi-106-next-player-draw	15,45	已宣告的小華看到下家阿土摸進的牌
+riichi-107-opposite-player-draw	15,45	已宣告的小華看到對家大頭摸進的牌
+riichi-108-previous-player-draw	15,45	已宣告的小華看到上家小明摸進的牌
+riichi-109-auto-flower-seat1	15,45	輪到已宣告的小華：程式替他摸到冬、補花，再把補進來的白板打掉（1 號座位）
+riichi-109-auto-flower-seat2	15,45	輪到已宣告的小華：程式替他摸到冬、補花，再把補進來的白板打掉（2 號座位）
+riichi-109-auto-flower-seat3	15,45	輪到已宣告的小華：程式替他摸到冬、補花，再把補進來的白板打掉（3 號座位）
+riichi-109-auto-flower-seat4	15,45	輪到已宣告的小華：程式替他摸到冬、補花，再把補進來的白板打掉（4 號座位）
+riichi-110-auto-discard-seat1	15,45	輪到已宣告的小華：程式替他摸牌並打掉青發（1 號座位）
+riichi-110-auto-discard-seat2	15,45	輪到已宣告的小華：程式替他摸牌並打掉青發（2 號座位）
+riichi-110-auto-discard-seat3	15,45	輪到已宣告的小華：程式替他摸牌並打掉青發（3 號座位）
+riichi-110-auto-discard-seat4	15,45	輪到已宣告的小華：程式替他摸牌並打掉青發（4 號座位）
+riichi-111-check-win	13,59	動作選擇：已宣告的小華可以胡阿土打出的九索，「無」「胡」「聽」反白
+riichi-112-check-cursor-on-win	13,71	動作選擇：按四次「.」把游標移到「胡」
+riichi-113-win-seat1	23,34	胡牌畫面：小華門清立直，胡阿土的九索（1 號座位）
+riichi-113-win-seat2	23,34	胡牌畫面：小華門清立直，胡阿土的九索（2 號座位）
+riichi-113-win-seat3	23,34	胡牌畫面：小華門清立直，胡阿土的九索（3 號座位）
+riichi-113-win-seat4	23,34	胡牌畫面：小華門清立直，胡阿土的九索（4 號座位）
+riichi-114-settle-seat1	23,34	金額統計：門清、立直（1 號座位）
+riichi-114-settle-seat2	23,34	金額統計：門清、立直（2 號座位）
+riichi-114-settle-seat3	23,34	金額統計：門清、立直（3 號座位）
+riichi-114-settle-seat4	23,34	金額統計：門清、立直（4 號座位）
+riichi-201-next-hand-seat1	15,45	第 2 局發完牌：立直棒清除、「聽」恢復正常、其他三家回到牌背（1 號座位）
+riichi-201-next-hand-seat2	15,45	第 2 局發完牌：立直棒清除、「聽」恢復正常、其他三家回到牌背（2 號座位）
+riichi-201-next-hand-seat3	15,45	第 2 局發完牌：立直棒清除、「聽」恢復正常、其他三家回到牌背（3 號座位）
+riichi-201-next-hand-seat4	15,45	第 2 局發完牌：立直棒清除、「聽」恢復正常、其他三家回到牌背（4 號座位）
+riichi-202-declared-first-discard-seat1	15,45	莊家小華第一手就宣告成立（1 號座位）
+riichi-202-declared-first-discard-seat2	15,45	莊家小華第一手就宣告成立（2 號座位）
+riichi-202-declared-first-discard-seat3	15,45	莊家小華第一手就宣告成立（3 號座位）
+riichi-202-declared-first-discard-seat4	15,45	莊家小華第一手就宣告成立（4 號座位）
+riichi-203-check-self-draw	13,59	動作選擇：程式替已宣告的小華摸到六筒，可以自摸
+riichi-204-win-heaven-ready-seat1	23,34	胡牌畫面：莊家小華自摸，天聽（1 號座位）
+riichi-204-win-heaven-ready-seat2	23,34	胡牌畫面：莊家小華自摸，天聽（2 號座位）
+riichi-204-win-heaven-ready-seat3	23,34	胡牌畫面：莊家小華自摸，天聽（3 號座位）
+riichi-204-win-heaven-ready-seat4	23,34	胡牌畫面：莊家小華自摸，天聽（4 號座位）
+riichi-205-settle-seat1	23,34	金額統計：莊家自摸、天聽（1 號座位）
+riichi-205-settle-seat2	23,34	金額統計：莊家自摸、天聽（2 號座位）
+riichi-205-settle-seat3	23,34	金額統計：莊家自摸、天聽（3 號座位）
+riichi-205-settle-seat4	23,34	金額統計：莊家自摸、天聽（4 號座位）
+riichi-301-concealed-kong-seat2	15,45	大頭暗槓八筒（2 號座位）；還沒宣告的小華看到的是牌背
+riichi-301-concealed-kong-seat4	15,45	大頭暗槓八筒（4 號座位）；還沒宣告的小華看到的是牌背
+riichi-302-declared-sees-concealed-kong	15,45	小華宣告成立：對家大頭先前的暗槓改畫出中間那張的牌面
+riichi-303-concealed-kong-after-declare-seat1	15,45	阿土在小華宣告之後暗槓七索（1 號座位）；已宣告的小華看得到牌面，小明看到的是牌背
+riichi-303-concealed-kong-after-declare-seat2	15,45	阿土在小華宣告之後暗槓七索（2 號座位）；已宣告的小華看得到牌面，小明看到的是牌背
+riichi-304-win-dealer-streak-seat1	23,34	胡牌畫面：連一的莊家小華門清立直，胡阿土的九萬（1 號座位）
+riichi-304-win-dealer-streak-seat2	23,34	胡牌畫面：連一的莊家小華門清立直，胡阿土的九萬（2 號座位）
+riichi-304-win-dealer-streak-seat3	23,34	胡牌畫面：連一的莊家小華門清立直，胡阿土的九萬（3 號座位）
+riichi-304-win-dealer-streak-seat4	23,34	胡牌畫面：連一的莊家小華門清立直，胡阿土的九萬（4 號座位）
+riichi-305-settle-seat1	23,34	金額統計：連一的莊家門清立直（1 號座位）
+riichi-305-settle-seat2	23,34	金額統計：連一的莊家門清立直（2 號座位）
+riichi-305-settle-seat3	23,34	金額統計：連一的莊家門清立直（3 號座位）
+riichi-305-settle-seat4	23,34	金額統計：連一的莊家門清立直（4 號座位）
+riichi-401-check-pong	13,59	動作選擇：阿土可以碰莊家打出的紅中，「無」「碰」反白
+riichi-402-declared-after-pong-seat1	15,45	阿土碰紅中之後宣告成立，暗手 13 張（1 號座位）
+riichi-402-declared-after-pong-seat2	15,45	阿土碰紅中之後宣告成立，暗手 13 張（2 號座位）
+riichi-402-declared-after-pong-seat3	15,45	阿土碰紅中之後宣告成立，暗手 13 張（3 號座位）
+riichi-402-declared-after-pong-seat4	15,45	阿土碰紅中之後宣告成立，暗手 13 張（4 號座位）
+riichi-403-win-open-hand-seat1	23,34	胡牌畫面：阿土碰過牌後宣告，胡小明的九索，不計立直（1 號座位）
+riichi-403-win-open-hand-seat2	23,34	胡牌畫面：阿土碰過牌後宣告，胡小明的九索，不計立直（2 號座位）
+riichi-403-win-open-hand-seat3	23,34	胡牌畫面：阿土碰過牌後宣告，胡小明的九索，不計立直（3 號座位）
+riichi-403-win-open-hand-seat4	23,34	胡牌畫面：阿土碰過牌後宣告，胡小明的九索，不計立直（4 號座位）
+riichi-404-settle-seat1	23,34	金額統計：碰過牌後宣告（1 號座位）
+riichi-404-settle-seat2	23,34	金額統計：碰過牌後宣告（2 號座位）
+riichi-404-settle-seat3	23,34	金額統計：碰過牌後宣告（3 號座位）
+riichi-404-settle-seat4	23,34	金額統計：碰過牌後宣告（4 號座位）
+riichi-501-check-win	13,59	動作選擇：已宣告的大頭可以胡小明打出的九索
+riichi-502-passed	15,45	大頭選「無」之後：「無」「胡」恢復正常，「聽」仍然反白，沒有任何訊息
+riichi-503-no-prompt-after-pass	15,45	小華又打出九索：大頭的畫面沒有出現胡的提示，已經輪到阿土摸牌
+riichi-504-no-self-draw-after-pass-seat1	15,45	程式替大頭摸到九索：沒有自摸的提示，直接打掉（1 號座位）
+riichi-504-no-self-draw-after-pass-seat4	15,45	程式替大頭摸到九索：沒有自摸的提示，直接打掉（4 號座位）
+riichi-505-self-draw-prompt	13,59	動作選擇：沒有宣告的小明摸到四索，可以自摸
+riichi-506-listen-at-self-draw	15,45	小明在自摸的提示出現時按 5：提示消失，「聽」反白
+riichi-507-listen-after-pass-invalid	15,45	小明接著把四索打掉，牌型仍然聽牌，但宣告沒有成立：「聽」恢復正常，沒有立直棒
 session-01-serv	23,11	等桌：開桌後的三行說明
 session-02-serv-join-at-table	23,11	等桌：已在牌桌時再開桌或加入
 session-03-join-not-found	23,11	大廳：查無此桌、/join 不帶名稱、閒置時 /leave 與 /kick

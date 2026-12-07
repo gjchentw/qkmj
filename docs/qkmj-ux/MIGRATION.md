@@ -4,18 +4,18 @@
 
 ## 要搬的東西
 
-兩批規格已經封存（2026-11-27），主規格在 `openspec/specs/`。複製下列路徑。目的地的相對路徑請保持一樣，文件之間的連結與核對腳本才找得到彼此。
+規格分三批，都已經封存：UI/UX 與規則兩批在 2026-11-27；第三批 `add-qkmj-riichi-baseline-specs` 在 2026-12-08，加入原作者 0.95 版的聽牌宣告（立直與天聽），並把動作選擇列改成六項。主規格在 `openspec/specs/`，一共 18 份。複製下列路徑。目的地的相對路徑請保持一樣，文件之間的連結與核對腳本才找得到彼此。
 
 | 來源 | 內容 | 必要性 |
 |---|---|---|
-| `openspec/specs/qkmj-ux/` | 9 份 UI/UX 規格 | 必要 |
-| `openspec/specs/qkmj-rules/` | 7 份規則規格 | 必要 |
-| `docs/qkmj-ux/legacy-screens/` | 232 個原版畫面快照、游標位置、屬性，以及兩份核對表 | 必要，是畫面的參考答案 |
+| `openspec/specs/qkmj-ux/` | 10 份 UI/UX 規格 | 必要 |
+| `openspec/specs/qkmj-rules/` | 8 份規則規格 | 必要 |
+| `docs/qkmj-ux/legacy-screens/` | 316 個原版畫面快照（0.94 fork 的 232 個，加上 0.95p5 聽牌宣告的 84 個，檔名以 `riichi-` 開頭）、游標位置、屬性，以及兩份核對表 | 必要，是畫面的參考答案 |
 | `docs/qkmj-ux/legacy-reference.md` | 牌面代碼與配色、按鍵、台型、相對於原版的調整、候選功能、產品背景 | 建議 |
 | `docs/qkmj-ux/legacy-docs/` | 原作者的三份說明文件（UTF-8） | 建議 |
 | `docs/qkmj-ux/capture/` | 擷取與核對用的工具 | 只需要 `check_screens.py`、`map_scenarios.py`、`scenario_map.tsv` 就能在新專案重跑核對；其餘工具要搭配這個 repo 的原版原始碼才能用 |
-| `docs/qkmj-rules/` | 規則規格對原始碼的追溯表、59 手台數樣本與原版的計算結果 | 建議 |
-| `openspec/changes/archive/` 底下的兩個 change | 兩批規格的 proposal 與 design.md（設計理由、待決問題、候選規則） | 選擇性，當背景資料 |
+| `docs/qkmj-rules/` | 規則規格對原始碼的追溯表、59 手台數樣本與原版的計算結果；聽牌宣告對 0.95p4 執行檔的追溯表（`riichi-trace.md`） | 建議。`tools/` 底下的反組譯與核對工具要搭配這個 repo 的 `legacy/` 才能用 |
+| `openspec/changes/archive/` 底下的三個 change | 三批規格的 proposal 與 design.md（設計理由、待決問題、候選規則） | 選擇性，當背景資料 |
 
 不要搬 `qkmjclient/`、`qkmjserver/`、`mjgps/`、`legacy/` 與根目錄的 `Dockerfile`。規格刻意不綁定原版的實作；需要查原版行為時回到這個 repo 看。
 
@@ -42,7 +42,7 @@ python3 docs/qkmj-ux/capture/map_scenarios.py
 python3 docs/qkmj-ux/capture/check_screens.py
 ```
 
-第 3 步應該列出 9 個 `qkmj-ux/*` 與 7 個 `qkmj-rules/*` 規格，全部通過。第 4 步應該印出「208 個情境」與「327 項相符，0 項不符」。
+第 3 步應該列出 10 個 `qkmj-ux/*` 與 8 個 `qkmj-rules/*` 規格，一共 18 份，全部通過。第 4 步應該印出「共 293 個情境」與「共 579 項檢查，579 項相符，0 項不符」。
 
 ## 第一個提案：技術選型
 
@@ -50,7 +50,7 @@ python3 docs/qkmj-ux/capture/check_screens.py
 
 | 準則 | 要回答的問題 | 相關的規格與資料 |
 |---|---|---|
-| Unicode 寬度正確性 | 框線、□、▉、▇、◇、★ 在各種終端都能剛好佔 2 欄嗎？做不到時怎麼退到純 ASCII？ | `terminal-environment`、`screen-matrix`「原版格線與 2 欄字元規則」；反例見 `legacy-screens/evidence-ambiguous-width.txt` |
+| Unicode 寬度正確性 | 框線、□、▉、▇、◇、★，以及立直棒的 ▂、▊、▄、▎，在各種終端都能剛好佔 2 欄嗎？做不到時怎麼退到純 ASCII？ | `terminal-environment`、`screen-matrix`「原版格線與 2 欄字元規則」、`ready-declaration`「純 ASCII 與無色彩模式的立直棒」；反例見 `legacy-screens/evidence-ambiguous-width.txt` |
 | 顏色分層 | 無色、16 色、256 色、全彩各怎麼呈現？關掉顏色後還分得出莊家、輪到誰、可選的動作嗎？ | `terminal-environment`、`tile-glyphs` |
 | 按鍵處理 | 方向鍵、Ctrl 組合鍵、TAB、Enter 的各種送法都收得到嗎？ | `input-controls`、`client-shell` |
 | 輸入法組字 | 能直接輸入中文嗎？刪除時以字為單位嗎？ | `input-controls`「輸入列編輯」 |
@@ -72,9 +72,12 @@ python3 docs/qkmj-ux/capture/check_screens.py
 | 2 | 按鍵與模式：選牌、動作選擇、吃法選擇、對話、TAB 切換、輸入欄編輯 | `input-controls`、`client-shell` | `play-102` 到 `play-112`、`play-602` 到 `play-613`、`lobby-28` 到 `lobby-38`，以及 `cursors.tsv` |
 | 3 | 登入與大廳：問答、大廳畫面、查詢與溝通指令 | `session`（連線、登入、查詢、私訊、邀請）、`preferences` | `account-*`、`lobby-*` |
 | 4 | 牌桌的生命週期：開桌、加入、離開、踢人、湊滿四人 | `session`（牌桌的部分） | `session-*` |
-| 5 | 接上規則引擎：摸牌、出牌、宣告、補花、胡牌、結算、流局的呈現 | `hand-presentation`，以及全部的 `qkmj-rules/*` | `play-1xx` 到 `play-5xx` 的完整牌局，動作順序見 `legacy-screens/logs/play.log` |
+| 5 | 接上規則引擎：摸牌、出牌、宣告、補花、胡牌、結算、流局的呈現 | `hand-presentation`，以及 `qkmj-rules/*`（`ready-declaration` 留到下一項） | `play-1xx` 到 `play-5xx` 的完整牌局，動作順序見 `legacy-screens/logs/play.log` |
+| 6 | 聽牌宣告：按 5 宣告與取消、立直棒、宣告者看到其他三家的牌、系統代為摸打、放棄胡牌成為相公、立直與天聽的台數 | `qkmj-ux/ready-declaration`、`qkmj-rules/ready-declaration`，以及 `scoring`「聽牌宣告台型」、`claim-arbitration`「過水」 | `riichi-1xx` 到 `riichi-5xx` 的五局，動作順序見 `legacy-screens/logs/riichi.log` |
 
-規則引擎本身不需要畫面，可以與第 1 到 4 項平行進行。建議的順序是 `game-model` → `hand-lifecycle` 與 `turn-cycle` → `claim-arbitration` → `scoring` → `match-progression` → `economy`。台數可以用 `docs/qkmj-rules/scoring-samples.md` 的 59 手樣本驗收。
+規則引擎本身不需要畫面，可以與第 1 到 4 項平行進行。建議的順序是 `game-model` → `hand-lifecycle` 與 `turn-cycle` → `claim-arbitration` → `scoring` → `match-progression` → `economy` → `ready-declaration`。台數可以用 `docs/qkmj-rules/scoring-samples.md` 的 59 手樣本驗收。
+
+聽牌宣告排在最後，因為它要靠前面每一項：摸打循環、宣告與仲裁、過水、台數與結算。但動作選擇列從第 1 項起就要照六項的排法畫（`screen-matrix`「動作選擇列」），第 2 項的動作選擇也要有六個位置。建議的做法是：第 6 項完成之前，「聽」先維持正常顯示，選了沒有作用。
 
 ## 拿快照當測試時要注意
 
@@ -86,16 +89,21 @@ python3 docs/qkmj-ux/capture/check_screens.py
   - 亮牌時對家的暗槓，快照翻開最左邊那張，規格要求翻開中間那張。
   - 按 Ctrl-L 之後的快照沒有顏色，規格要求重繪後顏色完整。
 - 示範牌局的牌牆與每個座位的動作寫在 `capture/play_plan.py`，可以照同樣的順序餵給新的規則引擎，產生一樣的牌局。原版有幾個會弄亂牌局狀態的錯誤，示範牌局刻意避開，其中一個影響牌牆的順序：桌長摸到花時會多耗掉一張牌（第 1 局牌牆裡小明摸到「冬」之後的那張九筒）。照規格實作的引擎不會跳過那張牌，重現第 1 局時要把它從牌牆拿掉。
+- 動作選擇列的 0.94 快照與規格不同。規格已改採 0.95 的六項排法（第 i 項在欄 59+3i，最後一項是「聽」），而檔名不是 `riichi-` 開頭的快照都是 0.94 的五項排法（第 i 項在欄 60+3i）。拿 0.94 的快照比對時要略過第 13、14 列的欄 59 到 75，這兩列改用 `riichi-` 的快照比對。還要注意 0.95 的畫面把代號 3 的項目寫成「槓」，規格沿用「杠」。
+- `riichi-` 開頭的 84 個快照是 0.95p5 的畫面，只能拿來核對聽牌宣告與動作選擇列。牌背、牌河框線的四個角、最近出牌框的括號、「摸牌」的屬性、金額統計的欄寬等地方與 0.94 不同，規格仍以 0.94 為準；完整的對照在 `legacy-screens/README.md`「與 0.94 快照在聽牌以外的差異」。
+- 天聽的胡牌畫面是原版的反例：`riichi-204-win-heaven-ready-seat2`（胡牌者）顯示天聽 8 台，`seat1`、`seat3`、`seat4` 卻顯示立直 1 台，金額也跟著不同。規格要求四家的台型、台數與金額相同，以胡牌者那一張為準。
+- 聽牌宣告的示範牌局寫在 `capture/riichi_plan.py`，一共五局，每一局都指定了牌牆。
 
 ## 留給新專案決定的事
 
-兩批規格的 design.md 各有一節「Open Questions」，以及候選功能與候選規則的附錄，都刻意沒有寫進規格。開始實作前建議先看過，至少決定下面幾件：
+三批規格的 design.md 各有一節「Open Questions」，以及候選功能與候選規則的附錄，都刻意沒有寫進規格。開始實作前建議先看過，至少決定下面幾件：
 
 - 由誰當裁判。原版是桌長的用戶端，規格只要求有一個不洩漏隱藏資訊的裁判。
 - 偏好設定存在哪裡。免安裝遊玩時，玩家沒有自己的設定檔。
 - 要不要匯入既有的玩家資料。格式與注意事項見 `legacy-reference.md` 附錄 G.2。
 - 決策有沒有時限，掛機怎麼處理。
-- 要不要採用原作者 0.95 版之後的規則與制度：四種和局、立直、打完四圈的統計、VIP 等級制度。
+- 要不要採用原作者 0.95 版之後的其他規則與制度：四種和局、打完四圈的統計、VIP 等級制度，以及 `legacy-reference.md` 附錄 F 列出的 0.95 行為（例如下家不能槓上家打出的牌、四暗刻 5 台）。
+- 聽牌宣告的細節。立直與天聽已經納入基線，但有幾處照原版寫的地方可以再議：宣告不限門清、宣告者看得到其他三家的牌、過水中不能宣告、過水的解除條件、相公只告知本人。理由見 `add-qkmj-riichi-baseline-specs` 的 design.md「Open Questions」。完全不要聽牌宣告的話，要移除兩份 `ready-declaration` 並把動作選擇列改回五項。
 - 授權與致謝。原版沒有授權條款。
 
 要改動基線時，請在新專案用 MODIFIED delta 修改對應的 requirement，不要私下偏離規格；這樣哪些地方與原版不同、為什麼不同，都會留下紀錄。

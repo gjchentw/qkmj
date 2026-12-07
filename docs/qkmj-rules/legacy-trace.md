@@ -4,6 +4,7 @@
 
 - 行號是 `qkmjclient/` 與 `qkmjserver/` 原始檔的行號。原始檔是 Big5 編碼，用 `iconv -f CP950 -t UTF-8 <檔案>` 轉碼後行號不變。
 - 「修正」表示規格刻意與原版不同；「補上」表示原版沒有這個行為。兩者的理由見 design.md 附錄 A 與 D。
+- 這份文件對照的是 0.94 的原始碼。原作者 0.95 版的聽牌宣告（立直與天聽）已由 `add-qkmj-riichi-baseline-specs` 寫成 `qkmj-rules/ready-declaration` 與 `scoring`「聽牌宣告台型」，同時修改了 `game-model`、`turn-cycle`、`claim-arbitration` 的六條 requirement；這些內容對 0.95p4 執行檔與 0.95p5 快照的追溯在 [`riichi-trace.md`](riichi-trace.md)，不在這裡重複。下面有因此更新的地方都會註明。
 
 ## 1. 狀態轉移對照
 
@@ -92,7 +93,7 @@
 | turn-cycle：思考時間；claim-arbitration：等待所有被詢問的玩家 | 沒有時限 | `qkmjclient/*.c` 中沒有任何計時中斷 | 相符 |
 | claim-arbitration：搶槓 | 判定是空的；加槓後直接補牌 | `chkmake.c:753`–`757`、`check.c:307`、`checkscr.c:372`–`387` | 相符 |
 | claim-arbitration：花牌宣告 | 七搶一、八仙過海的判定是空的 | `chkmake.c:1439`–`1443`、`chkmake.c:1528`–`1532` | 相符 |
-| claim-arbitration：過水 | 0.94 沒有過水；0.95 加入 | `qkmjclient/*.c` 沒有相關程式；`legacy/QKMJ/CHANGES` 0.95d、0.95f、0.95m | 相符 |
+| claim-arbitration：過水 | 0.94 沒有過水；0.95 加入。原版只在摸到的牌沒有帶來槓的選項時才解除過水 | `qkmjclient/*.c` 沒有相關程式；`legacy/QKMJ/CHANGES` 0.95d、0.95f、0.95m；0.95p4 的 `check_newcard`（0xD4FC–0xD640，見 `riichi-trace.md` 第 3 節） | 相符；解除條件已由 `add-qkmj-riichi-baseline-specs` 改為依執行檔 |
 | scoring：基本台型 | 暗槓會讓門清不成立 | `chkmake.c:661`、`checkscr.c:365` | 相符 |
 | scoring：情境台型 | 第一輪只看自己是否出過牌 | `input.c:153`、`message.c:274`、`message.c:589`、`chkmake.c:1535`–`1563` | 相符 |
 | scoring：風牌台型 | 北風北不計台 | `chkmake.c:828`–`832` | 相符；台數寫到陣列範圍之外，北風也被歸零 |
@@ -131,12 +132,12 @@
 
 - **核對時補上的條目**：0.95p「修正可以槓上一家牌的規定」、0.95p「修正有人中途加入時，圈風和局的資料不一致的 bug」、0.95m「數字鍵只要按一次就直接執行」、0.95i「解決莊家有時一開始不能槓的 bug」，以及 0.95d、0.95m 三條畫面相關的修改。
 - **沒有列入附錄 D 的條目**：只修正當機、畫面殘留或訊息遺失的條目，例如「解決有時胡牌會當機的 bug」「修正一開始莊家補花時，最右邊那張牌背會消失的問題」「加快牌的重排速度」。0.94 Beta 與更早的條目描述的是基線本身。
-- **過水**：`claim-arbitration` 的「過水」與三個來源一致。
+- **過水**：`claim-arbitration` 的「過水」依據 CHANGES 的三條紀錄，解除條件另依 0.95p4 的執行檔。
   - CHANGES 0.95d「可判斷過水」：規格有這條規則。
   - CHANGES 0.95f「過水也考慮自摸的狀況」：規格把放棄自摸算作過水，過水期間也不提供自摸。這一條原文很短，兩種讀法（放棄自摸會觸發過水、過水時不能自摸）規格都採用了。
-  - CHANGES 0.95m「修正過水的判斷方式，摸到一張花牌外自己不能胡的牌後才能胡」：規格的解除條件與此相同。
-  - `legacy/QKMJ/readme.txt` 4.3.3「在你打出一張牌之前，你都不能再胡」是較早的寫法，與 0.95m 不同；規格以 0.95m 為準（design.md 的 D10）。
-  - 0.95p5 用戶端內建的說明只在「立直」條目提到過水，沒有另外的定義。
+  - CHANGES 0.95m「修正過水的判斷方式，摸到一張花牌外自己不能胡的牌後才能胡」：規格原本照這句話寫成「摸到不能胡的牌才解除」。`add-qkmj-riichi-baseline-specs` 反組譯 0.95p4 之後改為依執行檔：下一次摸到或補到不是花牌的牌就解除，那張牌即使能胡也不提供自摸（`check_newcard` 0xD4FC–0xD640；過水期間 `check_make` 一律回報不能胡，0x1078A）。兩種寫法只差在「過水中摸到能胡的牌」之後：原本的寫法過水持續，現在的寫法過水解除。原版只在這張牌沒有帶來槓的選項時才解除，規格不沿用這一點（該 change 的 design.md D12）。
+  - `legacy/QKMJ/readme.txt` 4.3.3「在你打出一張牌之前，你都不能再胡」是較早的寫法，與 0.95m 不同；規格不採用（design.md 的 D10），解除條件依上一點。
+  - 0.95p5 用戶端內建的說明只在「立直」條目提到過水，沒有另外的定義。已宣告聽牌的玩家過水之後不會解除（成為相公），見 `qkmj-rules/ready-declaration`「放棄胡牌成為相公」。
 
 ## 6. design.md 附錄 F（VIP 等級制度）的重新驗證
 
@@ -188,6 +189,8 @@ UX 規格中提到「規則引擎」或涉及規則的敘述，都能對到 `qkm
 
 規則規格有、UX 規格還沒有對應畫面的地方共四項，都已列在 design.md 待決問題的「UX 規格需要的對應調整」：有多張牌可以槓時選擇槓哪一張；搶槓、七搶一、八仙過海的詢問；過水的提示；玩家名單與金額統計的「東家、南家」稱呼。這次對照沒有發現新的缺口，也沒有發現兩邊互相矛盾的敘述。
 
+聽牌宣告的規則與畫面是同一個 change（`add-qkmj-riichi-baseline-specs`）一起加入的：`qkmj-rules/ready-declaration` 對應 `qkmj-ux/ready-declaration`，動作選擇列與按鍵改成六項。兩份規格逐條的依據見 `riichi-trace.md` 第 1、2 節。
+
 ## 9. 遷移演練
 
 在暫存目錄建立空專案並執行 `openspec init`，把 `add-qkmj-uiux-baseline-specs` 與 `add-qkmj-rules-baseline-specs` 複製進去，依序封存。
@@ -196,3 +199,5 @@ UX 規格中提到「規則引擎」或涉及規則的敘述，都能對到 `qkm
 - `openspec validate --specs --strict`：16 份全部通過。
 - 每份規格的 Purpose 都帶進主規格，沒有 `TBD`；主規格中沒有殘留的 `## ADDED Requirements` 標題。
 - 兩個 change 共 24 個 mermaid 區塊，封存後的主規格中也是 24 個。
+
+加入 `add-qkmj-riichi-baseline-specs` 之後的演練（18 份規格）記在 [`riichi-trace.md`](riichi-trace.md) 第 9 節。

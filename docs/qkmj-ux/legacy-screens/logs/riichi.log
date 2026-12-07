@@ -1,0 +1,383 @@
+== 第 1 局 ==
+  [第 1 局] deal seat=None #1
+  saved riichi-101-deal-seat1.txt
+  saved riichi-101-deal-seat2.txt
+  saved riichi-101-deal-seat3.txt
+  saved riichi-101-deal-seat4.txt
+  [第 1 局] turn seat=1 #1
+  1 號座位：打 東風
+  [第 1 局] discarded seat=1 #1
+  [第 1 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 1 局] turn seat=2 #1
+  [第 1 局] listen-pending seat=2 #1
+  saved riichi-102-listen-pending.txt
+  [第 1 局] listen-cancelled seat=2 #1
+  saved riichi-103-listen-cancelled.txt
+  2 號座位：打 紅中並宣告聽牌
+  [第 1 局] listen-failed seat=2 #1
+  saved riichi-104-listen-invalid-seat2.txt
+  saved riichi-104-listen-invalid-seat3.txt
+  [第 1 局] discarded seat=2 #1
+  [第 1 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 1 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 1 局] discarded seat=3 #1
+  [第 1 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 1 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 1 局] discarded seat=4 #1
+  [第 1 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 1 局] turn seat=1 #2
+  1 號座位：打 新牌
+  [第 1 局] discarded seat=1 #2
+  [第 1 局] draw seat=2 #2
+  2 號座位：摸牌
+  [第 1 局] turn seat=2 #2
+  [第 1 局] listen-pending seat=2 #2
+  2 號座位：打 西風並宣告聽牌
+  [第 1 局] listened seat=2 #1
+  saved riichi-105-declared-seat1.txt
+  saved riichi-105-declared-seat2.txt
+  saved riichi-105-declared-seat3.txt
+  saved riichi-105-declared-seat4.txt
+  [第 1 局] discarded seat=2 #2
+  [第 1 局] draw seat=3 #2
+  3 號座位：摸牌
+  [第 1 局] turn seat=3 #2
+  saved riichi-106-next-player-draw.txt
+  3 號座位：打 新牌
+  [第 1 局] discarded seat=3 #2
+  [第 1 局] draw seat=4 #2
+  4 號座位：摸牌
+  [第 1 局] turn seat=4 #2
+  saved riichi-107-opposite-player-draw.txt
+  4 號座位：打 新牌
+  [第 1 局] discarded seat=4 #2
+  [第 1 局] draw seat=1 #2
+  1 號座位：摸牌
+  [第 1 局] turn seat=1 #3
+  saved riichi-108-previous-player-draw.txt
+  1 號座位：打 新牌
+  [第 1 局] discarded seat=1 #3
+  [第 1 局] draw seat=3 #3
+  saved riichi-109-auto-flower-seat1.txt
+  saved riichi-109-auto-flower-seat2.txt
+  saved riichi-109-auto-flower-seat3.txt
+  saved riichi-109-auto-flower-seat4.txt
+  3 號座位：摸牌
+  [第 1 局] turn seat=3 #3
+  3 號座位：打 新牌
+  [第 1 局] discarded seat=3 #3
+  [第 1 局] draw seat=4 #3
+  4 號座位：摸牌
+  [第 1 局] turn seat=4 #3
+  4 號座位：打 新牌
+  [第 1 局] discarded seat=4 #3
+  [第 1 局] draw seat=1 #3
+  1 號座位：摸牌
+  [第 1 局] turn seat=1 #4
+  1 號座位：打 新牌
+  [第 1 局] discarded seat=1 #4
+  [第 1 局] draw seat=3 #4
+  saved riichi-110-auto-discard-seat1.txt
+  saved riichi-110-auto-discard-seat2.txt
+  saved riichi-110-auto-discard-seat3.txt
+  saved riichi-110-auto-discard-seat4.txt
+  3 號座位：摸牌
+  [第 1 局] turn seat=3 #4
+  3 號座位：打 新牌
+  [第 1 局] discarded seat=3 #4
+  [第 1 局] check seat=2 #1
+  saved riichi-111-check-win.txt
+  [第 1 局] check-moved seat=2 #1
+  saved riichi-112-check-cursor-on-win.txt
+  2 號座位：可選 ['胡']，移到「胡」後按 Enter
+  [第 1 局] win seat=4 #1
+  saved riichi-113-win-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=1 #1
+  saved riichi-113-win-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=2 #1
+  saved riichi-113-win-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=3 #1
+  saved riichi-113-win-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 1 局] settle seat=4 #1
+  saved riichi-114-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=1 #1
+  saved riichi-114-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=2 #1
+  saved riichi-114-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=3 #1
+  saved riichi-114-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+== 第 2 局 ==
+  [第 2 局] deal seat=None #1
+  saved riichi-201-next-hand-seat1.txt
+  saved riichi-201-next-hand-seat2.txt
+  saved riichi-201-next-hand-seat3.txt
+  saved riichi-201-next-hand-seat4.txt
+  [第 2 局] turn seat=2 #1
+  [第 2 局] listen-pending seat=2 #1
+  2 號座位：打 白板並宣告聽牌
+  [第 2 局] listened seat=2 #1
+  saved riichi-202-declared-first-discard-seat1.txt
+  saved riichi-202-declared-first-discard-seat2.txt
+  saved riichi-202-declared-first-discard-seat3.txt
+  saved riichi-202-declared-first-discard-seat4.txt
+  [第 2 局] discarded seat=2 #1
+  [第 2 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 2 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 2 局] discarded seat=3 #1
+  [第 2 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 2 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 2 局] discarded seat=4 #1
+  [第 2 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 2 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 2 局] discarded seat=1 #1
+  [第 2 局] draw seat=3 #2
+  3 號座位：摸牌
+  [第 2 局] turn seat=3 #2
+  3 號座位：打 新牌
+  [第 2 局] discarded seat=3 #2
+  [第 2 局] draw seat=4 #2
+  4 號座位：摸牌
+  [第 2 局] turn seat=4 #2
+  4 號座位：打 新牌
+  [第 2 局] discarded seat=4 #2
+  [第 2 局] draw seat=1 #2
+  1 號座位：摸牌
+  [第 2 局] turn seat=1 #2
+  1 號座位：打 新牌
+  [第 2 局] discarded seat=1 #2
+  [第 2 局] check seat=2 #1
+  saved riichi-203-check-self-draw.txt
+  2 號座位：可選 ['胡']，選「胡」
+  [第 2 局] win seat=4 #1
+  saved riichi-204-win-heaven-ready-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=1 #1
+  saved riichi-204-win-heaven-ready-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=2 #1
+  saved riichi-204-win-heaven-ready-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=3 #1
+  saved riichi-204-win-heaven-ready-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 2 局] settle seat=4 #1
+  saved riichi-205-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=1 #1
+  saved riichi-205-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=2 #1
+  saved riichi-205-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=3 #1
+  saved riichi-205-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+== 第 3 局 ==
+  [第 3 局] deal seat=None #1
+  [第 3 局] turn seat=2 #1
+  2 號座位：打 青發
+  [第 3 局] discarded seat=2 #1
+  [第 3 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #1
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #1
+  [第 3 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 3 局] check seat=4 #1
+  4 號座位：可選 ['槓']，選「槓」
+  [第 3 局] claimed seat=4 #1
+  saved riichi-301-concealed-kong-seat2.txt
+  saved riichi-301-concealed-kong-seat4.txt
+  [第 3 局] draw seat=4 #2
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #1
+  [第 3 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #1
+  [第 3 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 3 局] turn seat=2 #2
+  [第 3 局] listen-pending seat=2 #1
+  2 號座位：打 白板並宣告聽牌
+  [第 3 局] listened seat=2 #1
+  saved riichi-302-declared-sees-concealed-kong.txt
+  [第 3 局] discarded seat=2 #2
+  [第 3 局] draw seat=3 #2
+  3 號座位：摸牌
+  [第 3 局] check seat=3 #1
+  3 號座位：可選 ['槓']，選「槓」
+  [第 3 局] claimed seat=3 #1
+  saved riichi-303-concealed-kong-after-declare-seat1.txt
+  saved riichi-303-concealed-kong-after-declare-seat2.txt
+  [第 3 局] draw seat=3 #3
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #2
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #2
+  [第 3 局] draw seat=4 #3
+  4 號座位：摸牌
+  [第 3 局] turn seat=4 #2
+  4 號座位：打 新牌
+  [第 3 局] discarded seat=4 #2
+  [第 3 局] draw seat=1 #2
+  1 號座位：摸牌
+  [第 3 局] turn seat=1 #2
+  1 號座位：打 新牌
+  [第 3 局] discarded seat=1 #2
+  [第 3 局] draw seat=3 #4
+  3 號座位：摸牌
+  [第 3 局] turn seat=3 #3
+  3 號座位：打 新牌
+  [第 3 局] discarded seat=3 #3
+  [第 3 局] check seat=2 #1
+  2 號座位：可選 ['胡']，選「胡」
+  [第 3 局] win seat=4 #1
+  saved riichi-304-win-dealer-streak-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 3 局] win seat=1 #1
+  saved riichi-304-win-dealer-streak-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 3 局] win seat=2 #1
+  saved riichi-304-win-dealer-streak-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 3 局] win seat=3 #1
+  saved riichi-304-win-dealer-streak-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 3 局] settle seat=4 #1
+  saved riichi-305-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 3 局] settle seat=1 #1
+  saved riichi-305-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 3 局] settle seat=2 #1
+  saved riichi-305-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 3 局] settle seat=3 #1
+  saved riichi-305-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+== 第 4 局 ==
+  [第 4 局] deal seat=None #1
+  [第 4 局] turn seat=2 #1
+  2 號座位：打 紅中
+  [第 4 局] discarded seat=2 #1
+  [第 4 局] check seat=3 #1
+  saved riichi-401-check-pong.txt
+  3 號座位：可選 ['碰']，選「碰」
+  [第 4 局] claimed seat=3 #1
+  [第 4 局] turn seat=3 #1
+  [第 4 局] listen-pending seat=3 #1
+  3 號座位：打 西風並宣告聽牌
+  [第 4 局] listened seat=3 #1
+  saved riichi-402-declared-after-pong-seat1.txt
+  saved riichi-402-declared-after-pong-seat2.txt
+  saved riichi-402-declared-after-pong-seat3.txt
+  saved riichi-402-declared-after-pong-seat4.txt
+  [第 4 局] discarded seat=3 #1
+  [第 4 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 4 局] turn seat=4 #1
+  4 號座位：打 新牌
+  [第 4 局] discarded seat=4 #1
+  [第 4 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 4 局] turn seat=1 #1
+  1 號座位：打 新牌
+  [第 4 局] discarded seat=1 #1
+  [第 4 局] check seat=3 #2
+  3 號座位：可選 ['胡']，選「胡」
+  [第 4 局] win seat=4 #1
+  saved riichi-403-win-open-hand-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=1 #1
+  saved riichi-403-win-open-hand-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=2 #1
+  saved riichi-403-win-open-hand-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=3 #1
+  saved riichi-403-win-open-hand-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 4 局] settle seat=4 #1
+  saved riichi-404-settle-seat4.txt
+  4 號座位：按 Enter 繼續（settle）
+  [第 4 局] settle seat=1 #1
+  saved riichi-404-settle-seat1.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 4 局] settle seat=2 #1
+  saved riichi-404-settle-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 4 局] settle seat=3 #1
+  saved riichi-404-settle-seat3.txt
+  3 號座位：按 Enter 繼續（settle）
+== 第 5 局 ==
+  [第 5 局] deal seat=None #1
+  [第 5 局] turn seat=3 #1
+  3 號座位：打 東風
+  [第 5 局] discarded seat=3 #1
+  [第 5 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 5 局] turn seat=4 #1
+  [第 5 局] listen-pending seat=4 #1
+  4 號座位：打 白板並宣告聽牌
+  [第 5 局] listened seat=4 #1
+  [第 5 局] discarded seat=4 #1
+  [第 5 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 5 局] turn seat=1 #1
+  1 號座位：打 九索
+  [第 5 局] discarded seat=1 #1
+  [第 5 局] check seat=4 #1
+  saved riichi-501-check-win.txt
+  4 號座位：可選 ['胡']，選「無」
+  [第 5 局] passed seat=4 #1
+  saved riichi-502-passed.txt
+  [第 5 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 5 局] turn seat=2 #1
+  2 號座位：打 新牌
+  [第 5 局] discarded seat=2 #1
+  [第 5 局] draw seat=3 #1
+  saved riichi-503-no-prompt-after-pass.txt
+  3 號座位：摸牌
+  [第 5 局] turn seat=3 #2
+  3 號座位：打 新牌
+  [第 5 局] discarded seat=3 #2
+  [第 5 局] draw seat=1 #2
+  saved riichi-504-no-self-draw-after-pass-seat4.txt
+  saved riichi-504-no-self-draw-after-pass-seat1.txt
+  1 號座位：摸牌
+  [第 5 局] check seat=1 #1
+  saved riichi-505-self-draw-prompt.txt
+  1 號座位：可選 ['胡']，選「聽」
+  [第 5 局] listen-pending seat=1 #1
+  saved riichi-506-listen-at-self-draw.txt
+  [第 5 局] turn seat=1 #2
+  1 號座位：打 四索並宣告聽牌
+  [第 5 局] listen-failed seat=1 #1
+  saved riichi-507-listen-after-pass-invalid.txt
+  [第 5 局] discarded seat=1 #2
