@@ -5,6 +5,7 @@
 - 行號是 `qkmjclient/` 與 `qkmjserver/` 原始檔的行號。原始檔是 Big5 編碼，用 `iconv -f CP950 -t UTF-8 <檔案>` 轉碼後行號不變。
 - 「修正」表示規格刻意與原版不同；「補上」表示原版沒有這個行為。兩者的理由見 design.md 附錄 A 與 D。
 - 這份文件對照的是 0.94 的原始碼。原作者 0.95 版的聽牌宣告（立直與天聽）已由 `add-qkmj-riichi-baseline-specs` 寫成 `qkmj-rules/ready-declaration` 與 `scoring`「聽牌宣告台型」，同時修改了 `game-model`、`turn-cycle`、`claim-arbitration` 的六條 requirement；這些內容對 0.95p4 執行檔與 0.95p5 快照的追溯在 [`riichi-trace.md`](riichi-trace.md)，不在這裡重複。下面有因此更新的地方都會註明。
+- 原作者 0.95 版的四圈統計（每打完一將顯示的統計畫面）由 `add-qkmj-four-round-stats-baseline-specs` 寫進 `match-progression`、`hand-lifecycle`「結算」與 `game-model`「公開資訊」；它們對 0.95p4 執行檔與 0.95p5 快照的追溯在 [`rounds-trace.md`](rounds-trace.md)。0.94 沒有這個功能。
 
 ## 1. 狀態轉移對照
 
@@ -17,6 +18,7 @@
 | 開賽 → 一局（東風圈、1 號座位做莊、連莊 0） | `screen.c:430`–`432` | 進入打牌畫面時重設圈風、莊家、連莊數 |
 | 一局 → 更新莊家與圈風（全員確認、金額已記入） | `checkscr.c:273`（訊息 020）、`checkscr.c:325`–`327`、`qkmj.c:840`–`850` | 桌長等四家都送出確認（訊息 450）才開下一局 |
 | 更新 → 下一局 | `checkscr.c:312`–`322`（胡牌）、`qkmj.c:880`（流局） | 閒家胡牌換莊，換完一輪換圈；莊家胡牌或流局連莊數加一 |
+| 牌局沒有終點：北風圈 → 東風圈 | `checkscr.c:315`–`319` | 圈風超過北就回到東，沒有任何結束牌局的分支，只有人離開時才結束。0.95 版在這一步多了四圈統計：圈風回到東風圈的那一局，金額統計之後先顯示四圈統計，全員在統計畫面上確認後才開下一局（0.95p4 `process_make` 0xE78B–0xE7E0、0xE806–0xE829，見 `rounds-trace.md` 第 1 節）。規格「牌局沒有終點」照 0.95 版寫：每打完一將公布四圈統計，牌局繼續 |
 | 一局 → 等人（有人離開） | `socket.c:246`–`264`、`message.c:505`–`514` | 人數從 4 變 3 時，所有人回到大廳畫面；沒有結算 |
 
 ### 1.2 hand-lifecycle（一局的生命週期）

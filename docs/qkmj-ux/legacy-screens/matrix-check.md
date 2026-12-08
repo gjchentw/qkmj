@@ -1,10 +1,10 @@
-# 用快照核對畫面矩陣、游標位置與聽牌宣告
+# 用快照核對畫面矩陣、游標位置、聽牌宣告與四圈統計
 
 這份表由 docs/qkmj-ux/capture/check_screens.py 產生，請不要直接修改。座標寫成（列,欄），從 0 起算；ASCII 字元佔 1 欄，其他字元佔 2 欄。
 
-快照有兩批：`riichi-` 開頭的來自 0.95p5，其餘來自 0.94。動作選擇列的規格已改採 0.95 的六項排法，0.94 快照的動作列檢查另外標成「0.94 的排法」。結果欄寫「說明」的列不是檢查，是快照與規格刻意不同的地方。
+快照有兩批：`riichi-`、`rounds-` 開頭的來自 0.95p5，其餘來自 0.94。動作選擇列的規格已改採 0.95 的六項排法，0.94 快照的動作列檢查另外標成「0.94 的排法」。結果欄寫「說明」的列不是檢查，是快照與規格刻意不同的地方，或是比對時要注意的事。四圈統計表格的預期內容由示範牌局的計畫 `rounds_plan.py` 算出來；所花時間每次擷取都不同，只檢查位置與格式。
 
-共 579 項檢查，579 項相符，0 項不符；另有 10 項沒有快照、依原始碼。
+共 899 項檢查，899 項相符，0 項不符；另有 13 項沒有快照、依原始碼。
 
 ## screen-matrix：原版格線與 2 欄字元規則
 
@@ -20,6 +20,7 @@
 | 快照 | 檢查內容 | 結果 |
 |---|---|---|
 | `play-104-discard-seat2` | 畫面中出現 ─ │ ┌ ┐ └ ┘ ├ ┤ ┼ ┴ | 相符 |
+| `rounds-201-stats-seat1` | 畫面中出現 ─ │ ┌ ┐ └ ┘ ├ ┤ ┼ ┴ ═ ╞ ╤ ╡ | 相符 |
 | `play-101-deal-seat1` | 畫面中出現 □ ▉ ▇ ０ ５ ８ ＄ ： 【 】 | 相符 |
 | `play-104-discard-seat2` | 畫面中出現 （ ） | 相符 |
 | `account-09-registered` | 畫面中出現 ◇ ★ | 相符 |
@@ -882,3 +883,406 @@
 | `riichi-201-next-hand-seat1` | 畫面中沒有 ▂ ▎ ▄ ▊ | 相符 |
 | `riichi-201-next-hand-seat3` | 畫面中沒有 ▂ ▎ ▄ ▊ | 相符 |
 | `riichi-201-next-hand-seat4` | 畫面中沒有 ▂ ▎ ▄ ▊ | 相符 |
+
+## screen-matrix：四圈統計畫面
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| — | 所花時間每次擷取都不同，只檢查位置與格式 | 說明 |
+| `rounds-201-stats-seat1` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat1` | (2,43) 起 7 欄符合 \d:[0-5]\d:[0-5]\d | 相符 |
+| `rounds-201-stats-seat2` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat2` | (2,43) 起 7 欄符合 \d:[0-5]\d:[0-5]\d | 相符 |
+| `rounds-201-stats-seat3` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat3` | (2,43) 起 7 欄符合 \d:[0-5]\d:[0-5]\d | 相符 |
+| `rounds-201-stats-seat4` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat4` | (2,43) 起 7 欄符合 \d:[0-5]\d:[0-5]\d | 相符 |
+| `rounds-201-stats-seat1` | 第 2 列欄 9–42 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | (2,2) 起 7 欄是空白 | 相符 |
+| `rounds-201-stats-seat1` | (2,50) 起 6 欄是空白 | 相符 |
+| `rounds-201-stats-seat1` | (5,7) 「座位」 | 相符 |
+| `rounds-201-stats-seat1` | (5,13) 「使用者代號」 | 相符 |
+| `rounds-201-stats-seat1` | (5,25) 「輸贏金額」 | 相符 |
+| `rounds-201-stats-seat1` | (5,35) 「放槍」 | 相符 |
+| `rounds-201-stats-seat1` | (5,41) 「胡牌」 | 相符 |
+| `rounds-201-stats-seat1` | (5,47) 「自摸」 | 相符 |
+| `rounds-201-stats-seat1` | 第 5 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 欄 2 起 54 欄的第 0、1、3、15、17 列都是空白 | 相符 |
+| `rounds-201-stats-seat1` | 欄 2 起 3 欄的第 4–14 列都是空白 | 相符 |
+| `rounds-201-stats-seat1` | 欄 53 起 3 欄的第 4–14 列都是空白 | 相符 |
+| `rounds-201-stats-seat1` | (16,2) 起 18 欄是空白 | 相符 |
+| `rounds-201-stats-seat1` | (16,39) 起 17 欄是空白 | 相符 |
+| `rounds-201-stats-seat1` | 右欄與按 Enter 之前的金額統計相同（第 0–17 列、欄 56–77 與 rounds-108-last-hand-settle-seat1 相同） | 相符 |
+| `rounds-201-stats-seat1` | 訊息區與按 Enter 之前的金額統計相同（第 18–22 列、欄 0–55 與 rounds-108-last-hand-settle-seat1 相同） | 相符 |
+| `rounds-201-stats-seat2` | 右欄與按 Enter 之前的金額統計相同（第 0–17 列、欄 56–77 與 rounds-108-last-hand-settle-seat2 相同） | 相符 |
+| `rounds-201-stats-seat2` | 訊息區與按 Enter 之前的金額統計相同（第 18–22 列、欄 0–55 與 rounds-108-last-hand-settle-seat2 相同） | 相符 |
+| `rounds-201-stats-seat3` | 右欄與按 Enter 之前的金額統計相同（第 0–17 列、欄 56–77 與 rounds-108-last-hand-settle-seat3 相同） | 相符 |
+| `rounds-201-stats-seat3` | 訊息區與按 Enter 之前的金額統計相同（第 18–22 列、欄 0–55 與 rounds-108-last-hand-settle-seat3 相同） | 相符 |
+| `rounds-201-stats-seat4` | 右欄與按 Enter 之前的金額統計相同（第 0–17 列、欄 56–77 與 rounds-108-last-hand-settle-seat4 相同） | 相符 |
+| `rounds-201-stats-seat4` | 訊息區與按 Enter 之前的金額統計相同（第 18–22 列、欄 0–55 與 rounds-108-last-hand-settle-seat4 相同） | 相符 |
+| `rounds-201-stats-seat1` | (23,2) 「【對話】 」 | 相符 |
+| `rounds-201-stats-seat1` | (23,11) 起 43 欄是空白 | 相符 |
+
+## screen-matrix：四圈統計畫面的框線
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-201-stats-seat1` | (4,5) 「┌──────────────────────┐」 | 相符 |
+| `rounds-201-stats-seat1` | (5,5) 「│」 | 相符 |
+| `rounds-201-stats-seat1` | (5,51) 「│」 | 相符 |
+| `rounds-201-stats-seat1` | 第 5 列欄 7–50 沒有直線 | 相符 |
+| `rounds-201-stats-seat1` | (6,5) 「╞══╤═════╤════╤══╤══╤══╡」 | 相符 |
+| `rounds-201-stats-seat1` | (8,5) 「├──┼─────┼────┼──┼──┼──┤」 | 相符 |
+| `rounds-201-stats-seat1` | (10,5) 「├──┼─────┼────┼──┼──┼──┤」 | 相符 |
+| `rounds-201-stats-seat1` | (12,5) 「├──┼─────┼────┼──┼──┼──┤」 | 相符 |
+| `rounds-201-stats-seat1` | (14,5) 「└──┴─────┴────┴──┴──┴──┘」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 5 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 11 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 23 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 33 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 39 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 45 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 欄 51 的第 7、9、11、13 列都是「│」 | 相符 |
+| `rounds-201-stats-seat1` | 第 4 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 6 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 8 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 10 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 12 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 14 列欄 5–52 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+
+## screen-matrix：四圈統計畫面的資料列
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| — | 預期的內容由 rounds_plan.py 依 17 局的結果算出：東家 小明 +13200、放槍 5、胡牌 1、自摸 3；南家 小華 -3500、放槍 3、胡牌 0、自摸 2；西家 阿土 -200、放槍 2、胡牌 4、自摸 1；北家 大頭 -9500、放槍 1、胡牌 6、自摸 0 | 說明 |
+| `rounds-201-stats-seat1` | (7,5) 「│東家│小明      │ +13200 │  5 │  1 │  3 │」 | 相符 |
+| `rounds-201-stats-seat1` | (9,5) 「│南家│小華      │  -3500 │  3 │  0 │  2 │」 | 相符 |
+| `rounds-201-stats-seat1` | (11,5) 「│西家│阿土      │   -200 │  2 │  4 │  1 │」 | 相符 |
+| `rounds-201-stats-seat1` | (13,5) 「│北家│大頭      │  -9500 │  1 │  6 │  0 │」 | 相符 |
+| `rounds-201-stats-seat2` | (7,5) 「│東家│小明      │ +13200 │  5 │  1 │  3 │」 | 相符 |
+| `rounds-201-stats-seat2` | (9,5) 「│南家│小華      │  -3500 │  3 │  0 │  2 │」 | 相符 |
+| `rounds-201-stats-seat2` | (11,5) 「│西家│阿土      │   -200 │  2 │  4 │  1 │」 | 相符 |
+| `rounds-201-stats-seat2` | (13,5) 「│北家│大頭      │  -9500 │  1 │  6 │  0 │」 | 相符 |
+| `rounds-201-stats-seat3` | (7,5) 「│東家│小明      │ +13200 │  5 │  1 │  3 │」 | 相符 |
+| `rounds-201-stats-seat3` | (9,5) 「│南家│小華      │  -3500 │  3 │  0 │  2 │」 | 相符 |
+| `rounds-201-stats-seat3` | (11,5) 「│西家│阿土      │   -200 │  2 │  4 │  1 │」 | 相符 |
+| `rounds-201-stats-seat3` | (13,5) 「│北家│大頭      │  -9500 │  1 │  6 │  0 │」 | 相符 |
+| `rounds-201-stats-seat4` | (7,5) 「│東家│小明      │ +13200 │  5 │  1 │  3 │」 | 相符 |
+| `rounds-201-stats-seat4` | (9,5) 「│南家│小華      │  -3500 │  3 │  0 │  2 │」 | 相符 |
+| `rounds-201-stats-seat4` | (11,5) 「│西家│阿土      │   -200 │  2 │  4 │  1 │」 | 相符 |
+| `rounds-201-stats-seat4` | (13,5) 「│北家│大頭      │  -9500 │  1 │  6 │  0 │」 | 相符 |
+| `rounds-201-stats-seat1` | (7,7) 「東家」 | 相符 |
+| `rounds-201-stats-seat1` | (7,13) 「小明」 | 相符 |
+| `rounds-201-stats-seat1` | (7,26) 「+13200」 | 相符 |
+| `rounds-201-stats-seat1` | (7,36) 「 5」 | 相符 |
+| `rounds-201-stats-seat1` | (7,42) 「 1」 | 相符 |
+| `rounds-201-stats-seat1` | (7,48) 「 3」 | 相符 |
+| `rounds-201-stats-seat1` | 第 7 列欄 5–12 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 7 列的直線與規格的示意圖在相同的欄（5、11、23、33、39、45、51） | 相符 |
+| `rounds-201-stats-seat1` | (9,7) 「南家」 | 相符 |
+| `rounds-201-stats-seat1` | (9,13) 「小華」 | 相符 |
+| `rounds-201-stats-seat1` | (9,26) 「 -3500」 | 相符 |
+| `rounds-201-stats-seat1` | (9,36) 「 3」 | 相符 |
+| `rounds-201-stats-seat1` | (9,42) 「 0」 | 相符 |
+| `rounds-201-stats-seat1` | (9,48) 「 2」 | 相符 |
+| `rounds-201-stats-seat1` | 第 9 列欄 5–12 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 9 列的直線與規格的示意圖在相同的欄（5、11、23、33、39、45、51） | 相符 |
+| `rounds-201-stats-seat1` | (11,7) 「西家」 | 相符 |
+| `rounds-201-stats-seat1` | (11,13) 「阿土」 | 相符 |
+| `rounds-201-stats-seat1` | (11,26) 「  -200」 | 相符 |
+| `rounds-201-stats-seat1` | (11,36) 「 2」 | 相符 |
+| `rounds-201-stats-seat1` | (11,42) 「 4」 | 相符 |
+| `rounds-201-stats-seat1` | (11,48) 「 1」 | 相符 |
+| `rounds-201-stats-seat1` | 第 11 列欄 5–12 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 11 列的直線與規格的示意圖在相同的欄（5、11、23、33、39、45、51） | 相符 |
+| `rounds-201-stats-seat1` | (13,7) 「北家」 | 相符 |
+| `rounds-201-stats-seat1` | (13,13) 「大頭」 | 相符 |
+| `rounds-201-stats-seat1` | (13,26) 「 -9500」 | 相符 |
+| `rounds-201-stats-seat1` | (13,36) 「 1」 | 相符 |
+| `rounds-201-stats-seat1` | (13,42) 「 6」 | 相符 |
+| `rounds-201-stats-seat1` | (13,48) 「 0」 | 相符 |
+| `rounds-201-stats-seat1` | 第 13 列欄 5–12 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-201-stats-seat1` | 第 13 列的直線與規格的示意圖在相同的欄（5、11、23、33、39、45、51） | 相符 |
+| `rounds-201-stats-seat1` | 四家的輸贏金額相加為零 | 相符 |
+| `rounds-301-new-hand-seat1` | (5,62) 「＄33200」 | 相符 |
+| `rounds-301-new-hand-seat1` | (7,62) 「＄16500」 | 相符 |
+| `rounds-301-new-hand-seat1` | (9,62) 「＄19800」 | 相符 |
+| `rounds-301-new-hand-seat1` | (11,62) 「＄10500」 | 相符 |
+| — | 零寫作「+0」、兩位數的次數、超過 6 欄的金額、一小時以上的時間：示範牌局沒有這些數值，依反組譯 0.95p4 show_result 的格式字串「%+6ld」「%2d」「%d:%02d:%02d」 | 依原始碼 |
+
+## screen-matrix：四圈統計畫面的顏色
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-201-stats-seat1` | (2,9) 的屬性是「粗體、黃字」 | 相符 |
+| `rounds-201-stats-seat1` | (2,42) 的屬性是「粗體、黃字」 | 相符 |
+| `rounds-201-stats-seat1` | (2,43) 的屬性是「粗體」 | 相符 |
+| `rounds-201-stats-seat1` | (5,7) 的屬性是「粗體、青字」 | 相符 |
+| `rounds-201-stats-seat1` | (5,49) 的屬性是「粗體、青字」 | 相符 |
+| `rounds-201-stats-seat1` | (7,7) 的屬性是「粗體、洋紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (7,13) 的屬性是「粗體、綠字」 | 相符 |
+| `rounds-201-stats-seat1` | (7,31) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (7,37) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (7,43) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (7,49) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (9,7) 的屬性是「粗體、洋紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (9,13) 的屬性是「粗體、綠字」 | 相符 |
+| `rounds-201-stats-seat1` | (9,31) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (9,37) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (9,43) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (9,49) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (11,7) 的屬性是「粗體、洋紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (11,13) 的屬性是「粗體、綠字」 | 相符 |
+| `rounds-201-stats-seat1` | (11,31) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (11,37) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (11,43) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (11,49) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (13,7) 的屬性是「粗體、洋紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (13,13) 的屬性是「粗體、綠字」 | 相符 |
+| `rounds-201-stats-seat1` | (13,31) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (13,37) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (13,43) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (13,49) 的屬性是「粗體、紅字」 | 相符 |
+| `rounds-201-stats-seat1` | (4,5) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (5,5) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (6,5) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (6,11) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (7,5) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (7,11) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (8,23) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (14,51) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (16,20) 的屬性是「一般」 | 相符 |
+| `rounds-201-stats-seat1` | (16,27) 的屬性是「一般」 | 相符 |
+| — | 無色彩模式：擷取視窗固定是彩色的，沒有快照 | 依原始碼 |
+
+## screen-matrix：四圈統計畫面的繼續提示
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-201-stats-seat1` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat2` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat3` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat4` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat1` | 第 16 列欄 20–38 換成純 ASCII 後與規格的示意圖相同 | 相符 |
+| `rounds-210-confirmed-enter` | (16,22) 「開始新的牌局...」 | 相符 |
+| `rounds-210-confirmed-enter` | (16,22) 的屬性是「一般」 | 相符 |
+| `rounds-210-confirmed-enter` | (16,2) 起 20 欄是空白 | 相符 |
+| `rounds-210-confirmed-enter` | (16,37) 起 19 欄是空白 | 相符 |
+| `rounds-210-confirmed-enter` | (17,2) 起 54 欄是空白 | 相符 |
+| `rounds-210-confirmed-enter` | 確認之後標題與表格不變（第 0–15 列、欄 2–55 與 rounds-201-stats-seat1 相同） | 相符 |
+| `rounds-211-confirmed-space` | (16,22) 「開始新的牌局...」 | 相符 |
+| — | 確認時清空的是第 16、17 列的欄 18–47：依反組譯 0.95p4 process_key 0x51CC–0x52C8，兩列各寫 30 個空白 | 依原始碼 |
+| `rounds-301-new-hand-seat1` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-301-new-hand-seat2` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-301-new-hand-seat3` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-301-new-hand-seat4` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-301-new-hand-seat1` | (4,10) 「╭」 | 相符 |
+| `rounds-301-new-hand-seat1` | (0,14) 「▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉」 | 相符 |
+
+## client-shell：游標位置：繼續
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-203-continue-mode` | 游標在 (16,21) | 相符 |
+| `rounds-203-continue-mode` | (16,20) 「[」 | 相符 |
+| `rounds-203-continue-mode` | (16,22) 「]」 | 相符 |
+| `rounds-204-continue-other-keys` | 游標在 (16,21) | 相符 |
+| `rounds-209-talk-sent-seat2` | 游標在 (16,21) | 相符 |
+| `rounds-205-back-to-talk` | 游標在 (23,11) | 相符 |
+
+## client-shell：游標位置：對話（四圈統計畫面）
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-201-stats-seat1` | 游標在 (23,11) | 相符 |
+| `rounds-201-stats-seat4` | 游標在 (23,15) | 相符 |
+| `rounds-208-talk-typed` | 游標在 (23,21) | 相符 |
+| `rounds-210-confirmed-enter` | 游標在 (23,11) | 相符 |
+
+## client-shell：打牌畫面的輸入模式
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| — | 四圈統計畫面出現時在對話模式；按 TAB 進入繼續模式；確認後回到對話模式；下一局開始時仍在對話模式，按 TAB 才進入打牌模式 | 說明 |
+| `rounds-201-stats-seat1` | 游標在 (23,11) | 相符 |
+| `rounds-201-stats-seat2` | 游標在 (23,11) | 相符 |
+| `rounds-201-stats-seat3` | 游標在 (23,11) | 相符 |
+| `rounds-203-continue-mode` | 游標在 (16,21) | 相符 |
+| `rounds-211-confirmed-space` | 游標在 (23,11) | 相符 |
+| `rounds-301-new-hand-seat1` | 游標在 (23,11) | 相符 |
+| `rounds-301-new-hand-seat2` | 游標在 (23,11) | 相符 |
+| `rounds-301-new-hand-seat3` | 游標在 (23,11) | 相符 |
+| `rounds-301-new-hand-seat4` | 游標在 (23,11) | 相符 |
+| `rounds-302-new-hand-play-mode-seat1` | 游標在 (15,45) | 相符 |
+| `rounds-302-new-hand-play-mode-seat2` | 游標在 (15,45) | 相符 |
+
+## client-shell：各模式接受的按鍵
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-204-continue-other-keys` | 繼續模式按 a、3 與四個方向鍵之後畫面不變（文字、屬性與游標都與 rounds-203-continue-mode 相同） | 相符 |
+| `rounds-206-redraw` | (3,20) 起 4 欄是空白 | 相符 |
+| `rounds-206-redraw` | 對話模式按 Ctrl-L 重繪之後（文字、屬性與游標都與 rounds-201-stats-seat2 相同） | 相符 |
+| — | 原版在繼續模式按 Ctrl-L 沒有作用：擷取工具事先在 (3,20) 寫上「####」，按 Ctrl-L 之後記號還在。規格要求繼續模式也能重繪 | 說明 |
+| `rounds-207-continue-ctrl-l` | (3,20) 「####」 | 相符 |
+| `rounds-207-continue-ctrl-l` | 游標在 (16,21) | 相符 |
+
+## client-shell：結果畫面與按 Enter 繼續
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-108-last-hand-settle-seat1` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-108-last-hand-settle-seat1` | (23,11) 「請按 <ENTER> 繼續......」 | 相符 |
+| `rounds-108-last-hand-settle-seat2` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-108-last-hand-settle-seat2` | (23,11) 「請按 <ENTER> 繼續......」 | 相符 |
+| `rounds-108-last-hand-settle-seat3` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-108-last-hand-settle-seat3` | (23,11) 「請按 <ENTER> 繼續......」 | 相符 |
+| `rounds-108-last-hand-settle-seat4` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-108-last-hand-settle-seat4` | (23,11) 「請按 <ENTER> 繼續......」 | 相符 |
+| `rounds-109-first-to-confirm-seat1` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-109-first-to-confirm-seat2` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-109-first-to-confirm-seat2` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-101-east-round-end` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-101-east-round-end` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-101-east-round-end` | (23,11) 起 43 欄是空白 | 相符 |
+| `rounds-101-east-round-end` | 游標在 (23,11) | 相符 |
+| `rounds-102-south-round-end` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-102-south-round-end` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-102-south-round-end` | (23,11) 起 43 欄是空白 | 相符 |
+| `rounds-102-south-round-end` | 游標在 (23,11) | 相符 |
+| `rounds-103-west-round-end` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-103-west-round-end` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-103-west-round-end` | (23,11) 起 43 欄是空白 | 相符 |
+| `rounds-103-west-round-end` | 游標在 (23,11) | 相符 |
+| `rounds-104-north-dealer-win` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-104-north-dealer-win` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-104-north-dealer-win` | (23,11) 起 43 欄是空白 | 相符 |
+| `rounds-104-north-dealer-win` | 游標在 (23,11) | 相符 |
+| `rounds-210-confirmed-enter` | (16,22) 「開始新的牌局...」 | 相符 |
+
+## input-controls：繼續模式的按鍵
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-202-enter-without-tab` | 沒按 TAB 就按 Enter 之後畫面不變（文字、屬性與游標都與 rounds-201-stats-seat2 相同） | 相符 |
+| `rounds-203-continue-mode` | 游標在 (16,21) | 相符 |
+| `rounds-210-confirmed-enter` | (16,22) 「開始新的牌局...」 | 相符 |
+| `rounds-210-confirmed-enter` | 游標在 (23,11) | 相符 |
+| `rounds-211-confirmed-space` | (16,22) 「開始新的牌局...」 | 相符 |
+| `rounds-211-confirmed-space` | 游標在 (23,11) | 相符 |
+| `rounds-204-continue-other-keys` | 繼續模式按 a、3 與四個方向鍵之後畫面不變（文字、屬性與游標都與 rounds-203-continue-mode 相同） | 相符 |
+| `rounds-208-talk-typed` | (23,11) 「打完一將了」 | 相符 |
+| `rounds-209-talk-sent-seat1` | (20,2) 「<大頭> 打完一將了」 | 相符 |
+| `rounds-209-talk-sent-seat2` | (20,2) 「<大頭> 打完一將了」 | 相符 |
+| `rounds-209-talk-sent-seat4` | (20,2) 「<大頭> 打完一將了」 | 相符 |
+| `rounds-212-three-confirmed-seat4` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-106-typing-during-hand` | (23,11) 「打完」 | 相符 |
+| `rounds-106-typing-during-hand` | 游標在 (23,15) | 相符 |
+| `rounds-201-stats-seat4` | (23,11) 「打完」 | 相符 |
+| `rounds-201-stats-seat4` | 游標在 (23,15) | 相符 |
+| — | 情境「繼續模式按 Ctrl-L」是規格刻意與原版不同的地方：原版在繼續模式按 Ctrl-L 沒有作用，事先寫在 (3,20) 的記號「####」還在（下面兩項）；規格依「全域按鍵」要求重繪 | 說明 |
+| `rounds-207-continue-ctrl-l` | (3,20) 「####」 | 相符 |
+| `rounds-207-continue-ctrl-l` | 游標在 (16,21) | 相符 |
+
+## input-controls：單一焦點的輸入模式
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-203-continue-mode` | 游標在 (16,21) | 相符 |
+
+## input-controls：TAB 在對話與遊戲操作之間切換
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-203-continue-mode` | 游標在 (16,21) | 相符 |
+| `rounds-205-back-to-talk` | 游標在 (23,11) | 相符 |
+| `rounds-205-back-to-talk` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+
+## hand-presentation：四圈統計
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-105-last-hand-deal-seat1` | (0,58) 「北風北局」 | 相符 |
+| `rounds-105-last-hand-deal-seat1` | (0,68) 「連 １ 莊」 | 相符 |
+| `rounds-105-last-hand-deal-seat1` | (10,74) 「莊」 | 相符 |
+| `rounds-107-last-hand-win-seat1` | (5,12) 「阿土 自摸」 | 相符 |
+| `rounds-108-last-hand-settle-seat1` | (6,24) 「金 額 統 計」 | 相符 |
+| `rounds-201-stats-seat1` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat1` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat2` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat2` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat3` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat3` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-201-stats-seat4` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-201-stats-seat4` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| — | 統計畫面期間，資訊欄與莊家標記仍是剛打完的那一局（北風圈、4 號座位做莊、連一）；下一局開始才更新 | 說明 |
+| `rounds-201-stats-seat1` | (0,58) 「北風北局」 | 相符 |
+| `rounds-201-stats-seat1` | (0,68) 「連 １ 莊」 | 相符 |
+| `rounds-201-stats-seat1` | (10,74) 「莊」 | 相符 |
+| `rounds-201-stats-seat2` | (0,58) 「北風北局」 | 相符 |
+| `rounds-201-stats-seat2` | (0,68) 「連 １ 莊」 | 相符 |
+| `rounds-201-stats-seat2` | (10,74) 「莊」 | 相符 |
+| `rounds-201-stats-seat3` | (0,58) 「北風北局」 | 相符 |
+| `rounds-201-stats-seat3` | (0,68) 「連 １ 莊」 | 相符 |
+| `rounds-201-stats-seat3` | (10,74) 「莊」 | 相符 |
+| `rounds-201-stats-seat4` | (0,58) 「北風北局」 | 相符 |
+| `rounds-201-stats-seat4` | (0,68) 「連 １ 莊」 | 相符 |
+| `rounds-201-stats-seat4` | (10,74) 「莊」 | 相符 |
+| `rounds-101-east-round-end` | (0,58) 「東風北局」 | 相符 |
+| `rounds-102-south-round-end` | (0,58) 「南風北局」 | 相符 |
+| `rounds-103-west-round-end` | (0,58) 「西風北局」 | 相符 |
+| `rounds-104-north-dealer-win` | (0,58) 「北風北局」 | 相符 |
+| `rounds-104-north-dealer-win` | (11,12) 「北家：   14500 +    900 =   15400」 | 相符 |
+| `rounds-101-east-round-end` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-102-south-round-end` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-103-west-round-end` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-104-north-dealer-win` | 畫面中沒有「統計資料」 | 相符 |
+| `rounds-209-talk-sent-seat1` | (20,2) 「<大頭> 打完一將了」 | 相符 |
+| `rounds-209-talk-sent-seat1` | 有人說話之後統計畫面不變（第 0–17 列、欄 2–55 與 rounds-201-stats-seat1 相同） | 相符 |
+| `rounds-209-talk-sent-seat2` | (20,2) 「<大頭> 打完一將了」 | 相符 |
+| `rounds-209-talk-sent-seat2` | 有人說話之後統計畫面不變（第 0–17 列、欄 2–55 與 rounds-201-stats-seat1 相同） | 相符 |
+| `rounds-209-talk-sent-seat4` | (20,2) 「<大頭> 打完一將了」 | 相符 |
+| `rounds-209-talk-sent-seat4` | 有人說話之後統計畫面不變（第 0–17 列、欄 2–55 與 rounds-201-stats-seat1 相同） | 相符 |
+| `rounds-206-redraw` | 按 Ctrl-L 重繪之後四圈統計畫面完整重現（文字、屬性與游標都與 rounds-201-stats-seat2 相同） | 相符 |
+| `rounds-301-new-hand-seat1` | (0,58) 「東風東局」 | 相符 |
+| `rounds-301-new-hand-seat1` | (0,68) 「連 ０ 莊」 | 相符 |
+| `rounds-301-new-hand-seat1` | (4,74) 「莊」 | 相符 |
+| `rounds-301-new-hand-seat1` | (4,58) 「東家：小明」 | 相符 |
+| `rounds-301-new-hand-seat1` | (6,58) 「南家：小華」 | 相符 |
+| `rounds-301-new-hand-seat1` | (8,58) 「西家：阿土」 | 相符 |
+| `rounds-301-new-hand-seat1` | (10,58) 「北家：大頭」 | 相符 |
+| `rounds-301-new-hand-seat2` | (0,58) 「東風東局」 | 相符 |
+| `rounds-301-new-hand-seat2` | (0,68) 「連 ０ 莊」 | 相符 |
+| `rounds-301-new-hand-seat2` | (4,74) 「莊」 | 相符 |
+| `rounds-301-new-hand-seat2` | (4,58) 「東家：小明」 | 相符 |
+| `rounds-301-new-hand-seat2` | (6,58) 「南家：小華」 | 相符 |
+| `rounds-301-new-hand-seat2` | (8,58) 「西家：阿土」 | 相符 |
+| `rounds-301-new-hand-seat2` | (10,58) 「北家：大頭」 | 相符 |
+| `rounds-301-new-hand-seat3` | (0,58) 「東風東局」 | 相符 |
+| `rounds-301-new-hand-seat3` | (0,68) 「連 ０ 莊」 | 相符 |
+| `rounds-301-new-hand-seat3` | (4,74) 「莊」 | 相符 |
+| `rounds-301-new-hand-seat3` | (4,58) 「東家：小明」 | 相符 |
+| `rounds-301-new-hand-seat3` | (6,58) 「南家：小華」 | 相符 |
+| `rounds-301-new-hand-seat3` | (8,58) 「西家：阿土」 | 相符 |
+| `rounds-301-new-hand-seat3` | (10,58) 「北家：大頭」 | 相符 |
+| `rounds-301-new-hand-seat4` | (0,58) 「東風東局」 | 相符 |
+| `rounds-301-new-hand-seat4` | (0,68) 「連 ０ 莊」 | 相符 |
+| `rounds-301-new-hand-seat4` | (4,74) 「莊」 | 相符 |
+| `rounds-301-new-hand-seat4` | (4,58) 「東家：小明」 | 相符 |
+| `rounds-301-new-hand-seat4` | (6,58) 「南家：小華」 | 相符 |
+| `rounds-301-new-hand-seat4` | (8,58) 「西家：阿土」 | 相符 |
+| `rounds-301-new-hand-seat4` | (10,58) 「北家：大頭」 | 相符 |
+
+## hand-presentation：局間節奏
+
+| 快照 | 檢查內容 | 結果 |
+|---|---|---|
+| `rounds-212-three-confirmed-seat1` | (16,22) 「開始新的牌局...」 | 相符 |
+| `rounds-212-three-confirmed-seat3` | (16,22) 「開始新的牌局...」 | 相符 |
+| `rounds-212-three-confirmed-seat4` | (16,20) 「[ ] <- 在此按鍵繼續」 | 相符 |
+| `rounds-212-three-confirmed-seat1` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-212-three-confirmed-seat1` | (0,58) 「北風北局」 | 相符 |
+| `rounds-212-three-confirmed-seat3` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-212-three-confirmed-seat3` | (0,58) 「北風北局」 | 相符 |
+| `rounds-212-three-confirmed-seat4` | (2,9) 「以下是這四圈的統計資料,所花時間為 」 | 相符 |
+| `rounds-212-three-confirmed-seat4` | (0,58) 「北風北局」 | 相符 |

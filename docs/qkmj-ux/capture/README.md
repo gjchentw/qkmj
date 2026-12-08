@@ -2,7 +2,7 @@
 
 這個目錄的工具在 Docker 容器裡建置並執行原版 QKMJ（本 repo 的 0.94 fork），把它的畫面存成文字快照，放在 [`../legacy-screens/`](../legacy-screens/README.md)。快照是 `qkmj-ux/*` 規格的校對依據，新專案也可以拿來做畫面比對測試。
 
-聽牌宣告是 0.95 版才有的功能，另外有一個執行 0.95p5 執行檔的擷取環境，見「0.95p5 的擷取環境」一節。
+聽牌宣告與四圈統計是 0.95 版才有的功能，另外有一個執行 0.95p5 執行檔的擷取環境，見「0.95p5 的擷取環境」一節。
 
 這裡的工具只用來擷取參考畫面，不是遊戲的執行環境，也不會改動 repo 裡的原始碼。
 
@@ -76,16 +76,19 @@ docker run --rm -it qkmj-capture bash -c \
 
 ## 0.95p5 的擷取環境
 
-repo 裡沒有 0.95 版用戶端的原始碼，只有執行檔。`Dockerfile.p5` 把 `legacy/qkmj95p5-linux`（Linux、i386）放進一個 32 位元的映像檔直接執行，用來擷取聽牌宣告的畫面（`riichi-` 開頭的快照）。在其他平台上，這個映像檔由 Docker 的模擬器執行。
+repo 裡沒有 0.95 版用戶端的原始碼，只有執行檔。`Dockerfile.p5` 把 `legacy/qkmj95p5-linux`（Linux、i386）放進一個 32 位元的映像檔直接執行，用來擷取聽牌宣告（`riichi-` 開頭的快照）與四圈統計（`rounds-` 開頭的快照）的畫面。在其他平台上，這個映像檔由 Docker 的模擬器執行。
 
 ```bash
 docker build -f docs/qkmj-ux/capture/Dockerfile.p5 -t qkmj-capture-p5 .
 
 # 擷取聽牌宣告的快照（約 2 分鐘），結果寫進 docs/qkmj-ux/legacy-screens/
 docker run --rm -v "$PWD/docs/qkmj-ux/legacy-screens:/out" qkmj-capture-p5
+
+# 擷取四圈統計的快照（約 2 分鐘）：打完一將 17 局，再打到新的一將第一局
+docker run --rm -v "$PWD/docs/qkmj-ux/legacy-screens:/out" qkmj-capture-p5 /capture/capture.sh rounds
 ```
 
-擷取的方法與 0.94 相同（tmux、`bytegrid.py`、固定牌牆、`autoplay.py`），`capture.sh` 與 `autoplay.py` 依映像檔設定的環境變數改用 0.95p5 的用戶端、伺服器與畫面配置。示範牌局寫在 `riichi_plan.py`。
+擷取的方法與 0.94 相同（tmux、`bytegrid.py`、固定牌牆、`autoplay.py`），`capture.sh` 與 `autoplay.py` 依映像檔設定的環境變數改用 0.95p5 的用戶端、伺服器與畫面配置。聽牌宣告的示範牌局寫在 `riichi_plan.py`，四圈統計的寫在 `rounds_plan.py`。
 
 讓 0.95p5 跑起來做的調整都只作用在映像檔裡的副本：
 
@@ -103,6 +106,27 @@ docker run --rm -v "$PWD/docs/qkmj-ux/legacy-screens:/out" qkmj-capture-p5
 
 0.95p5 與 0.94 的畫面差異列在 [`../legacy-screens/README.md`](../legacy-screens/README.md) 的「聽牌宣告的快照（0.95p5）」。
 
+### 四圈統計的擷取（`rounds` 情境）
+
+四圈統計畫面要打完一將（東、南、西、北四圈）才會出現。`rounds` 情境用固定牌牆把每一局都排在第一巡結束：閒家的手牌發下來就聽牌，莊家打出的第一張就是他要的牌，或是他摸到的第一張就自摸。一將 17 局大約 70 秒。每個情境對應的快照與看到的結果，見 [`../legacy-screens/README.md`](../legacy-screens/README.md) 的「四圈統計的快照（0.95p5）」。
+
+- **計畫會算出預期的統計。** 執行 `python3 docs/qkmj-ux/capture/rounds_plan.py` 會印出每一局的莊家、胡牌者、台數與四家的金額變動，以及預期的統計；擷取時同樣的內容存成 `logs/rounds-expected.txt`。計畫載入時會自己檢查：莊家與圈風照規則走完一將、四家金額相加為零、每一欄的四個數字彼此不同。
+- **引擎邊打邊核對。** 每一局結束時，引擎比對四個座位畫面上的台數與金額變動；統計畫面出現時，比對四個座位的表格與預期。任何一項不符就中斷，原因寫在 `logs/rounds.log`。
+- **統計畫面上的操作寫成步驟。** 計畫的 `STEPS` 逐步列出哪個座位按什麼鍵（TAB、Enter、Space、Ctrl-L、打字）、按完應該在哪個狀態（對話、繼續、已確認）、要不要存快照。引擎確認狀態之後才存檔；全員確認後，再確認新的一局是東風圈、1 號座位做莊、連零。
+- **怎麼知道有沒有重繪。** 重繪前後的畫面一樣，從快照看不出有沒有重畫過。引擎先直接對終端寫一個記號（(3,20) 的「####」，原版的程式不知道它在那裡），再送出 Ctrl-L：記號消失表示整個畫面重畫過，記號還在表示沒有反應。`rounds-207-continue-ctrl-l` 上的記號就是這樣留下來的。
+- **怎麼知道有沒有響鈴。** 引擎記下每個座位從金額統計按 Enter 到統計畫面出現為止，用戶端的輸出裡有幾個響鈴字元，寫在 `logs/rounds.log`（這一批是「出現時響鈴 0 次」）。
+- **所花時間每次不同。** 統計畫面的標題列寫著這一將花了多久（第 2 列欄 43–49），每次擷取可能差幾秒。`check_screens.py` 只檢查它的位置與格式。拿快照當參考答案時，要把這 7 欄遮掉。
+
+下列情境擷取不到，規格依 0.95p4 的反組譯（[`../../qkmj-rules/rounds-trace.md`](../../qkmj-rules/rounds-trace.md)），在對照表裡標為「原始碼」：
+
+- 輸贏金額剛好是零、兩位數的次數、超過 6 欄的金額、一小時以上的時間。要排出這些數值，一將得打上很多局或很久。
+- 確認時清空的確切範圍。快照只看得出提示消失。
+- 北風圈 4 號座位做莊時流局，以及搶槓、七搶一、八仙過海各算進哪一種次數。示範牌局沒有流局、槓與花牌的胡法。
+- 新的一將的統計從零開始。示範牌局在新的一將第一局發完牌就結束，沒有打第二將。
+- 有人離開時不公布統計、重新開賽後從零累計。
+
+無色彩模式與純 ASCII 模式下的統計畫面是重製版的新要求，原版沒有對應的畫面。
+
 ## 檔案
 
 | 檔案 | 用途 |
@@ -113,15 +137,16 @@ docker run --rm -v "$PWD/docs/qkmj-ux/legacy-screens:/out" qkmj-capture-p5
 | `capture.sh` | 進入點。每個情境是一個函式，裡面是一連串的按鍵與存檔 |
 | `bytegrid.py` | 把原版的輸出逐位元組對應成寬度 1 的字元 |
 | `grid.py` | 把擷取結果轉成文字與屬性清單、把文字轉成可以送出的按鍵、重播輸出紀錄 |
-| `autoplay.py` | 自動出牌引擎：`simple` 是任務指定的簡單規則，`plan` 依計畫檔打牌 |
+| `autoplay.py` | 自動出牌引擎：`simple` 是任務指定的簡單規則，`plan` 依計畫檔打牌，並依計畫操作四圈統計畫面 |
 | `play_plan.py` | 示範牌局的計畫（六局） |
 | `riichi_plan.py` | 聽牌宣告的示範牌局（五局，0.95p5） |
+| `rounds_plan.py` | 四圈統計的示範牌局（一將 17 局，加上新的一將第一局，0.95p5）。直接執行會印出每一局的預期金額與預期的統計 |
 | `fixedwall.c` | 固定牌牆用的函式庫 |
 | `scenario_map.tsv`、`map_scenarios.py` | 規格情境與原版依據的對照表，以及檢查與輸出的腳本 |
-| `check_screens.py` | 用快照核對 `screen-matrix` 的座標、`client-shell` 的游標位置與 `ready-declaration`（聽牌宣告）的畫面 |
+| `check_screens.py` | 用快照核對 `screen-matrix` 的座標、`client-shell` 的游標位置、`ready-declaration`（聽牌宣告）的畫面，以及四圈統計的畫面、按鍵與流程 |
 
 ## 限制
 
-- 思考時間、登入時間這類與時鐘有關的內容，每次擷取都會不同；`logs/play.log` 裡不同座位之間動作的先後也可能不同。其餘內容是固定的：連續擷取兩次，只有 `/find` 顯示的上次連線時間與打牌畫面的計時不一樣。
+- 思考時間、登入時間這類與時鐘有關的內容，每次擷取都會不同；`logs/play.log` 裡不同座位之間動作的先後也可能不同。其餘內容是固定的：連續擷取兩次，只有 `/find` 顯示的上次連線時間、打牌畫面的計時與四圈統計畫面的所花時間（第 2 列欄 43–49）可能不一樣。
 - 用戶端結束時會立刻還原終端畫面，最後一則訊息一閃就不見了。標示為「結束前的最後畫面」的快照，是把用戶端的輸出紀錄重播到結束之前得到的，不是結束後終端上留下的內容。
 - 擷取視窗固定是 80×24、彩色。無色模式、公告分頁這類擷取不到的畫面，在對照表裡標為「依原始碼」。

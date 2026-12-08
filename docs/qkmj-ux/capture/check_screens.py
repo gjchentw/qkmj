@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""用 legacy-screens/ 的快照核對 screen-matrix 規格的座標與字串、client-shell 的游標位置，
-以及 ready-declaration（聽牌宣告）的畫面。
+"""用 legacy-screens/ 的快照核對 screen-matrix 規格的座標與字串、client-shell 的游標位置、
+ready-declaration（聽牌宣告）的畫面，以及四圈統計的畫面與操作。
 
   check_screens.py            只印出不符的項目與總結，有不符的項目時結束碼為 1
   check_screens.py --markdown 印成 Markdown 表格（legacy-screens/matrix-check.md 由此產生）
 
 快照的欄位規則與原版相同：ASCII 字元佔 1 欄，其他字元佔 2 欄。座標寫成（列,欄），從 0 起算。
 
-快照有兩批：play-、lobby- 等開頭的來自 0.94，riichi- 開頭的來自 0.95p5。動作選擇列的規格
-已改採 0.95 的六項排法，所以 0.94 快照的動作列檢查另外標成「0.94 的排法」；聽牌宣告只有
-0.95 的快照。兩個版本在聽牌以外的差異（牌背的字元、括號、用字）見 legacy-screens/README.md。
+快照有兩批：play-、lobby- 等開頭的來自 0.94，riichi-、rounds- 開頭的來自 0.95p5。動作選擇列的
+規格已改採 0.95 的六項排法，所以 0.94 快照的動作列檢查另外標成「0.94 的排法」；聽牌宣告與
+四圈統計只有 0.95 的快照。兩個版本在這兩項以外的差異（牌背的字元、括號、用字）見
+legacy-screens/README.md。
+
+四圈統計表格的預期內容不寫在這裡，由示範牌局的計畫 rounds_plan.py 算出來。
 """
 import os
 import re
@@ -95,12 +98,27 @@ def cursor(name):
     return None
 
 
+def spec_files():
+    """screen-matrix 的規格檔：主規格（或它所在的 change），加上還沒封存的 change 裡的 delta。"""
+    files = [SPEC]
+    changes = os.path.join(ROOT, 'changes')
+    for name in sorted(os.listdir(changes)):
+        delta = os.path.join(changes, name, 'specs', 'qkmj-ux', 'screen-matrix', 'spec.md')
+        if name != 'archive' and os.path.exists(delta) and delta != SPEC:
+            files.append(delta)
+    return files
+
+
 def spec_block(requirement):
     """規格中某條 requirement 底下第一個 text 區塊的各列。"""
-    text = open(SPEC, encoding='utf-8').read()
-    start = text.index('### Requirement: ' + requirement)
-    block = text.index('```text\n', start) + len('```text\n')
-    return text[block:text.index('```', block)].rstrip('\n').split('\n')
+    heading = '### Requirement: ' + requirement + '\n'
+    for spec in spec_files():
+        text = open(spec, encoding='utf-8').read()
+        if heading in text:
+            start = text.index(heading)
+            block = text.index('```text\n', start) + len('```text\n')
+            return text[block:text.index('```', block)].rstrip('\n').split('\n')
+    raise SystemExit('規格裡找不到 requirement：%s' % requirement)
 
 
 results = []     # (規格, requirement, 快照, 檢查內容, 是否相符, 實際內容)
@@ -220,6 +238,90 @@ def span(rows):
     return '、'.join(str(r) for r in rows)
 
 
+def attr_is(name, row, col, expected):
+    """（列,欄）的屬性剛好是 expected；空字串表示一般屬性。"""
+    actual = attr_at(name, row, col)
+    record(name, '(%d,%d) 的屬性是「%s」' % (row, col, expected or '一般'), actual == expected, actual or '一般')
+
+
+def no_text(name, word):
+    body = open(os.path.join(SCREENS, name + '.txt'), encoding='utf-8').read()
+    record(name, '畫面中沒有「%s」' % word, word not in body)
+
+
+def same(name, other, rows, col, w, what):
+    """兩張快照在指定的範圍內文字相同。"""
+    rows = list(rows)
+    bad = [r for r in rows if cells(name)[r][col:col + w] != cells(other)[r][col:col + w]]
+    record(name, '%s（第 %s 列、欄 %d–%d 與 %s 相同）' % (what, span(rows), col, col + w - 1, other),
+           not bad, '不同的列：%s' % bad if bad else '')
+
+
+def identical(name, other, what):
+    """兩張快照的文字、屬性與游標位置都相同。"""
+    def read(folder, snapshot):
+        target = os.path.join(SCREENS, folder, snapshot + '.txt')
+        return open(target, encoding='utf-8').read() if os.path.exists(target) else ''
+    different = [label for label, a, b in (
+        ('文字', read('', name), read('', other)),
+        ('屬性', read('attrs', name), read('attrs', other)),
+        ('游標', cursor(name), cursor(other))) if a != b]
+    record(name, '%s（文字、屬性與游標都與 %s 相同）' % (what, other), not different,
+           '不同：%s' % '、'.join(different) if different else '')
+
+
+def cut(text, col, w):
+    """依「ASCII 1 欄、其他 2 欄」取出一段文字的第 col 欄起 w 欄。"""
+    out, at_col = [], 0
+    for ch in text:
+        if col <= at_col < col + w:
+            out.append(ch)
+        at_col += 1 if ord(ch) < 0x80 else 2
+    return ''.join(out)
+
+
+def ascii_mode(text):
+    """把框線換成純 ASCII 模式的寫法（見「純 ASCII 模式的字元對照」）。"""
+    for chars, replacement in (('│', '||'), ('─', '--'), ('═', '=='), ('┌┐└┘├┤┼┴╞╤╡', '++')):
+        for ch in chars:
+            text = text.replace(ch, replacement)
+    return text
+
+
+def picture_rows(requirement):
+    """規格的示意圖 → {列號: 從欄 0 起的文字}。圖的每一列開頭是兩位的列號，內容從第 5 個字元起。"""
+    rows = {}
+    for row in spec_block(requirement):
+        if row[:2].strip().isdigit():
+            rows[int(row[:2])] = row[4:]
+    return rows
+
+
+def picture_same(name, picture, row, col, w):
+    """快照的一段換成純 ASCII 之後，與規格示意圖的同一段相同。"""
+    expected = cut(picture.get(row, ''), col, w)
+    actual = ascii_mode(at(name, row, col, w))
+    record(name, '第 %d 列欄 %d–%d 換成純 ASCII 後與規格的示意圖相同' % (row, col, col + w - 1),
+           actual == expected and expected != '', actual)
+
+
+def picture_bars(name, picture, row, col, w):
+    """快照這一列每條直線所在的欄，與規格示意圖的相同。"""
+    def bars(text):
+        found, at_col, i = [], col, 0
+        while i < len(text):
+            if text.startswith('||', i):
+                found.append(at_col)
+                at_col, i = at_col + 2, i + 2
+            else:
+                at_col, i = at_col + (1 if ord(text[i]) < 0x80 else 2), i + 1
+        return found
+    expected = bars(cut(picture.get(row, ''), col, w))
+    actual = bars(ascii_mode(at(name, row, col, w)))
+    record(name, '第 %d 列的直線與規格的示意圖在相同的欄（%s）' % (row, '、'.join(str(c) for c in expected)),
+           actual == expected and expected != [], str(actual))
+
+
 # ======================================================================
 # screen-matrix
 # ======================================================================
@@ -235,6 +337,7 @@ max_width(LOBBY, 78)
 
 section(SM, '使用的字元')
 contains('play-104-discard-seat2', '─│┌┐└┘├┤┼┴')
+contains('rounds-201-stats-seat1', '─│┌┐└┘├┤┼┴═╞╤╡')
 contains(DEAL1, '□▉▇０５８＄：【】')
 contains('play-104-discard-seat2', '（）')
 contains(LOBBY, '◇★')
@@ -1004,6 +1107,259 @@ for seat in (1, 3, 4):
     absent('riichi-201-next-hand-seat%d' % seat, '▂▎▄▊')
 
 
+# ======================================================================
+# 四圈統計的畫面與操作（0.95p5 的快照，rounds- 開頭）
+# ======================================================================
+sys.path.insert(0, HERE)
+import rounds_plan  # noqa: E402
+
+IC = 'input-controls'
+HP = 'hand-presentation'
+SEAT_NAMES = '東南西北'
+STATS = ['rounds-201-stats-seat%d' % n for n in (1, 2, 3, 4)]     # 統計畫面剛出現，四個座位各一張
+S1, S2, S4 = STATS[0], STATS[1], STATS[3]
+SETTLE = ['rounds-108-last-hand-settle-seat%d' % n for n in (1, 2, 3, 4)]
+NO_STATS = ['rounds-101-east-round-end', 'rounds-102-south-round-end',
+            'rounds-103-west-round-end', 'rounds-104-north-dealer-win']
+CONT = 'rounds-203-continue-mode'
+OTHER_KEYS = 'rounds-204-continue-other-keys'
+BACK = 'rounds-205-back-to-talk'
+REDRAW = 'rounds-206-redraw'
+NO_REDRAW = 'rounds-207-continue-ctrl-l'
+TYPED = 'rounds-208-talk-typed'
+TALK = ['rounds-209-talk-sent-seat%d' % n for n in (1, 2, 4)]
+CONF = 'rounds-210-confirmed-enter'
+CONF_SPACE = 'rounds-211-confirmed-space'
+THREE = {n: 'rounds-212-three-confirmed-seat%d' % n for n in (1, 3, 4)}
+NEWHAND = ['rounds-301-new-hand-seat%d' % n for n in (1, 2, 3, 4)]
+TITLE = '以下是這四圈的統計資料,所花時間為 '
+PROMPT = '[ ] <- 在此按鍵繼續'
+STARTING = '開始新的牌局...'
+SAID = '<大頭> 打完一將了'
+BARS = (5, 11, 23, 33, 39, 45, 51)
+EXPECT = rounds_plan.EXPECT
+START_MONEY = 20000        # 0.95 版伺服器給新帳號的金額
+
+
+def stats_row(seat):
+    """表格的一列，從欄 5 的直線到欄 51 的直線。"""
+    e = EXPECT[seat]
+    return '│%s家│%s%s│ %+6d │ %2d │ %2d │ %2d │' % (
+        SEAT_NAMES[seat - 1], e['name'], ' ' * (10 - width(e['name'])), e['money'], e['lose'], e['win'], e['self'])
+
+
+section(SM, '四圈統計畫面')
+PICTURE = picture_rows('四圈統計畫面')
+note('所花時間每次擷取都不同，只檢查位置與格式')
+for name in STATS:
+    text(name, 2, 9, TITLE)
+    pattern(name, 2, 43, 7, r'\d:[0-5]\d:[0-5]\d')
+picture_same(S1, PICTURE, 2, 9, 34)
+blank(S1, 2, 2, 7)
+blank(S1, 2, 50, 6)
+for col, heading in ((7, '座位'), (13, '使用者代號'), (25, '輸贏金額'), (35, '放槍'), (41, '胡牌'), (47, '自摸')):
+    text(S1, 5, col, heading)
+picture_same(S1, PICTURE, 5, 5, 48)
+blank_rows(S1, 2, [0, 1, 3, 15, 17], 54)
+blank_rows(S1, 2, range(4, 15), 3)
+blank_rows(S1, 53, range(4, 15), 3)
+blank(S1, 16, 2, 18)
+blank(S1, 16, 39, 17)
+for seat in (1, 2, 3, 4):
+    same(STATS[seat - 1], SETTLE[seat - 1], range(0, 18), 56, 22, '右欄與按 Enter 之前的金額統計相同')
+    same(STATS[seat - 1], SETTLE[seat - 1], range(18, 23), 0, 56, '訊息區與按 Enter 之前的金額統計相同')
+text(S1, 23, 2, '【對話】 ')
+blank(S1, 23, 11, 43)
+
+section(SM, '四圈統計畫面的框線')
+text(S1, 4, 5, '┌' + '─' * 22 + '┐')
+text(S1, 5, 5, '│')
+text(S1, 5, 51, '│')
+record(S1, '第 5 列欄 7–50 沒有直線', '│' not in at(S1, 5, 7, 44), at(S1, 5, 7, 44))
+text(S1, 6, 5, '╞══╤═════╤════╤══╤══╤══╡')
+for row in (8, 10, 12):
+    text(S1, row, 5, '├──┼─────┼────┼──┼──┼──┤')
+text(S1, 14, 5, '└──┴─────┴────┴──┴──┴──┘')
+for col in BARS:
+    column(S1, col, [7, 9, 11, 13], '│')
+for row in (4, 6, 8, 10, 12, 14):
+    picture_same(S1, PICTURE, row, 5, 48)
+
+section(SM, '四圈統計畫面的資料列')
+note('預期的內容由 rounds_plan.py 依 17 局的結果算出：' + '；'.join(
+    '%s家 %s %+d、放槍 %d、胡牌 %d、自摸 %d' % (SEAT_NAMES[seat - 1], EXPECT[seat]['name'], EXPECT[seat]['money'],
+                                        EXPECT[seat]['lose'], EXPECT[seat]['win'], EXPECT[seat]['self'])
+    for seat in (1, 2, 3, 4)))
+for name in STATS:
+    for seat in (1, 2, 3, 4):
+        text(name, 5 + 2 * seat, 5, stats_row(seat))
+for seat in (1, 2, 3, 4):
+    row = 5 + 2 * seat
+    text(S1, row, 7, SEAT_NAMES[seat - 1] + '家')
+    text(S1, row, 13, EXPECT[seat]['name'])
+    text(S1, row, 26, '%+6d' % EXPECT[seat]['money'])
+    text(S1, row, 36, '%2d' % EXPECT[seat]['lose'])
+    text(S1, row, 42, '%2d' % EXPECT[seat]['win'])
+    text(S1, row, 48, '%2d' % EXPECT[seat]['self'])
+    picture_same(S1, PICTURE, row, 5, 8)
+    picture_bars(S1, PICTURE, row, 5, 48)
+record(S1, '四家的輸贏金額相加為零', sum(int(at(S1, 5 + 2 * seat, 26, 6)) for seat in (1, 2, 3, 4)) == 0)
+for seat in (1, 2, 3, 4):
+    text(NEWHAND[0], 3 + 2 * seat, 62, '＄%d' % (START_MONEY + EXPECT[seat]['money']))
+source('零寫作「+0」、兩位數的次數、超過 6 欄的金額、一小時以上的時間：示範牌局沒有這些數值，'
+       '依反組譯 0.95p4 show_result 的格式字串「%+6ld」「%2d」「%d:%02d:%02d」')
+
+section(SM, '四圈統計畫面的顏色')
+attr_is(S1, 2, 9, '粗體、黃字')
+attr_is(S1, 2, 42, '粗體、黃字')
+attr_is(S1, 2, 43, '粗體')
+attr_is(S1, 5, 7, '粗體、青字')
+attr_is(S1, 5, 49, '粗體、青字')
+for row in (7, 9, 11, 13):
+    attr_is(S1, row, 7, '粗體、洋紅字')
+    attr_is(S1, row, 13, '粗體、綠字')
+    for col in (31, 37, 43, 49):
+        attr_is(S1, row, col, '粗體、紅字')
+for row, col in ((4, 5), (5, 5), (6, 5), (6, 11), (7, 5), (7, 11), (8, 23), (14, 51), (16, 20), (16, 27)):
+    attr_is(S1, row, col, '')
+source('無色彩模式：擷取視窗固定是彩色的，沒有快照')
+
+section(SM, '四圈統計畫面的繼續提示')
+for name in STATS:
+    text(name, 16, 20, PROMPT)
+picture_same(S1, PICTURE, 16, 20, 19)
+text(CONF, 16, 22, STARTING)
+attr_is(CONF, 16, 22, '')
+blank(CONF, 16, 2, 20)
+blank(CONF, 16, 37, 19)
+blank(CONF, 17, 2, 54)
+same(CONF, S1, range(0, 16), 2, 54, '確認之後標題與表格不變')
+text(CONF_SPACE, 16, 22, STARTING)
+source('確認時清空的是第 16、17 列的欄 18–47：依反組譯 0.95p4 process_key 0x51CC–0x52C8，兩列各寫 30 個空白')
+for name in NEWHAND:
+    no_text(name, '統計資料')
+text(NEWHAND[0], 4, 10, '╭')
+text(NEWHAND[0], 0, 14, '▉' * 16)
+
+section(CS, '游標位置：繼續')
+cursor_at(CONT, 16, 21)
+text(CONT, 16, 20, '[')
+text(CONT, 16, 22, ']')
+cursor_at(OTHER_KEYS, 16, 21)
+cursor_at(TALK[1], 16, 21)
+cursor_at(BACK, 23, 11)
+
+section(CS, '游標位置：對話（四圈統計畫面）')
+cursor_at(S1, 23, 11)
+cursor_at(S4, 23, 15)
+cursor_at(TYPED, 23, 21)
+cursor_at(CONF, 23, 11)
+
+section(CS, '打牌畫面的輸入模式')
+note('四圈統計畫面出現時在對話模式；按 TAB 進入繼續模式；確認後回到對話模式；下一局開始時仍在對話模式，按 TAB 才進入打牌模式')
+for name in STATS[:3]:
+    cursor_at(name, 23, 11)
+cursor_at(CONT, 16, 21)
+cursor_at(CONF_SPACE, 23, 11)
+for name in NEWHAND:
+    cursor_at(name, 23, 11)
+cursor_at('rounds-302-new-hand-play-mode-seat1', 15, 45)
+cursor_at('rounds-302-new-hand-play-mode-seat2', 15, 45)
+
+section(CS, '各模式接受的按鍵')
+identical(OTHER_KEYS, CONT, '繼續模式按 a、3 與四個方向鍵之後畫面不變')
+blank(REDRAW, 3, 20, 4)
+identical(REDRAW, S2, '對話模式按 Ctrl-L 重繪之後')
+note('原版在繼續模式按 Ctrl-L 沒有作用：擷取工具事先在 (3,20) 寫上「####」，按 Ctrl-L 之後記號還在。'
+     '規格要求繼續模式也能重繪')
+text(NO_REDRAW, 3, 20, '####')
+cursor_at(NO_REDRAW, 16, 21)
+
+section(CS, '結果畫面與按 Enter 繼續')
+for name in SETTLE:
+    text(name, 6, 24, '金 額 統 計')
+    text(name, 23, 11, '請按 <ENTER> 繼續......')
+text('rounds-109-first-to-confirm-seat1', 2, 9, TITLE)
+text('rounds-109-first-to-confirm-seat2', 6, 24, '金 額 統 計')
+no_text('rounds-109-first-to-confirm-seat2', '統計資料')
+for name in NO_STATS:
+    text(name, 6, 24, '金 額 統 計')
+    no_text(name, '統計資料')
+    blank(name, 23, 11, 43)
+    cursor_at(name, 23, 11)
+text(CONF, 16, 22, STARTING)
+
+section(IC, '繼續模式的按鍵')
+identical('rounds-202-enter-without-tab', S2, '沒按 TAB 就按 Enter 之後畫面不變')
+cursor_at(CONT, 16, 21)
+text(CONF, 16, 22, STARTING)
+cursor_at(CONF, 23, 11)
+text(CONF_SPACE, 16, 22, STARTING)
+cursor_at(CONF_SPACE, 23, 11)
+identical(OTHER_KEYS, CONT, '繼續模式按 a、3 與四個方向鍵之後畫面不變')
+text(TYPED, 23, 11, '打完一將了')
+for name in TALK:
+    text(name, 20, 2, SAID)
+text(THREE[4], 16, 20, PROMPT)
+text('rounds-106-typing-during-hand', 23, 11, '打完')
+cursor_at('rounds-106-typing-during-hand', 23, 15)
+text(S4, 23, 11, '打完')
+cursor_at(S4, 23, 15)
+note('情境「繼續模式按 Ctrl-L」是規格刻意與原版不同的地方：原版在繼續模式按 Ctrl-L 沒有作用，'
+     '事先寫在 (3,20) 的記號「####」還在（下面兩項）；規格依「全域按鍵」要求重繪')
+text(NO_REDRAW, 3, 20, '####')
+cursor_at(NO_REDRAW, 16, 21)
+
+section(IC, '單一焦點的輸入模式')
+cursor_at(CONT, 16, 21)
+
+section(IC, 'TAB 在對話與遊戲操作之間切換')
+cursor_at(CONT, 16, 21)
+cursor_at(BACK, 23, 11)
+text(BACK, 16, 20, PROMPT)
+
+section(HP, '四圈統計')
+LAST_DEAL = 'rounds-105-last-hand-deal-seat1'
+text(LAST_DEAL, 0, 58, '北風北局')
+text(LAST_DEAL, 0, 68, '連 １ 莊')
+text(LAST_DEAL, 10, 74, '莊')
+text('rounds-107-last-hand-win-seat1', 5, 12, '阿土 自摸')
+text(SETTLE[0], 6, 24, '金 額 統 計')
+for name in STATS:
+    text(name, 2, 9, TITLE)
+    text(name, 16, 20, PROMPT)
+note('統計畫面期間，資訊欄與莊家標記仍是剛打完的那一局（北風圈、4 號座位做莊、連一）；下一局開始才更新')
+for name in STATS:
+    text(name, 0, 58, '北風北局')
+    text(name, 0, 68, '連 １ 莊')
+    text(name, 10, 74, '莊')
+text(NO_STATS[0], 0, 58, '東風北局')
+text(NO_STATS[1], 0, 58, '南風北局')
+text(NO_STATS[2], 0, 58, '西風北局')
+text(NO_STATS[3], 0, 58, '北風北局')
+text(NO_STATS[3], 11, 12, '北家：   14500 +    900 =   15400')
+for name in NO_STATS:
+    no_text(name, '統計資料')
+for name in TALK:
+    text(name, 20, 2, SAID)
+    same(name, S1, range(0, 18), 2, 54, '有人說話之後統計畫面不變')
+identical(REDRAW, S2, '按 Ctrl-L 重繪之後四圈統計畫面完整重現')
+for seat, name in enumerate(NEWHAND, 1):
+    text(name, 0, 58, '東風東局')
+    text(name, 0, 68, '連 ０ 莊')
+    text(name, 4, 74, '莊')
+    for other in (1, 2, 3, 4):
+        text(name, 2 + 2 * other, 58, '%s家：%s' % (SEAT_NAMES[other - 1], EXPECT[other]['name']))
+
+section(HP, '局間節奏')
+text(THREE[1], 16, 22, STARTING)
+text(THREE[3], 16, 22, STARTING)
+text(THREE[4], 16, 20, PROMPT)
+for name in THREE.values():
+    text(name, 2, 9, TITLE)
+    text(name, 0, 58, '北風北局')
+
+
 def main():
     markdown = '--markdown' in sys.argv
     checked = [r for r in results if r[4] is not None]
@@ -1012,12 +1368,13 @@ def main():
     summary = '共 %d 項檢查，%d 項相符，%d 項不符；另有 %d 項沒有快照、依原始碼' % (
         len(checked), len(checked) - len(failed), len(failed), len(by_source))
     if markdown:
-        print('# 用快照核對畫面矩陣、游標位置與聽牌宣告\n')
+        print('# 用快照核對畫面矩陣、游標位置、聽牌宣告與四圈統計\n')
         print('這份表由 docs/qkmj-ux/capture/check_screens.py 產生，請不要直接修改。座標寫成（列,欄），從 0 起算；'
               'ASCII 字元佔 1 欄，其他字元佔 2 欄。\n')
-        print('快照有兩批：`riichi-` 開頭的來自 0.95p5，其餘來自 0.94。動作選擇列的規格已改採 0.95 的六項排法，'
+        print('快照有兩批：`riichi-`、`rounds-` 開頭的來自 0.95p5，其餘來自 0.94。動作選擇列的規格已改採 0.95 的六項排法，'
               '0.94 快照的動作列檢查另外標成「0.94 的排法」。結果欄寫「說明」的列不是檢查，'
-              '是快照與規格刻意不同的地方。\n')
+              '是快照與規格刻意不同的地方，或是比對時要注意的事。四圈統計表格的預期內容由示範牌局的計畫 '
+              '`rounds_plan.py` 算出來；所花時間每次擷取都不同，只檢查位置與格式。\n')
         print(summary + '。')
         last = None
         for spec, req, name, what, ok, actual in results:

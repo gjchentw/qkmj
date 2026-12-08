@@ -102,7 +102,11 @@
 
 ## 附錄 F：候選功能（不在本批規格內）
 
-**立直與天聽已經不是候選功能。** 原作者 0.95 版的聽牌宣告由 `add-qkmj-riichi-baseline-specs` 寫成規格：規則在 `qkmj-rules/ready-declaration` 與 `qkmj-rules/scoring`「聽牌宣告台型」，畫面與操作在 `qkmj-ux/ready-declaration`，動作選擇列也隨之改成 0.95 的六項排法（`qkmj-ux/screen-matrix`「動作選擇列」）。規格對 0.95p4 執行檔與 0.95p5 快照的追溯見 [`../qkmj-rules/riichi-trace.md`](../qkmj-rules/riichi-trace.md)。下面的清單是仍然沒有納入規格的項目。
+**立直與天聽已經不是候選功能。** 原作者 0.95 版的聽牌宣告由 `add-qkmj-riichi-baseline-specs` 寫成規格：規則在 `qkmj-rules/ready-declaration` 與 `qkmj-rules/scoring`「聽牌宣告台型」，畫面與操作在 `qkmj-ux/ready-declaration`，動作選擇列也隨之改成 0.95 的六項排法（`qkmj-ux/screen-matrix`「動作選擇列」）。規格對 0.95p4 執行檔與 0.95p5 快照的追溯見 [`../qkmj-rules/riichi-trace.md`](../qkmj-rules/riichi-trace.md)。
+
+**打完四圈的統計畫面也已經不是候選功能。** 原作者 0.95p 版加入的四圈統計由 `add-qkmj-four-round-stats-baseline-specs` 寫成規格：什麼時候累計、公布與歸零在 `qkmj-rules/match-progression`（「四圈統計的累計」「四圈統計的時間」「四圈統計的公布」「中止時不公布四圈統計」）；畫面在 `qkmj-ux/screen-matrix` 以「四圈統計畫面」開頭的五條；流程在 `qkmj-ux/hand-presentation`「四圈統計」；操作在 `qkmj-ux/input-controls`「繼續模式的按鍵」與 `qkmj-ux/client-shell` 的輸入模式。規格對 0.95p4 執行檔與 0.95p5 快照的追溯見 [`../qkmj-rules/rounds-trace.md`](../qkmj-rules/rounds-trace.md)，快照見 [`legacy-screens/README.md`](legacy-screens/README.md)「四圈統計的快照（0.95p5）」。它是每打完一將的回顧，不是終局；要不要加入真正的終局仍然留給新專案。
+
+下面的清單是仍然沒有納入規格的項目。
 
 - 好友名單（伺服器支援，0.95 說明檔有 `friend` 設定，0.94 用戶端沒有指令）；0.95p3 版伺服器的列表標題為「-------------   目前在線上的牌友   ---------------」，格式與 /PLAYER 相同
 - 刪除自己的帳號、封鎖名單、管理者以密碼登入、人數已滿時列出其他伺服器（0.95p3 版或 fork 版伺服器的功能，規則面的說明見 `add-qkmj-rules-baseline-specs` 的 design.md 待決問題）
@@ -116,7 +120,7 @@
   - 按下摸牌後，「摸牌」字樣消失或變暗，「以減少誤打的情形」（0.95m、0.95o）。
   - 對話可以超過一行，換行遇到中文會自動斷行（0.95d）。
   - 吃、碰、槓時先更新牌的指標（選牌代號列）再更新牌，「以減少看錯牌的機會」（0.95d）。
-  - 有人離開牌桌後，其他人不再跳回大廳畫面（0.95p）；離開牌桌後恢復原本在大廳時的畫面內容（0.95d）。
+  - 有人離開牌桌後，其他人不再跳回大廳畫面（0.95p；實際的做法與位址見下面「分析四圈統計時順便看到」一組）；離開牌桌後恢復原本在大廳時的畫面內容（0.95d）。
   - 打完一局後游標停在原來的地方（0.95f）；打最右邊一張牌時不重新排列手牌（0.95i）。
   - `/query`：鎖定一個對話對象，之後輸入的文字都送給他（0.95f）；同桌時不能用來私下通訊（0.95g）。
   - `/serv talk`：開一張只聊天、不打牌的桌（0.95f）。
@@ -127,8 +131,8 @@
   - 離開前確認：「你確定要離開嗎？」。
   - 內建的說明瀏覽器：主題有簡介、所有指令說明、功能鍵說明、麻將規則介紹、和局牌型、胡牌牌型、守則、新版取得方法、作者資料；底部提示「[功能鍵]  離開 ←,q │ 上頁 ↑,b │ 下頁 ↓,f,<Space>」。
   - 按鍵：「'1' to '5'」選擇吃、碰、槓、胡或聽；選擇吃牌或槓牌後有一組以上的選擇時，按 q 反悔。其中 5（聽）已經寫進規格（`qkmj-ux/input-controls`「動作選擇按鍵」、`qkmj-ux/ready-declaration`「宣告聽牌的按鍵」），選牌出牌時按 1 到 4 仍是候選（見下一組）。
-  - 打完四圈的統計畫面：欄位為座位、使用者代號、輸贏金額、放槍、胡牌、自摸。
-  - 畫面文字的變動：最近出牌框改用「家打〔　〕」；金額統計每列的格式改為原金額 8 欄、變動 6 欄、新金額 8 欄；每局開始顯示「開始新的牌局...」與「<圈風> 風 <局> 局」；九么九和的詢問「九么九和，你要和局嗎？」。
+  - 打完四圈的統計畫面（欄位為座位、使用者代號、輸贏金額、放槍、胡牌、自摸）：已經寫進規格，不再是候選，見本附錄開頭。
+  - 畫面文字的變動：最近出牌框改用「家打〔　〕」；金額統計每列的格式改為原金額 8 欄、變動 6 欄、新金額 8 欄；每局開始在牌桌中央顯示「<圈風> 風 <局> 局」（位址見下面「分析四圈統計時順便看到」一組）；九么九和的詢問「九么九和，你要和局嗎？」。「開始新的牌局...」不是每局開始都顯示：它只在四圈統計畫面上確認之後出現，已經寫進規格（`qkmj-ux/screen-matrix`「四圈統計畫面的繼續提示」）。這份文件先前把它寫成「每局開始顯示」，是只看字串時的推測。
 - 分析聽牌宣告時順便看到、與聽牌無直接關係的 0.95 行為（整理自 `add-qkmj-riichi-baseline-specs` 的 design.md 附錄 H）。位址是 `legacy/QKMJ/qkmj95p4/qkmj95p4-freebsd` 的反組譯，可以用 `docs/qkmj-rules/tools/aout_dis.py` 重現；`riichi-` 開頭的是 0.95p5 的快照，對照表在 [`legacy-screens/README.md`](legacy-screens/README.md)「與 0.94 快照在聽牌以外的差異」。
   - 規則：
     - 下家不能槓上家打出的牌：出牌後替各家計算選項時，下家的槓被清掉（`user_throw_card` 0x3477–0x348E；CHANGES 0.95p「修正可以槓上一家牌的規定」）。
@@ -151,9 +155,15 @@
     - 胡牌畫面的台型列表每欄 5 項，第二欄與第一欄同一列起（`process_make` 0xE2E4–0xE2EE）；0.94 第一欄 6 項，第二欄從下一列起。
     - 金額統計各列的欄寬不同：加減號在欄 27（`riichi-114-settle-seat1`），0.94 在欄 26（`play-123-settle-seat1`）。
     - 加入牌桌的玩家名稱前沒有控制字元（`riichi-101-deal-seat2`）；0.94 fork 會顯示成「^B」等，規格已要求不得沿用。
+- 分析四圈統計時順便看到、沒有納入規格的 0.95 行為（整理自 `add-qkmj-four-round-stats-baseline-specs` 的 design.md 附錄 D）。位址同樣是 `legacy/QKMJ/qkmj95p4/qkmj95p4-freebsd` 的反組譯，可以用 `docs/qkmj-rules/tools/verify_rounds.py -v` 與 `aout_dis.py` 重現；`rounds-` 開頭的是 0.95p5 的快照。
+  - 有人離開牌桌時，其他人留在打牌畫面，只清掉離開者在右欄的名稱與金額，並結束牌局（`process_msg` 0xC158–0xC258：0xC16E 引用「%s 離開此桌」，0xC1A9 把牌局標成不在進行中）。當時若停在四圈統計的繼續模式，模式會保留；其他模式一律設回對話（0xC1B3 的比較與 0xC1BC）。0.94 與基線是回到大廳畫面；規格依基線，四圈統計也不保留（`qkmj-rules/match-progression`「中止時不公布四圈統計」）。
+  - 每局開始時在牌桌中央顯示圈風與局數：`new_game` 在 0x17F8 呼叫 `show_game`（0x61E0），把「%s 風 %s 局」寫在牌桌視窗的 (8,22)，也就是畫面的 (8,24)；連莊數不是零時，在視窗 (9,25) 多寫一列「連 莊」。發完牌的快照（例如 `rounds-301-new-hand-seat1`）上已經看不到這兩列。
+  - 「開始新的牌局...」在整個執行檔只有一處引用（`process_key` 0x52AA），就是四圈統計畫面上的確認（`rounds-210-confirmed-enter`）。
+  - 確認四圈統計時，程式把自己記的圈風、莊家、連莊數再設成東風圈、1 號、0（`process_key` 0x51E0、0x51EA、0x51F4）。這些值在顯示統計之前就已經是這樣，沒有可觀察的效果。
+  - 確認四圈統計之後，輸入模式回到對話，下一局開始時仍在對話模式，要按 TAB 才進入打牌模式（`rounds-301-new-hand-seat1`、`rounds-302-new-hand-play-mode-seat1`）；平常的每一局則留在原本的模式。這與規格「進入打牌畫面」的規定一致。
 - 原版的除錯指令 /NUM、/NEW、/SHOW、/EXEC，以及作弊鍵：**不得沿用**
 
-**原版依據**：0.95 版的說明文件已轉成 UTF-8，放在 [`legacy-docs/readme.txt`](legacy-docs/readme.txt)、[`legacy-docs/qkmj.faq.txt`](legacy-docs/qkmj.faq.txt)、[`legacy-docs/qkmj.hlp.txt`](legacy-docs/qkmj.hlp.txt)；原作者的修改紀錄是 `legacy/QKMJ/CHANGES`；0.95p5 的文字取自執行檔 `legacy/qkmj95p5-linux`；0.95p4 的位址取自 `legacy/QKMJ/qkmj95p4/qkmj95p4-freebsd`，`riichi-` 開頭的快照是實際執行 0.95p5 擷取的（見 [`legacy-screens/README.md`](legacy-screens/README.md)「聽牌宣告的快照（0.95p5）」）。0.94 對這些指令的實際反應見 [`lobby-18-beep-note-admin-legacy`](legacy-screens/lobby-18-beep-note-admin-legacy.txt)。
+**原版依據**：0.95 版的說明文件已轉成 UTF-8，放在 [`legacy-docs/readme.txt`](legacy-docs/readme.txt)、[`legacy-docs/qkmj.faq.txt`](legacy-docs/qkmj.faq.txt)、[`legacy-docs/qkmj.hlp.txt`](legacy-docs/qkmj.hlp.txt)；原作者的修改紀錄是 `legacy/QKMJ/CHANGES`；0.95p5 的文字取自執行檔 `legacy/qkmj95p5-linux`；0.95p4 的位址取自 `legacy/QKMJ/qkmj95p4/qkmj95p4-freebsd`，`riichi-`、`rounds-` 開頭的快照是實際執行 0.95p5 擷取的（見 [`legacy-screens/README.md`](legacy-screens/README.md)「聽牌宣告的快照（0.95p5）」與「四圈統計的快照（0.95p5）」）。0.94 對這些指令的實際反應見 [`lobby-18-beep-note-admin-legacy`](legacy-screens/lobby-18-beep-note-admin-legacy.txt)。
 
 ## 附錄 G：原版的產品背景
 

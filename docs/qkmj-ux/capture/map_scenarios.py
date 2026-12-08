@@ -6,8 +6,8 @@
 
 涵蓋兩個命名空間：
   qkmj-ux     十份規格的全部情境。
-  qkmj-rules  ready-declaration（聽牌宣告）的全部情境，以及因為聽牌宣告而修改或新增的
-              requirement（RULES_REQUIREMENTS）。規則規格其餘的情境不在這張表裡，
+  qkmj-rules  ready-declaration（聽牌宣告）的全部情境，以及因為聽牌宣告或四圈統計而修改或
+              新增的 requirement（RULES_REQUIREMENTS）。規則規格其餘的情境不在這張表裡，
               它們的依據在 docs/qkmj-rules/legacy-trace.md。
 
 規格以 openspec/specs/ 的主規格為準；還沒封存的 change 裡有同一份規格的 delta 時，
@@ -25,16 +25,20 @@ CHANGES = os.path.join(ROOT, 'changes')
 
 UX = ['terminal-environment', 'tile-glyphs', 'table-screen', 'input-controls', 'hand-presentation',
       'preferences', 'session', 'client-shell', 'screen-matrix', 'ready-declaration']
-# 規則規格只列與聽牌宣告有關的 requirement；None 表示整份規格
+# 規則規格只列與聽牌宣告、四圈統計有關的 requirement；None 表示整份規格。第三項是標題用的主題
 RULES_REQUIREMENTS = [
-    ('ready-declaration', None),
-    ('game-model', ['玩家動作', '私有資訊', '隱藏資訊不得外洩']),
-    ('turn-cycle', ['計算自身選項']),
-    ('claim-arbitration', ['出牌後的選項', '過水']),
-    ('scoring', ['聽牌宣告台型']),
+    ('ready-declaration', None, ''),
+    ('game-model', ['玩家動作', '公開資訊', '私有資訊', '隱藏資訊不得外洩'], '聽牌宣告、四圈統計'),
+    ('hand-lifecycle', ['結算'], '四圈統計'),
+    ('turn-cycle', ['計算自身選項'], '聽牌宣告'),
+    ('claim-arbitration', ['出牌後的選項', '過水'], '聽牌宣告'),
+    ('scoring', ['聽牌宣告台型'], '聽牌宣告'),
+    ('match-progression', ['牌局沒有終點', '四圈統計的累計', '四圈統計的時間', '四圈統計的公布',
+                           '中止時不公布四圈統計'], '四圈統計'),
 ]
 ORDER = [('qkmj-ux/' + name, None) for name in UX] + \
-        [('qkmj-rules/' + name, wanted) for name, wanted in RULES_REQUIREMENTS]
+        [('qkmj-rules/' + name, wanted) for name, wanted, _topic in RULES_REQUIREMENTS]
+TOPICS = {'qkmj-rules/' + name: topic for name, _wanted, topic in RULES_REQUIREMENTS}
 KINDS = ('快照', '原始碼', '新要求')
 
 
@@ -152,7 +156,7 @@ def main():
         return sum(1 for key in scenarios if key[0].startswith(prefix)
                    and (kind is None or mapping.get(key, ('',))[0] == kind))
 
-    summary = ('共 %d 個情境（`qkmj-ux` 十份規格 %d 個，`qkmj-rules` 與聽牌宣告有關的 %d 個）：'
+    summary = ('共 %d 個情境（`qkmj-ux` 十份規格 %d 個，`qkmj-rules` 與聽牌宣告、四圈統計有關的 %d 個）：'
                '%d 個有原版快照，%d 個依原始碼或反組譯，%d 個是原版沒有對應的新要求' % (
                    len(scenarios), count('qkmj-ux/'), count('qkmj-rules/'),
                    count('', '快照'), count('', '原始碼'), count('', '新要求')))
@@ -164,18 +168,19 @@ def main():
         print('這份表由 docs/qkmj-ux/capture/map_scenarios.py 依 scenario_map.tsv 產生，請不要直接修改。'
               '快照的讀法見 README.md。\n')
         print(summary + '。依命名空間分開算（快照、原始碼、新要求）：' + detail + '。')
-        print('\n- **快照**：有原版畫面可以對照。`riichi-` 開頭的快照來自 0.95p5，其餘來自 0.94。'
+        print('\n- **快照**：有原版畫面可以對照。`riichi-`、`rounds-` 開頭的快照來自 0.95p5，其餘來自 0.94。'
               '說明欄若寫「原版的反例」，表示快照呈現的是規格要求不得沿用的原版行為。')
         print('- **原始碼**：擷取不到這個情境，依原始碼（0.94）或 0.95 版執行檔的反組譯撰寫，說明欄附上位置。'
-              '反組譯的位址都指 0.95p4，細節見 docs/qkmj-rules/riichi-trace.md。')
+              '反組譯的位址都指 0.95p4，細節見 docs/qkmj-rules/riichi-trace.md（聽牌宣告）'
+              '與 docs/qkmj-rules/rounds-trace.md（四圈統計）。')
         print('- **新要求**：重製版的新要求，原版沒有對應的行為，或規格刻意不沿用原版的做法。')
-        print('\n`qkmj-rules` 只列出聽牌宣告（`ready-declaration`）以及因為它而修改或新增的 requirement；'
-              '規則規格其餘情境的依據見 docs/qkmj-rules/legacy-trace.md。')
+        print('\n`qkmj-rules` 只列出聽牌宣告（`ready-declaration`），以及因為聽牌宣告或四圈統計而修改或新增的 '
+              'requirement；規則規格其餘情境的依據見 docs/qkmj-rules/legacy-trace.md。')
         last = None
         for spec, requirement, scenario in scenarios:
             if spec != last:
-                wanted = dict(ORDER)[spec]
-                print('\n## %s%s\n' % (spec, '（只列與聽牌宣告有關的 requirement）' if wanted else ''))
+                topic = TOPICS.get(spec)
+                print('\n## %s%s\n' % (spec, '（只列與%s有關的 requirement）' % topic if topic else ''))
                 print('| requirement | 情境 | 依據 | 快照與說明 |')
                 print('|---|---|---|---|')
                 last = spec

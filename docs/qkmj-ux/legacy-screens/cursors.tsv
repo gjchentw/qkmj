@@ -293,6 +293,50 @@ riichi-504-no-self-draw-after-pass-seat4	15,45	程式替大頭摸到九索：沒
 riichi-505-self-draw-prompt	13,59	動作選擇：沒有宣告的小明摸到四索，可以自摸
 riichi-506-listen-at-self-draw	15,45	小明在自摸的提示出現時按 5：提示消失，「聽」反白
 riichi-507-listen-after-pass-invalid	15,45	小明接著把四索打掉，牌型仍然聽牌，但宣告沒有成立：「聽」恢復正常，沒有立直棒
+rounds-101-east-round-end	23,11	東風圈最後一局（閒家胡牌）：小明在金額統計按 Enter 之後，沒有出現四圈統計畫面
+rounds-102-south-round-end	23,11	南風圈最後一局（閒家自摸）：小明在金額統計按 Enter 之後，沒有出現四圈統計畫面
+rounds-103-west-round-end	23,11	西風圈最後一局（閒家自摸）：小明在金額統計按 Enter 之後，沒有出現四圈統計畫面
+rounds-104-north-dealer-win	23,11	北風圈 4 號座位做莊，莊家胡牌：小明在金額統計按 Enter 之後，沒有出現四圈統計畫面
+rounds-105-last-hand-deal-seat1	15,45	一將的最後一局發完牌：北風圈、4 號座位做莊、連一（1 號座位）
+rounds-105-last-hand-deal-seat2	15,45	一將的最後一局發完牌：北風圈、4 號座位做莊、連一（2 號座位）
+rounds-105-last-hand-deal-seat3	15,45	一將的最後一局發完牌：北風圈、4 號座位做莊、連一（3 號座位）
+rounds-105-last-hand-deal-seat4	15,45	一將的最後一局發完牌：北風圈、4 號座位做莊、連一（4 號座位）
+rounds-106-typing-during-hand	23,15	最後一局：大頭出牌後按 TAB 切到對話模式，打了兩個字，還沒送出
+rounds-107-last-hand-win-seat1	23,34	最後一局的胡牌畫面：阿土自摸（1 號座位）
+rounds-107-last-hand-win-seat2	23,34	最後一局的胡牌畫面：阿土自摸（2 號座位）
+rounds-107-last-hand-win-seat3	23,34	最後一局的胡牌畫面：阿土自摸（3 號座位）
+rounds-107-last-hand-win-seat4	23,34	最後一局的胡牌畫面：阿土自摸（4 號座位）
+rounds-108-last-hand-settle-seat1	23,34	最後一局的金額統計（1 號座位）；按 Enter 之後出現四圈統計畫面
+rounds-108-last-hand-settle-seat2	23,34	最後一局的金額統計（2 號座位）；按 Enter 之後出現四圈統計畫面
+rounds-108-last-hand-settle-seat3	23,34	最後一局的金額統計（3 號座位）；按 Enter 之後出現四圈統計畫面
+rounds-108-last-hand-settle-seat4	23,34	最後一局的金額統計（4 號座位）；按 Enter 之後出現四圈統計畫面
+rounds-109-first-to-confirm-seat1	23,11	小明先在金額統計按 Enter：他的畫面換成四圈統計，還沒按的小華仍在金額統計（1 號座位）
+rounds-109-first-to-confirm-seat2	23,34	小明先在金額統計按 Enter：他的畫面換成四圈統計，還沒按的小華仍在金額統計（2 號座位）
+rounds-201-stats-seat1	23,11	四圈統計畫面剛出現：對話模式，游標在輸入欄（1 號座位）。大頭的輸入欄還留著上一局打到一半的「打完」
+rounds-201-stats-seat2	23,11	四圈統計畫面剛出現：對話模式，游標在輸入欄（2 號座位）。大頭的輸入欄還留著上一局打到一半的「打完」
+rounds-201-stats-seat3	23,11	四圈統計畫面剛出現：對話模式，游標在輸入欄（3 號座位）。大頭的輸入欄還留著上一局打到一半的「打完」
+rounds-201-stats-seat4	23,15	四圈統計畫面剛出現：對話模式，游標在輸入欄（4 號座位）。大頭的輸入欄還留著上一局打到一半的「打完」
+rounds-202-enter-without-tab	23,11	對話模式、輸入欄是空的，直接按 Enter：沒有送出確認，畫面不變
+rounds-203-continue-mode	16,21	按 TAB 進入繼續模式：游標在「[ ]」的中間
+rounds-204-continue-other-keys	16,21	繼續模式按 a、3 與四個方向鍵：沒有作用
+rounds-205-back-to-talk	23,11	繼續模式再按 TAB：回到對話模式，還沒送出確認
+rounds-206-redraw	23,11	對話模式按 Ctrl-L：整個畫面重繪，四圈統計畫面完整重現
+rounds-207-continue-ctrl-l	16,21	繼續模式按 Ctrl-L：沒有重繪。第 3 列的「####」是擷取工具事先寫到終端上的記號，還留在畫面上
+rounds-208-talk-typed	23,21	對話模式：大頭在四圈統計畫面上把話打完（共 5 個中文字），還沒送出
+rounds-209-talk-sent-seat1	23,11	大頭送出對話：訊息區多了這句話，統計畫面不變（1 號座位；小華在繼續模式，游標仍在「[ ]」）
+rounds-209-talk-sent-seat2	16,21	大頭送出對話：訊息區多了這句話，統計畫面不變（2 號座位；小華在繼續模式，游標仍在「[ ]」）
+rounds-209-talk-sent-seat4	23,11	大頭送出對話：訊息區多了這句話，統計畫面不變（4 號座位；小華在繼續模式，游標仍在「[ ]」）
+rounds-210-confirmed-enter	23,11	小明在繼續模式按 Enter：提示換成「開始新的牌局...」，游標回到輸入欄
+rounds-211-confirmed-space	23,11	小華在繼續模式按 Space：效果與 Enter 相同
+rounds-212-three-confirmed-seat1	23,11	三人已確認、大頭還沒確認：已確認的人停在「開始新的牌局...」，下一局還沒開始（1 號座位）
+rounds-212-three-confirmed-seat3	23,11	三人已確認、大頭還沒確認：已確認的人停在「開始新的牌局...」，下一局還沒開始（3 號座位）
+rounds-212-three-confirmed-seat4	23,11	三人已確認、大頭還沒確認：已確認的人停在「開始新的牌局...」，下一局還沒開始（4 號座位）
+rounds-301-new-hand-seat1	23,11	全員確認後新的一將第一局：東風圈、1 號座位做莊、連零；確認後仍在對話模式（1 號座位）
+rounds-301-new-hand-seat2	23,11	全員確認後新的一將第一局：東風圈、1 號座位做莊、連零；確認後仍在對話模式（2 號座位）
+rounds-301-new-hand-seat3	23,11	全員確認後新的一將第一局：東風圈、1 號座位做莊、連零；確認後仍在對話模式（3 號座位）
+rounds-301-new-hand-seat4	23,11	全員確認後新的一將第一局：東風圈、1 號座位做莊、連零；確認後仍在對話模式（4 號座位）
+rounds-302-new-hand-play-mode-seat1	15,45	新的一局按 TAB 之後進入打牌模式（1 號座位）
+rounds-302-new-hand-play-mode-seat2	15,45	新的一局按 TAB 之後進入打牌模式（2 號座位）
 session-01-serv	23,11	等桌：開桌後的三行說明
 session-02-serv-join-at-table	23,11	等桌：已在牌桌時再開桌或加入
 session-03-join-not-found	23,11	大廳：查無此桌、/join 不帶名稱、閒置時 /leave 與 /kick

@@ -2,13 +2,13 @@
 
 這份表由 docs/qkmj-ux/capture/map_scenarios.py 依 scenario_map.tsv 產生，請不要直接修改。快照的讀法見 README.md。
 
-共 293 個情境（`qkmj-ux` 十份規格 238 個，`qkmj-rules` 與聽牌宣告有關的 55 個）：223 個有原版快照，44 個依原始碼或反組譯，26 個是原版沒有對應的新要求。依命名空間分開算（快照、原始碼、新要求）：`qkmj-ux` 196、24、18；`qkmj-rules` 27、20、8。
+共 351 個情境（`qkmj-ux` 十份規格 278 個，`qkmj-rules` 與聽牌宣告、四圈統計有關的 73 個）：270 個有原版快照，51 個依原始碼或反組譯，30 個是原版沒有對應的新要求。依命名空間分開算（快照、原始碼、新要求）：`qkmj-ux` 231、25、22；`qkmj-rules` 39、26、8。
 
-- **快照**：有原版畫面可以對照。`riichi-` 開頭的快照來自 0.95p5，其餘來自 0.94。說明欄若寫「原版的反例」，表示快照呈現的是規格要求不得沿用的原版行為。
-- **原始碼**：擷取不到這個情境，依原始碼（0.94）或 0.95 版執行檔的反組譯撰寫，說明欄附上位置。反組譯的位址都指 0.95p4，細節見 docs/qkmj-rules/riichi-trace.md。
+- **快照**：有原版畫面可以對照。`riichi-`、`rounds-` 開頭的快照來自 0.95p5，其餘來自 0.94。說明欄若寫「原版的反例」，表示快照呈現的是規格要求不得沿用的原版行為。
+- **原始碼**：擷取不到這個情境，依原始碼（0.94）或 0.95 版執行檔的反組譯撰寫，說明欄附上位置。反組譯的位址都指 0.95p4，細節見 docs/qkmj-rules/riichi-trace.md（聽牌宣告）與 docs/qkmj-rules/rounds-trace.md（四圈統計）。
 - **新要求**：重製版的新要求，原版沒有對應的行為，或規格刻意不沿用原版的做法。
 
-`qkmj-rules` 只列出聽牌宣告（`ready-declaration`）以及因為它而修改或新增的 requirement；規則規格其餘情境的依據見 docs/qkmj-rules/legacy-trace.md。
+`qkmj-rules` 只列出聽牌宣告（`ready-declaration`），以及因為聽牌宣告或四圈統計而修改或新增的 requirement；規則規格其餘情境的依據見 docs/qkmj-rules/legacy-trace.md。
 
 ## qkmj-ux/terminal-environment
 
@@ -75,7 +75,9 @@
 |---|---|---|---|
 | 單一焦點的輸入模式 | 打牌模式的游標 | 快照 | `play-102-throw-default`、`play-103-throw-moved` |
 | 單一焦點的輸入模式 | 動作選擇模式的游標 | 快照 | `riichi-111-check-win`、`riichi-112-check-cursor-on-win`、`play-111-check-concealed-kong`、`play-112-check-cursor-on-kong`；0.95p5：游標從「無」(13,59) 移到「胡」(13,71)；0.94 的兩張是五項的排法 |
+| 單一焦點的輸入模式 | 繼續模式的游標 | 快照 | `rounds-203-continue-mode`；游標在 (16,21) |
 | TAB 在對話與遊戲操作之間切換 | 選擇動作時先講話 | 快照 | `play-605-check-while-talking`、`play-606-check-after-tab`、`play-607-talk-again` |
+| TAB 在對話與遊戲操作之間切換 | 在四圈統計畫面來回切換 | 快照 | `rounds-203-continue-mode`、`rounds-205-back-to-talk`、`rounds-207-continue-ctrl-l`；游標依序在 (16,21)、(23,11)、(16,21)；回到對話模式時提示還在，沒有出現「開始新的牌局...」 |
 | 打字時不搶焦點 | 打字中可以碰牌 | 快照 | `play-605-check-while-talking`、`play-606-check-after-tab` |
 | 摸牌鍵 | 按 Enter 摸牌 | 快照 | `play-110-draw-prompt-seat1`、`play-111-check-concealed-kong` |
 | 左右選牌並循環 | 從最左邊往左 | 原始碼 | `play-103-throw-moved`；快照只有往左三格；兩端循環見 qkmjclient/input.c:57–80 |
@@ -96,6 +98,13 @@
 | 全域按鍵 | 用指令離開 | 快照 | `lobby-01-quit`、`lobby-39-exit`；同桌的離開通知見 session-18-leave-during-play-host |
 | 方向鍵的替代按鍵 | 沒有方向鍵 | 快照 | `play-112-check-cursor-on-kong`、`play-106-eat-choice-moved`；擷取腳本用「.」移動游標 |
 | 方向鍵的替代按鍵 | CR LF | 原始碼 | qkmjclient/input.c:542–556 |
+| 繼續模式的按鍵 | 沒按 TAB 就按 Enter | 快照 | `rounds-201-stats-seat2`、`rounds-202-enter-without-tab`；按鍵前後的文字、屬性與游標完全相同 |
+| 繼續模式的按鍵 | 按 TAB 再按 Enter | 快照 | `rounds-203-continue-mode`、`rounds-210-confirmed-enter`；小明按 TAB 再按 Enter：提示換成「開始新的牌局...」，游標回到 (23,11) |
+| 繼續模式的按鍵 | 用 Space 確認 | 快照 | `rounds-211-confirmed-space`；小華在繼續模式按 Space，結果與按 Enter 的 rounds-210-confirmed-enter 相同 |
+| 繼續模式的按鍵 | 繼續模式按其他鍵 | 快照 | `rounds-203-continue-mode`、`rounds-204-continue-other-keys`；按 a、3 與四個方向鍵，畫面與游標都不變 |
+| 繼續模式的按鍵 | 繼續模式按 Ctrl-L | 新要求 | `rounds-207-continue-ctrl-l`；原版的反例：繼續模式按 Ctrl-L 沒有反應，擷取工具事先寫在第 3 列的記號「####」還留在畫面上（process_key 只有 0x4FF0 一處呼叫 redraw_screen）。規格依「全域按鍵」要求重繪 |
+| 繼續模式的按鍵 | 先講話再確認 | 快照 | `rounds-208-talk-typed`、`rounds-209-talk-sent-seat4`、`rounds-209-talk-sent-seat1`、`rounds-212-three-confirmed-seat4`、`rounds-301-new-hand-seat4`；大頭送出「打完一將了」，同桌的小明看到這句話；之後大頭才按 TAB 與 Enter 確認，下一局開始 |
+| 繼續模式的按鍵 | 統計畫面出現時正在打字 | 快照 | `rounds-106-typing-during-hand`、`rounds-201-stats-seat4`、`rounds-208-talk-typed`；大頭在最後一局打了「打完」沒有送出。胡牌畫面與金額統計的提示暫時蓋住輸入欄；統計畫面出現後輸入欄仍是「打完」、游標仍在 (23,15)，接著把整句打完 |
 
 ## qkmj-ux/hand-presentation
 
@@ -120,8 +129,14 @@
 | 金額統計 | 東家自摸 | 快照 | `play-205-settle-seat1`；莊家（南家）自摸；原版的玩家名單要到下一局才更新（play-301-deal-seat1） |
 | 海底流局 | 摸到海底沒人胡 | 快照 | `play-304-exhausted-seat1`；最後一張補了花，張數變成負數，顯示成「剩０  張」 |
 | 局間節奏 | 有人還沒按 | 原始碼 | qkmjclient/checkscr.c:323–327、qkmjclient/qkmj.c:844 |
+| 局間節奏 | 四圈統計畫面上有人還沒確認 | 快照 | `rounds-212-three-confirmed-seat1`、`rounds-212-three-confirmed-seat3`、`rounds-212-three-confirmed-seat4`、`rounds-301-new-hand-seat1`；小明、阿土停在「開始新的牌局...」，大頭的畫面還是「[ ] <- 在此按鍵繼續」；大頭確認後才發下一局的牌 |
 | 提醒 | 提醒已關閉 | 快照 | `lobby-18-beep-note-admin-legacy`；響鈴本身不在畫面上：qkmjclient/misc.c:31–41 |
 | 提醒 | 終端無法發聲 | 新要求 | 原版只有響鈴 |
+| 四圈統計 | 打完北風圈 | 快照 | `rounds-107-last-hand-win-seat1`、`rounds-108-last-hand-settle-seat1`、`rounds-201-stats-seat1`；示範的最後一局是閒家（阿土）自摸。統計畫面出現時終端沒有響鈴（logs/rounds.log 記錄「出現時響鈴 0 次」）；資訊欄仍是「北風北局」「連 １ 莊」 |
+| 四圈統計 | 還沒打完一將 | 快照 | `rounds-102-south-round-end`、`rounds-101-east-round-end`、`rounds-103-west-round-end`、`rounds-104-north-dealer-win`；東、南、西風圈的最後一局，以及北風圈 4 號座位做莊而莊家胡牌的那一局：小明在金額統計按 Enter 之後都沒有出現四圈統計畫面 |
+| 四圈統計 | 統計畫面上有人說話 | 快照 | `rounds-209-talk-sent-seat1`、`rounds-209-talk-sent-seat2`；訊息區多了「<大頭> 打完一將了」，第 0–17 列的統計畫面不變；小華在繼續模式，游標仍在 (16,21) |
+| 四圈統計 | 統計畫面上重繪 | 快照 | `rounds-206-redraw`；對話模式按 Ctrl-L：文字與屬性都與重繪之前相同，擷取工具事先寫在第 3 列的記號被清掉，可見確實重畫過。繼續模式見 input-controls「繼續模式的按鍵」的情境「繼續模式按 Ctrl-L」 |
+| 四圈統計 | 確認之後繼續打 | 快照 | `rounds-301-new-hand-seat1`、`rounds-301-new-hand-seat2`、`rounds-301-new-hand-seat3`、`rounds-301-new-hand-seat4`；資訊欄是「東風東局」「連 ０ 莊」，莊家標記在東家（小明），四個人的座位不變 |
 
 ## qkmj-ux/preferences
 
@@ -209,14 +224,20 @@
 | 大廳與等桌的輸入 | 大廳按 TAB | 快照 | `lobby-38-tab-in-lobby` |
 | 進入打牌畫面 | 開局時正在打字 | 新要求 | 原版每局開始都切到打牌模式：qkmjclient/qkmj.c:477 |
 | 打牌畫面的輸入模式 | 對話中出現可碰的牌 | 快照 | `play-605-check-while-talking`、`play-606-check-after-tab` |
+| 打牌畫面的輸入模式 | 四圈統計畫面出現 | 快照 | `rounds-108-last-hand-settle-seat1`、`rounds-201-stats-seat1`、`rounds-203-continue-mode`；統計畫面出現時游標在輸入欄 (23,11)；按 TAB 後在 (16,21) |
+| 打牌畫面的輸入模式 | 確認之後的下一局 | 快照 | `rounds-301-new-hand-seat1`、`rounds-302-new-hand-play-mode-seat1`；下一局發完牌時游標仍在輸入欄 (23,11)，按 TAB 後在 (15,45) |
 | 摸打狀態 | 等待時按 Enter | 原始碼 | qkmjclient/input.c:104–217 |
 | 各模式接受的按鍵 | 動作選擇時按不可用的數字 | 原始碼 | qkmjclient/input.c:263–264 |
 | 各模式接受的按鍵 | 選牌出牌時按 5 | 快照 | `riichi-102-listen-pending`；「聽」反白，游標仍在 (15,45)，選牌代號不變 |
+| 各模式接受的按鍵 | 繼續模式按 Enter | 快照 | `rounds-210-confirmed-enter`；提示換成「開始新的牌局...」，游標回到輸入欄 |
+| 各模式接受的按鍵 | 繼續模式按數字鍵 | 快照 | `rounds-204-continue-other-keys`；按的鍵包含 3 |
 | 游標位置 | 選牌 | 快照 | `play-103-throw-moved`；游標在 (15,38)，是從新牌位置往左第三張的欄 |
 | 游標位置 | 問答時的游標 | 快照 | `account-03-name-typed` |
 | 游標位置 | 動作選擇時移到「胡」 | 快照 | `riichi-112-check-cursor-on-win`；按四次「.」，游標在 (13,71) |
+| 游標位置 | 繼續模式的游標 | 快照 | `rounds-203-continue-mode`、`rounds-205-back-to-talk`；(16,21)；再按 TAB 回到 (23,11) |
 | 選牌的預設位置 | 摸牌後直接出牌 | 快照 | `play-102-throw-default`；擷取腳本沒有指定時就按 Enter 打新牌，見 logs/play.log |
 | 結果畫面與按 Enter 繼續 | 胡牌後按兩次 Enter | 快照 | `play-122-win-seat1`、`play-123-settle-seat1`、`play-201-deal-seat1` |
+| 結果畫面與按 Enter 繼續 | 打完一將 | 快照 | `rounds-107-last-hand-win-seat1`、`rounds-108-last-hand-settle-seat1`、`rounds-109-first-to-confirm-seat1`、`rounds-210-confirmed-enter`；示範的最後一局是閒家（阿土）自摸。小明在金額統計按 Enter 之後畫面換成四圈統計；確認要到統計畫面上才送出（process_make 0xE806–0xE829、process_key 0x51CC–0x52C8） |
 | 提示期間不得凍結 | 結算時有人說話 | 新要求 | 原版的提示是同步迴圈：qkmjclient/screen.c:114–127 |
 | 回到大廳畫面 | 同桌有人離開 | 快照 | `session-18-leave-during-play-host`、`session-19-leave-during-play-member` |
 | 隨時可以離開與重繪 | 在問答時按 Ctrl-C | 原始碼 | qkmjclient/qkmj.c:1009 |
@@ -228,7 +249,9 @@
 | 原版格線與 2 欄字元規則 | 寬度不明確的框線 | 快照 | `play-101-deal-seat1`、`evidence-ambiguous-width` |
 | 原版格線與 2 欄字元規則 | 較大的終端 | 新要求 | 原版固定畫在左上角 |
 | 使用的字元 | 對家的一張牌背 | 快照 | `play-101-deal-seat1` |
+| 使用的字元 | 雙線分隔的寬度 | 新要求 | `rounds-201-stats-seat1`；原版依位元組數定位，在把框線算成 1 欄的終端上會錯位（同 evidence-ambiguous-width）。快照是每個框線字元 2 欄的格點：「╞」在欄 5–6、「╡」在欄 51–52 |
 | 純 ASCII 模式的字元對照 | ASCII 模式的牌桌框 | 新要求 | 原版沒有這個模式 |
+| 純 ASCII 模式的字元對照 | ASCII 模式的雙線分隔 | 新要求 | 原版沒有這個模式。check_screens.py 把快照第 6 列的框線換成 ASCII 之後，與這個情境的字串相同 |
 | 大廳畫面框架 | 登入後的大廳 | 快照 | `account-09-registered` |
 | 打牌畫面框架 | 四人到齊 | 快照 | `play-101-deal-seat1` |
 | 訊息區的位置與捲動 | 切到打牌畫面後的第一則訊息 | 快照 | `play-101-deal-seat1` |
@@ -267,6 +290,23 @@
 | 查詢結果的格式 | 查詢不在線上的人 | 快照 | `lobby-08-find` |
 | 說明畫面的內容 | 說明的對齊 | 快照 | `lobby-03-help` |
 | 啟動與登入後的訊息 | 登入成功 | 快照 | `account-09-registered` |
+| 四圈統計畫面 | 標題與時間 | 快照 | `rounds-201-stats-seat1`；擷取到的時間是「0:01:10」，在欄 43–49，每次擷取可能差一兩秒。滿一小時的寫法依反組譯（show_result 0x6435–0x6464；verify_rounds.py 模擬 5025 秒得「1:23:45」） |
+| 四圈統計畫面 | 欄位名稱列 | 快照 | `rounds-201-stats-seat1` |
+| 四圈統計畫面 | 牌桌區被蓋住 | 快照 | `rounds-108-last-hand-settle-seat1`、`rounds-201-stats-seat1`；右欄（第 0–17 列欄 56–77）與訊息區都與按 Enter 之前的金額統計相同 |
+| 四圈統計畫面的框線 | 雙線分隔 | 快照 | `rounds-201-stats-seat1` |
+| 四圈統計畫面的框線 | 資料列的直線 | 快照 | `rounds-201-stats-seat1` |
+| 四圈統計畫面的框線 | 欄位名稱列沒有分隔 | 快照 | `rounds-201-stats-seat1` |
+| 四圈統計畫面的資料列 | 贏錢 | 快照 | `rounds-201-stats-seat1`；第 7 列欄 26–31 是「+13200」 |
+| 四圈統計畫面的資料列 | 輸錢 | 快照 | `rounds-201-stats-seat1`；第 9 列是「 -3500」、第 13 列是「 -9500」，欄 26 是空白；第 11 列是「  -200」 |
+| 四圈統計畫面的資料列 | 不輸不贏 | 原始碼 | 示範牌局沒有輸贏剛好是零的座位。show_result 以「%+6ld」寫出金額；verify_rounds.py 模擬金額為 0 時，畫出來的是「    +0」 |
+| 四圈統計畫面的資料列 | 次數 | 快照 | `rounds-201-stats-seat1`；示範牌局的次數都是一位數，寫在欄 37、43、49。兩位數依反組譯：格式是「%2d」（show_result） |
+| 四圈統計畫面的資料列 | 不到一小時 | 快照 | `rounds-201-stats-seat1`；擷取到的一將是 70 秒，寫成「0:01:10」。754 秒依 verify_rounds.py 的模擬得「0:12:34」 |
+| 四圈統計畫面的資料列 | 坐在 3 號座位的玩家 | 快照 | `rounds-201-stats-seat3`、`rounds-201-stats-seat1`、`rounds-201-stats-seat2`、`rounds-201-stats-seat4`；四個座位的第 2–14 列完全相同，阿土（3 號座位）在第 11 列「西家」 |
+| 四圈統計畫面的顏色 | 有顏色的終端 | 快照 | `rounds-201-stats-seat1`；屬性見 attrs/rounds-201-stats-seat1.txt。時間只列「粗體」：白字是預設的前景色，屬性檔不列 |
+| 四圈統計畫面的顏色 | 無色彩模式 | 新要求 | 原版沒有關閉顏色的設定，show_result 一律設定色彩配對。金額本來就以正負號表示（「%+6ld」） |
+| 四圈統計畫面的繼續提示 | 統計畫面剛出現 | 快照 | `rounds-201-stats-seat1`；一般屬性，所以屬性檔沒有這一段 |
+| 四圈統計畫面的繼續提示 | 確認之後 | 快照 | `rounds-210-confirmed-enter`、`rounds-211-confirmed-space`；清空的範圍（第 16、17 列欄 18–47）依反組譯：process_key 0x51CC–0x52C8 |
+| 四圈統計畫面的繼續提示 | 下一局開始 | 快照 | `rounds-212-three-confirmed-seat1`、`rounds-301-new-hand-seat1` |
 
 ## qkmj-ux/ready-declaration
 
@@ -331,13 +371,14 @@
 | 每局重置與四家宣告 | 下一局 | 快照 | `riichi-201-next-hand-seat2`、`riichi-201-next-hand-seat3` |
 | 每局重置與四家宣告 | 四家都宣告 | 原始碼 | 反組譯 0.95p4：和局名稱表還留著「四 立 直」，但沒有任何程式碼用到；每位已宣告者各自由程式代為摸打（next_player 0x16D3） |
 
-## qkmj-rules/game-model（只列與聽牌宣告有關的 requirement）
+## qkmj-rules/game-model（只列與聽牌宣告、四圈統計有關的 requirement）
 
 | requirement | 情境 | 依據 | 快照與說明 |
 |---|---|---|---|
 | 玩家動作 | 沒輪到時出牌 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
 | 玩家動作 | 送出不在選項中的宣告 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
 | 玩家動作 | 出牌時宣告聽牌 | 快照 | `riichi-102-listen-pending`、`riichi-105-declared-seat2`；原版的出牌訊息本身不帶宣告，成立之後另外通知（process_key 0x3F74–0x3FB2）；規格把宣告寫成出牌動作的一部分 |
+| 公開資訊 | 被吃的牌移到牌組 | 快照 | `play-107-chow-seat2`；基線既有的情境，這次沒有修改 |
 | 私有資訊 | 別人的宣告選項 | 原始碼 | 基線既有的情境，這次沒有修改；依據見 docs/qkmj-rules/legacy-trace.md |
 | 私有資訊 | 一局結束時亮牌 | 快照 | `play-122-win-seat1`；基線既有的情境，這次沒有修改 |
 | 私有資訊 | 宣告聽牌的玩家 | 快照 | `riichi-105-declared-seat2`、`riichi-105-declared-seat3`；宣告者的畫面出現其他三家的牌面，其他人的畫面仍是牌背 |
@@ -345,6 +386,14 @@
 | 隱藏資訊不得外洩 | 暗槓的牌面 | 新要求 | 基線既有的情境：原版把暗槓的牌面送給其他人的程式，規格不沿用（legacy-trace.md 第 2 節） |
 | 隱藏資訊不得外洩 | 宣告聽牌之前 | 新要求 | `riichi-104-listen-invalid-seat2`；畫面上的結果與原版相同（仍是牌背）。但 0.95 版平常就把每一家摸到的牌廣播給所有人的程式（send_one_card 0x1010C、user_get_card 0x324B），規格不沿用 |
 | 隱藏資訊不得外洩 | 宣告聽牌之後的牌牆 | 新要求 | 原版開桌者的程式握有牌牆；規格要求宣告者只多看到其他三家的暗手、暗槓與摸進的牌 |
+
+## qkmj-rules/hand-lifecycle（只列與四圈統計有關的 requirement）
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 結算 | 胡牌結算 | 快照 | `play-122-win-seat1`、`play-123-settle-seat1`；基線既有的情境，這次沒有修改 |
+| 結算 | 流局不結算 | 快照 | `play-304-exhausted-seat1`；基線既有的情境，這次沒有修改：流局畫面之後沒有金額統計 |
+| 結算 | 打完一將 | 快照 | `rounds-107-last-hand-win-seat1`、`rounds-108-last-hand-settle-seat1`、`rounds-201-stats-seat1`；原版的順序是胡牌畫面、金額統計、四圈統計，確認要到統計畫面上才送出。示範的最後一局是閒家自摸 |
 
 ## qkmj-rules/turn-cycle（只列與聽牌宣告有關的 requirement）
 
@@ -377,3 +426,22 @@
 | 聽牌宣告台型 | 立直後自摸 | 快照 | `riichi-204-win-heaven-ready-seat1`；這張快照列出莊家、門清自摸、立直，可以看到門清自摸時也計立直；但它其實是原版把天聽誤算成立直的畫面。計台條件依反組譯 check_tai53（0x133E4） |
 | 聽牌宣告台型 | 碰過牌之後宣告 | 快照 | `riichi-403-win-open-hand-seat3`；台型只有紅中 1 台 |
 | 聽牌宣告台型 | 天聽 | 快照 | `riichi-204-win-heaven-ready-seat2`；示範是自摸：莊家、門清自摸、天聽 8 台，沒有立直 |
+
+## qkmj-rules/match-progression（只列與四圈統計有關的 requirement）
+
+| requirement | 情境 | 依據 | 快照與說明 |
+|---|---|---|---|
+| 牌局沒有終點 | 北風圈結束 | 快照 | `rounds-201-stats-seat1`、`rounds-301-new-hand-seat1`；全員確認後資訊欄是「東風東局」「連 ０ 莊」，莊家是 1 號座位 |
+| 四圈統計的累計 | 自摸 | 快照 | `rounds-201-stats-seat1`；逐局的預期見 logs/rounds-expected.txt：小明自摸 3 次（第 6、7、8 局）、胡牌 1 次（第 11 局），自摸沒有算進胡牌。process_make 0xE17E–0xE19F |
+| 四圈統計的累計 | 放槍 | 快照 | `rounds-201-stats-seat1`；小明放槍 5 次（第 1、5、9、13、16 局），胡他的人各多一次胡牌。process_make 0xE21B、0xE231 |
+| 四圈統計的累計 | 搶槓 | 原始碼 | 示範牌局沒有搶槓。check_kang 0xCB44、check_rob_kang 0xCCB0–0xCE4C：進入計數時牌的來源是加槓者（docs/qkmj-rules/rounds-trace.md 第 5 節） |
+| 四圈統計的累計 | 流局 | 原始碼 | 示範牌局沒有流局。process_draw_game（0xFB8C）不碰四個計數，只把連莊數加一（0xFBDF） |
+| 四圈統計的累計 | 連莊的局也算在同一將 | 快照 | `rounds-104-north-dealer-win`、`rounds-105-last-hand-deal-seat1`、`rounds-201-stats-seat1`；示範是北風圈 4 號座位的莊家胡了一局（第 16 局），下一局連一；兩局都計入同一份統計（大頭的 6 次胡牌包含第 16 局）。歸零的條件要連莊數為 0（opening 0x1815–0x1883） |
+| 四圈統計的時間 | 一將打了一個多小時 | 原始碼 | `rounds-201-stats-seat1`；擷取到的一將只有 70 秒，快照寫「0:01:10」。開始時間在一將的第一局記下（opening 0x1877–0x187E），結束時間在每次胡牌時記下（process_make 0xDFD6–0xDFDD） |
+| 四圈統計的公布 | 打完北風圈 | 快照 | `rounds-201-stats-seat1`、`rounds-201-stats-seat2`、`rounds-201-stats-seat3`、`rounds-201-stats-seat4`、`rounds-301-new-hand-seat1`；四個座位的表格相同。原版是四家各自累計的結果，規格要求由系統算一次 |
+| 四圈統計的公布 | 北風圈最後一位莊家連莊 | 快照 | `rounds-104-north-dealer-win`、`rounds-105-last-hand-deal-seat1`；莊家胡牌的情形。流局的情形依反組譯：只有 process_make 會顯示統計（0xE829），流局不經過這裡 |
+| 四圈統計的公布 | 其他圈換圈 | 快照 | `rounds-101-east-round-end`、`rounds-102-south-round-end`；東風圈 4 號座位做莊、閒家胡牌之後沒有統計畫面；rounds-102 的資訊欄是「南風北局」，可見之後換成南風圈 |
+| 四圈統計的公布 | 下一將從零開始 | 原始碼 | 示範牌局在新的一將第一局發完牌就結束。opening 在圈風 1、莊家 1、連莊數 0 時，把四個座位的四個計數清為零（0x1815–0x1883） |
+| 四圈統計的公布 | 四家金額相加為零 | 快照 | `rounds-201-stats-seat1`；+13200、-3500、-200、-9500，相加為零 |
+| 中止時不公布四圈統計 | 打到一半有人離開 | 原始碼 | show_result 只在 process_make 0xE829 一處呼叫，有人離開時不會顯示統計。0.95 版有人離開後其他人留在打牌畫面，規格依基線回到大廳畫面（docs/qkmj-rules/rounds-trace.md 第 4 節） |
+| 中止時不公布四圈統計 | 重新開賽 | 原始碼 | 開桌者（command_parser 0x9DEE）與加入者（process_msg 0xC286）都先把圈風、莊家、連莊數設為 1、1、0 再呼叫 opening，四個計數因此清為零 |

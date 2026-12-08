@@ -27,7 +27,7 @@ stateDiagram-v2
   Turns --> HandEnd : 胡牌或流局
   HandEnd --> Reveal
   Reveal --> Settle : / 公開 四家暗手與暗槓牌面
-  Settle --> WaitReady : / 公開 胡牌結果與金額變化
+  Settle --> WaitReady : / 公開 胡牌結果與金額變化；打完一將時再公開四圈統計
   WaitReady --> [*] : 全員確認 / 交給 match-progression
   class WaitReady wait
 ```
@@ -109,7 +109,7 @@ flowchart TD
 - **THEN** 所有玩家都看得到四家的暗手與暗槓牌面
 
 ### Requirement: 結算
-亮牌之後，若本局以胡牌結束，系統 SHALL 依 `qkmj-rules/scoring` 計算並公開胡牌結果（胡牌者、自摸或支付者、成立的台型與台數、總台數）與每家的金額變化（原金額、變動、新金額）。流局時沒有任何金額變動。
+亮牌之後，若本局以胡牌結束，系統 SHALL 依 `qkmj-rules/scoring` 計算並公開胡牌結果（胡牌者、自摸或支付者、成立的台型與台數、總台數）與每家的金額變化（原金額、變動、新金額）。流局時沒有任何金額變動。本局打完一將時，系統 SHALL 接著公開四圈統計（見 `qkmj-rules/match-progression`），然後才等待全員確認。
 
 #### Scenario: 胡牌結算
 - **WHEN** 2 號座位胡了 4 號座位打出的牌
@@ -118,6 +118,10 @@ flowchart TD
 #### Scenario: 流局不結算
 - **WHEN** 本局流局
 - **THEN** 沒有任何玩家的金額改變
+
+#### Scenario: 打完一將
+- **WHEN** 北風圈 4 號座位做莊，閒家胡牌
+- **THEN** 所有玩家先看到這一局的胡牌結果與金額變化，再看到四圈統計，之後才進入等待全員確認
 
 ### Requirement: 等待全員確認
 結算或流局公開後，系統 SHALL 進入 WaitReady：同桌每位玩家都送出「確認」後，才交給 `qkmj-rules/match-progression` 更新莊家與圈風，並開始下一局。等待期間不接受其他牌局動作。原版流局時只等開桌者確認就開始下一局，不得沿用。

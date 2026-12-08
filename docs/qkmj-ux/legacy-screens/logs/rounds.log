@@ -1,0 +1,568 @@
+== 第 1 局 ==
+  [第 1 局] deal seat=None #1
+  [第 1 局] turn seat=1 #1
+  1 號座位：打 九索
+  [第 1 局] discarded seat=1 #1
+  [第 1 局] check seat=4 #1
+  4 號座位：可選 ['胡']，選「胡」
+  [第 1 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 1 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 1 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 1 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+== 第 2 局 ==
+  [第 2 局] deal seat=None #1
+  [第 2 局] turn seat=2 #1
+  2 號座位：打 九索
+  [第 2 局] discarded seat=2 #1
+  [第 2 局] check seat=3 #1
+  3 號座位：可選 ['吃', '胡']，選「胡」
+  [第 2 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 2 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 2 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 2 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+== 第 3 局 ==
+  [第 3 局] deal seat=None #1
+  [第 3 局] turn seat=3 #1
+  3 號座位：打 九索
+  [第 3 局] discarded seat=3 #1
+  [第 3 局] check seat=4 #1
+  4 號座位：可選 ['吃', '胡']，選「胡」
+  [第 3 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 3 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 3 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 3 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 3 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 3 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 3 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 3 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+== 第 4 局 ==
+  [第 4 局] deal seat=None #1
+  [第 4 局] turn seat=4 #1
+  4 號座位：打 九索
+  [第 4 局] discarded seat=4 #1
+  [第 4 局] check seat=3 #1
+  3 號座位：可選 ['胡']，選「胡」
+  [第 4 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 4 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 4 局] settle seat=4 #1
+  [第 4 局] settle seat=1 #1
+  [第 4 局] settle seat=2 #1
+  [第 4 局] settle seat=3 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 4 局] confirmed seat=1 #1
+  saved rounds-101-east-round-end.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 4 局] confirmed seat=2 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 4 局] confirmed seat=3 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 4 局] confirmed seat=4 #1
+== 第 5 局 ==
+  [第 5 局] deal seat=None #1
+  [第 5 局] turn seat=1 #1
+  1 號座位：打 九索
+  [第 5 局] discarded seat=1 #1
+  [第 5 局] check seat=4 #1
+  4 號座位：可選 ['胡']，選「胡」
+  [第 5 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 5 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 5 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 5 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 5 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 5 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 5 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 5 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+== 第 6 局 ==
+  [第 6 局] deal seat=None #1
+  [第 6 局] turn seat=2 #1
+  2 號座位：打 東風
+  [第 6 局] discarded seat=2 #1
+  [第 6 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 6 局] turn seat=3 #1
+  3 號座位：打 南風
+  [第 6 局] discarded seat=3 #1
+  [第 6 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 6 局] turn seat=4 #1
+  4 號座位：打 西風
+  [第 6 局] discarded seat=4 #1
+  [第 6 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 6 局] check seat=1 #1
+  1 號座位：可選 ['胡']，選「胡」
+  [第 6 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 6 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 6 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 6 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 6 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 6 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 6 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 6 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+== 第 7 局 ==
+  [第 7 局] deal seat=None #1
+  [第 7 局] turn seat=3 #1
+  3 號座位：打 東風
+  [第 7 局] discarded seat=3 #1
+  [第 7 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 7 局] turn seat=4 #1
+  4 號座位：打 南風
+  [第 7 局] discarded seat=4 #1
+  [第 7 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 7 局] check seat=1 #1
+  1 號座位：可選 ['胡']，選「胡」
+  [第 7 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 7 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 7 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 7 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 7 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 7 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 7 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 7 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+== 第 8 局 ==
+  [第 8 局] deal seat=None #1
+  [第 8 局] turn seat=4 #1
+  4 號座位：打 東風
+  [第 8 局] discarded seat=4 #1
+  [第 8 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 8 局] check seat=1 #1
+  1 號座位：可選 ['胡']，選「胡」
+  [第 8 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 8 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 8 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 8 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 8 局] settle seat=2 #1
+  [第 8 局] settle seat=3 #1
+  [第 8 局] settle seat=4 #1
+  [第 8 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 8 局] confirmed seat=1 #1
+  saved rounds-102-south-round-end.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 8 局] confirmed seat=2 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 8 局] confirmed seat=3 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 8 局] confirmed seat=4 #1
+== 第 9 局 ==
+  [第 9 局] deal seat=None #1
+  [第 9 局] turn seat=1 #1
+  1 號座位：打 九索
+  [第 9 局] discarded seat=1 #1
+  [第 9 局] check seat=3 #1
+  3 號座位：可選 ['胡']，選「胡」
+  [第 9 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 9 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 9 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 9 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 9 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 9 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 9 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 9 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+== 第 10 局 ==
+  [第 10 局] deal seat=None #1
+  [第 10 局] turn seat=2 #1
+  2 號座位：打 九索
+  [第 10 局] discarded seat=2 #1
+  [第 10 局] check seat=4 #1
+  4 號座位：可選 ['胡']，選「胡」
+  [第 10 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 10 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 10 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 10 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 10 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 10 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 10 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 10 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+== 第 11 局 ==
+  [第 11 局] deal seat=None #1
+  [第 11 局] turn seat=3 #1
+  3 號座位：打 九索
+  [第 11 局] discarded seat=3 #1
+  [第 11 局] check seat=1 #1
+  1 號座位：可選 ['胡']，選「胡」
+  [第 11 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 11 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 11 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 11 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 11 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 11 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 11 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 11 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+== 第 12 局 ==
+  [第 12 局] deal seat=None #1
+  [第 12 局] turn seat=4 #1
+  4 號座位：打 東風
+  [第 12 局] discarded seat=4 #1
+  [第 12 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 12 局] turn seat=1 #1
+  1 號座位：打 南風
+  [第 12 局] discarded seat=1 #1
+  [第 12 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 12 局] check seat=2 #1
+  2 號座位：可選 ['胡']，選「胡」
+  [第 12 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 12 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 12 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 12 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 12 局] settle seat=4 #1
+  [第 12 局] settle seat=1 #1
+  [第 12 局] settle seat=2 #1
+  [第 12 局] settle seat=3 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 12 局] confirmed seat=1 #1
+  saved rounds-103-west-round-end.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 12 局] confirmed seat=2 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 12 局] confirmed seat=3 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 12 局] confirmed seat=4 #1
+== 第 13 局 ==
+  [第 13 局] deal seat=None #1
+  [第 13 局] turn seat=1 #1
+  1 號座位：打 九索
+  [第 13 局] discarded seat=1 #1
+  [第 13 局] check seat=3 #1
+  3 號座位：可選 ['胡']，選「胡」
+  [第 13 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 13 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 13 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 13 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 13 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 13 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 13 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 13 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+== 第 14 局 ==
+  [第 14 局] deal seat=None #1
+  [第 14 局] turn seat=2 #1
+  2 號座位：打 九索
+  [第 14 局] discarded seat=2 #1
+  [第 14 局] check seat=4 #1
+  4 號座位：可選 ['胡']，選「胡」
+  [第 14 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 14 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 14 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 14 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 14 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 14 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 14 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 14 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+== 第 15 局 ==
+  [第 15 局] deal seat=None #1
+  [第 15 局] turn seat=3 #1
+  3 號座位：打 東風
+  [第 15 局] discarded seat=3 #1
+  [第 15 局] draw seat=4 #1
+  4 號座位：摸牌
+  [第 15 局] turn seat=4 #1
+  4 號座位：打 南風
+  [第 15 局] discarded seat=4 #1
+  [第 15 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 15 局] turn seat=1 #1
+  1 號座位：打 西風
+  [第 15 局] discarded seat=1 #1
+  [第 15 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 15 局] check seat=2 #1
+  2 號座位：可選 ['胡']，選「胡」
+  [第 15 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 15 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 15 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 15 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 15 局] settle seat=4 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 15 局] settle seat=1 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 15 局] settle seat=2 #1
+  2 號座位：按 Enter 繼續（settle）
+  [第 15 局] settle seat=3 #1
+  3 號座位：按 Enter 繼續（settle）
+== 第 16 局 ==
+  [第 16 局] deal seat=None #1
+  [第 16 局] turn seat=4 #1
+  4 號座位：打 東風
+  [第 16 局] discarded seat=4 #1
+  [第 16 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 16 局] turn seat=1 #1
+  1 號座位：打 九索
+  [第 16 局] discarded seat=1 #1
+  [第 16 局] check seat=4 #1
+  4 號座位：可選 ['胡']，選「胡」
+  [第 16 局] win seat=1 #1
+  1 號座位：按 Enter 繼續（win）
+  [第 16 局] win seat=2 #1
+  2 號座位：按 Enter 繼續（win）
+  [第 16 局] win seat=3 #1
+  3 號座位：按 Enter 繼續（win）
+  [第 16 局] win seat=4 #1
+  4 號座位：按 Enter 繼續（win）
+  [第 16 局] settle seat=1 #1
+  [第 16 局] settle seat=2 #1
+  [第 16 局] settle seat=3 #1
+  [第 16 局] settle seat=4 #1
+  1 號座位：按 Enter 繼續（settle）
+  [第 16 局] confirmed seat=1 #1
+  saved rounds-104-north-dealer-win.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 16 局] confirmed seat=2 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 16 局] confirmed seat=3 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 16 局] confirmed seat=4 #1
+== 第 17 局 ==
+  [第 17 局] deal seat=None #1
+  saved rounds-105-last-hand-deal-seat1.txt
+  saved rounds-105-last-hand-deal-seat2.txt
+  saved rounds-105-last-hand-deal-seat3.txt
+  saved rounds-105-last-hand-deal-seat4.txt
+  [第 17 局] turn seat=4 #1
+  4 號座位：打 東風
+  [第 17 局] discarded seat=4 #1
+  saved rounds-106-typing-during-hand.txt
+  [第 17 局] draw seat=1 #1
+  1 號座位：摸牌
+  [第 17 局] turn seat=1 #1
+  1 號座位：打 南風
+  [第 17 局] discarded seat=1 #1
+  [第 17 局] draw seat=2 #1
+  2 號座位：摸牌
+  [第 17 局] turn seat=2 #1
+  2 號座位：打 西風
+  [第 17 局] discarded seat=2 #1
+  [第 17 局] draw seat=3 #1
+  3 號座位：摸牌
+  [第 17 局] check seat=3 #1
+  3 號座位：可選 ['胡']，選「胡」
+  [第 17 局] win seat=1 #1
+  saved rounds-107-last-hand-win-seat1.txt
+  1 號座位：按 Enter 繼續（win）
+  [第 17 局] win seat=2 #1
+  saved rounds-107-last-hand-win-seat2.txt
+  2 號座位：按 Enter 繼續（win）
+  [第 17 局] win seat=3 #1
+  saved rounds-107-last-hand-win-seat3.txt
+  3 號座位：按 Enter 繼續（win）
+  [第 17 局] win seat=4 #1
+  saved rounds-107-last-hand-win-seat4.txt
+  4 號座位：按 Enter 繼續（win）
+  [第 17 局] settle seat=1 #1
+  saved rounds-108-last-hand-settle-seat1.txt
+  [第 17 局] settle seat=2 #1
+  saved rounds-108-last-hand-settle-seat2.txt
+  [第 17 局] settle seat=3 #1
+  saved rounds-108-last-hand-settle-seat3.txt
+  [第 17 局] settle seat=4 #1
+  saved rounds-108-last-hand-settle-seat4.txt
+  1 號座位：按 Enter 繼續（settle）
+  [第 17 局] confirmed seat=1 #1
+  saved rounds-109-first-to-confirm-seat1.txt
+  saved rounds-109-first-to-confirm-seat2.txt
+  2 號座位：按 Enter 繼續（settle）
+  [第 17 局] confirmed seat=2 #1
+  3 號座位：按 Enter 繼續（settle）
+  [第 17 局] confirmed seat=3 #1
+  4 號座位：按 Enter 繼續（settle）
+  [第 17 局] confirmed seat=4 #1
+== 四圈統計畫面 ==
+  1 號座位：表格與預期相同，所花時間 0:01:10，游標 (23, 11)，出現時響鈴 0 次
+  2 號座位：表格與預期相同，所花時間 0:01:10，游標 (23, 11)，出現時響鈴 0 次
+  3 號座位：表格與預期相同，所花時間 0:01:10，游標 (23, 11)，出現時響鈴 0 次
+  4 號座位：表格與預期相同，所花時間 0:01:10，游標 (23, 15)，出現時響鈴 0 次
+  saved rounds-201-stats-seat1.txt
+  saved rounds-201-stats-seat2.txt
+  saved rounds-201-stats-seat3.txt
+  saved rounds-201-stats-seat4.txt
+  2 號座位：Enter
+    狀態 stats，游標 (23, 11)
+  saved rounds-202-enter-without-tab.txt
+  2 號座位：Tab
+    狀態 stats-continue，游標 (16, 21)
+  saved rounds-203-continue-mode.txt
+  2 號座位：a、3、Up、Down、Left、Right
+    狀態 stats-continue，游標 (16, 21)
+  saved rounds-204-continue-other-keys.txt
+  2 號座位：Tab
+    狀態 stats，游標 (23, 11)
+  saved rounds-205-back-to-talk.txt
+  2 號座位：寫上記號、C-l
+    記號消失：畫面重繪了
+    狀態 stats，游標 (23, 11)
+  saved rounds-206-redraw.txt
+  2 號座位：Tab
+    狀態 stats-continue，游標 (16, 21)
+  2 號座位：寫上記號、C-l
+    記號還在：沒有重繪
+    狀態 stats-continue，游標 (16, 21)
+  saved rounds-207-continue-ctrl-l.txt
+  2 號座位：Tab
+    狀態 stats，游標 (23, 11)
+  2 號座位：C-l
+    記號消失：畫面重繪了
+    狀態 stats，游標 (23, 11)
+  2 號座位：Tab
+    狀態 stats-continue，游標 (16, 21)
+  4 號座位：輸入「一將了」
+    狀態 stats，游標 (23, 21)
+  saved rounds-208-talk-typed.txt
+  4 號座位：Enter
+    狀態 stats，游標 (23, 11)
+  saved rounds-209-talk-sent-seat4.txt
+  saved rounds-209-talk-sent-seat1.txt
+  saved rounds-209-talk-sent-seat2.txt
+  1 號座位：Tab
+    狀態 stats-continue，游標 (16, 21)
+  1 號座位：Enter
+    狀態 stats-confirmed，游標 (23, 11)
+  saved rounds-210-confirmed-enter.txt
+  2 號座位：Space
+    狀態 stats-confirmed，游標 (23, 11)
+  saved rounds-211-confirmed-space.txt
+  3 號座位：Tab
+    狀態 stats-continue，游標 (16, 21)
+  3 號座位：Enter
+    狀態 stats-confirmed，游標 (23, 11)
+  saved rounds-212-three-confirmed-seat1.txt
+  saved rounds-212-three-confirmed-seat3.txt
+  saved rounds-212-three-confirmed-seat4.txt
+  4 號座位：Tab
+    狀態 stats-continue，游標 (16, 21)
+  4 號座位：Enter
+    狀態 talk，游標 (23, 11)
+  1 號座位：新的一局 東風東局 連 ０ 莊，狀態 talk，游標 (23, 11)
+  2 號座位：新的一局 東風東局 連 ０ 莊，狀態 talk，游標 (23, 11)
+  3 號座位：新的一局 東風東局 連 ０ 莊，狀態 talk，游標 (23, 11)
+  4 號座位：新的一局 東風東局 連 ０ 莊，狀態 talk，游標 (23, 11)
+  saved rounds-301-new-hand-seat1.txt
+  saved rounds-301-new-hand-seat2.txt
+  saved rounds-301-new-hand-seat3.txt
+  saved rounds-301-new-hand-seat4.txt
+  1 號座位：按 TAB 回到打牌模式
+  2 號座位：按 TAB 回到打牌模式
+  3 號座位：按 TAB 回到打牌模式
+  4 號座位：按 TAB 回到打牌模式
+== 第 18 局 ==
+  [第 18 局] deal seat=None #1
+  saved rounds-302-new-hand-play-mode-seat1.txt
+  saved rounds-302-new-hand-play-mode-seat2.txt

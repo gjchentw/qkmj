@@ -8,6 +8,7 @@
 #   capture.sh play       打牌畫面（固定牌牆的示範牌局），最後產生字寬錯位的對照
 #   capture.sh auto [N]   四家依簡單規則自動打 N 局（預設 1 局）；牌是隨機的，結果每次不同
 #   capture.sh riichi     聽牌宣告的畫面（0.95p5，要在 qkmj-capture-p5 容器內執行，見 Dockerfile.p5）
+#   capture.sh rounds     四圈統計的畫面（0.95p5，同樣在 qkmj-capture-p5 容器內執行；要打完一將，約 4 分鐘）
 #
 # 每個用戶端跑在一個 80×24 的 tmux 視窗裡，按鍵用 send-keys 送出，畫面用
 # capture-pane -p 取回。用戶端的輸出先經過 bytegrid.py，讓 tmux 的格點等於原版的
@@ -800,6 +801,25 @@ scenario_riichi() {
   stop_all
 }
 
+# ---------- 情境：四圈統計（0.95p5） ----------
+
+# 依 rounds_plan.py 的固定牌牆打完一將（17 局），在四圈統計畫面上示範各種按鍵，
+# 全員確認後停在新的一將第一局。四圈統計是 0.95 才有的功能，執行環境與 riichi 情境相同。
+# 引擎會逐局核對胡牌畫面的台數與金額統計，並核對四個座位的統計表格與計畫算出的預期相同。
+scenario_rounds() {
+  [ "${QKMJ_VARIANT:-}" = 095 ] || die 'rounds 情境要在 qkmj-capture-p5 容器內執行（見 Dockerfile.p5）'
+  begin rounds
+  python3 "$HERE/autoplay.py" wall "$HERE/rounds_plan.py" > "$WORK/wall.txt" || die '牌牆計畫有誤'
+  python3 "$HERE/rounds_plan.py" > "$OUT/logs/rounds-expected.txt"
+  HOST_ENV="LD_PRELOAD=$FIXEDWALL QKMJ_WALL=$WORK/wall.txt"
+  four_players
+  HOST_ENV=''
+  seat_four
+  WORK="$WORK" python3 "$HERE/autoplay.py" plan "$HERE/rounds_plan.py" > "$OUT/logs/rounds.log" 2>&1
+  [ "$?" = 0 ] || die "示範牌局中斷，見 $OUT/logs/rounds.log"
+  stop_all
+}
+
 # ---------- 進入點 ----------
 
 main() {
@@ -818,6 +838,7 @@ main() {
     auto) scenario_auto "$@" ;;
     play) scenario_play ;;
     riichi) scenario_riichi ;;
+    rounds) scenario_rounds ;;
     *) die "不認得的情境：$what" ;;
   esac
 }

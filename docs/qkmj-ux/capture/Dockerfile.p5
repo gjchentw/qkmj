@@ -1,10 +1,11 @@
-# 0.95p5 用戶端的畫面擷取環境（i386），用來擷取聽牌宣告的畫面。
+# 0.95p5 用戶端的畫面擷取環境（i386），用來擷取聽牌宣告與四圈統計的畫面。
 # repo 沒有 0.95 版用戶端的原始碼，只有 Linux 的執行檔 legacy/qkmj95p5-linux，
 # 所以這個映像檔是 32 位元的，在別的平台上由 Docker 的模擬器執行。
 # 只用來擷取參考畫面；repo 內的檔案不會被改動，下面的調整都只作用在映像檔裡的副本。
 #
 # 在 repo 根目錄執行：
 #   docker build -f docs/qkmj-ux/capture/Dockerfile.p5 -t qkmj-capture-p5 .
+# 預設執行 riichi 情境（聽牌宣告）；四圈統計要另外指定：/capture/capture.sh rounds
 FROM --platform=linux/386 debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
